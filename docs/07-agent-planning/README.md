@@ -101,7 +101,7 @@ Plan-and-Solve Agent：
 
 ### 完整代码示例
 
-```python
+````python
 # plan_and_solve_agent.py
 """
 Plan-and-Solve Agent
@@ -361,7 +361,7 @@ if __name__ == "__main__":
             continue
         run_plan_and_solve(user_input)
         print("\n" + "="*60 + "\n")
-```
+````
 
 ### 运行演示
 
@@ -468,7 +468,7 @@ python plan_and_solve_agent.py
 
 ### 完整代码示例
 
-```python
+````python
 # reflection_agent.py
 """
 带反思机制的 Agent
@@ -718,7 +718,7 @@ if __name__ == "__main__":
             continue
         run_with_reflection(user_input)
         print()
-```
+````
 
 ### 运行演示
 
@@ -849,16 +849,17 @@ Level 3：Plan-and-Solve + Reflection（本章 7.3 节组合）
 - 让 Agent 使用各种工具（第6章）
 - 让 Agent 学会规划和反思（第7章）
 
-接下来，我们将进入 **第三部分：框架篇**。
+接下来，我们将进入 **第三部分：协议与上下文篇**。
 
-在 **第8章：LangChain 快速上手** 中，我们将：
-- 学习 LangChain 框架的基本用法
-- 用 LangChain 快速构建 Agent
-- 对比"手写 Agent"和"框架 Agent"的优劣
-- 学习如何在框架中自定义工具和记忆
+不过在学框架之前，还有一块基础要补：**Agent 行为工程** —— 怎么让它可靠地遵循你定下的规则，而不是"聪明地"绕过。
 
-有了前面的基础，学框架会非常轻松 —— 因为你已经理解了底层原理。
+在 **第8章：Agent 行为工程** 中，我们将：
+- 学习"技能即代码"，把行为规范写成可验证的东西
+- 理解 LLM 的"合理化"逃避行为，并学会封堵
+- 用门控系统与子代理架构，让 Agent 无法跳步
+
+有了前面的基础，后面学协议和框架会非常轻松 —— 因为你已经理解了底层原理。
 
 ---
 
-> 上一篇：[第6章：让 Agent 使用工具](../06-agent-tools/README.md) | 下一篇：[第8章：LangChain 快速上手](../08-langchain/README.md)
+> 上一篇：[第6章：让 Agent 使用工具](../06-agent-tools/README.md) | 下一篇：[第8章：Agent 行为工程](../08-agent-behavior-engineering/README.md)

@@ -1118,4 +1118,10 @@ def translate(text: str, target_lang: str) -> str:
 
 ---
 
+> 📌 **2026 补充**：本章手写的这套工具系统（JSON Schema + 映射表 + 参数校验）在今天有了标准替代品 —— **MCP**。
+> 它把你这里写的所有胶水代码都沉淀进了协议和 SDK，而且工具能跨框架、跨项目复用。
+> 建议先按本章手写一遍体会痛点，再去读 [第9章：MCP —— 让工具即插即用](../09-mcp/README.md)，你会对"标准"的价值有切身感受。
+
+---
+
 > 上一篇：[第5章：让 Agent 拥有记忆](../05-agent-memory/README.md) | 下一篇：[第7章：让 Agent 学会规划](../07-agent-planning/README.md)

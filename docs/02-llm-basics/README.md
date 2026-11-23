@@ -310,8 +310,10 @@ client = OpenAI(
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
 
-question = "一个商店打8折促销，某商品原价250元。小明有该商店的会员卡，"
-           "可以额外享受折上9折。请问小明买这件商品需要付多少钱？"
+question = (
+    "一个商店打8折促销，某商品原价250元。小明有该商店的会员卡，"
+    "可以额外享受折上9折。请问小明买这件商品需要付多少钱？"
+)
 
 # 不使用思维链 —— 直接回答
 response_direct = client.chat.completions.create(

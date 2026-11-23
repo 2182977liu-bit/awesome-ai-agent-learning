@@ -173,6 +173,43 @@ Agent 不再是单打独斗。多个 Agent 可以组成团队，分工协作完�
 **2025年：Agent 进入生产环境**
 Agent 从实验阶段走向实际应用。越来越多的企业开始在生产环境中部署 Agent，用于客服、数据分析、代码开发等场景。Agent 正在从"玩具"变成"工具"。
 
+### 2025–2026 补充：从"各写各的"到"有标准可依"
+
+> 本节为 2026-11 更新时补写。事实依据来自各协议官方公告与规范，出处见 [SOURCES.md](../../SOURCES.md)。
+
+如果说 2023–2025 年的关键词是"能力"，那 2025 年底到 2026 年的关键词就是**"标准"和"稳定性"**。
+
+```
+2024.11        2025.10-12          2026.04           2026.07-08        2026.11
+    │               │                  │                  │                │
+    ▼               ▼                  ▼                  ▼                ▼
+┌────────┐   ┌─────────────┐   ┌─────────────┐   ┌──────────────┐  ┌──────────┐
+│ MCP    │   │ Agent Skills│   │ A2A 一周年  │   │ MCP 2026-07-28│  │ 生态收敛 │
+│ 发布   │   │ 开放为标准  │   │ 150+ 组织   │   │ 改为无状态    │  │ 框架合流 │
+│        │   │ MCP 捐 AAIF │   │             │   │ A2A 入 AAIF   │  │          │
+└────────┘   └─────────────┘   └─────────────┘   └──────────────┘  └──────────┘
+```
+
+**2024 年 11 月：MCP 发布**
+Anthropic 提出 Model Context Protocol，试图给"Agent 怎么连工具"定一个统一接口。在此之前，每接一个外部系统都要写一遍胶水代码。
+
+**2025 年 10–12 月：能力被打包成标准**
+Agent Skills 先在 Claude 产品里落地，随后作为跨厂商开放标准发布 —— 一个装着 `SKILL.md` 的文件夹就能教会 Agent 一项专门技能。同年 12 月，**MCP 被捐赠给 Linux Foundation 旗下新成立的 Agentic AI Foundation（AAIF）**，从此不再属于某一家公司。（[来源](https://blog.modelcontextprotocol.io/)）
+
+**2026 年 4 月：A2A 一周年，150+ 组织**
+由 Google 发起、后捐给 Linux Foundation 的 A2A 协议，支持组织从 50 多家增长到 150 多家，SDK 覆盖五种语言。它解决的是 MCP 不管的那一半：**不同厂商、互不透明的 Agent 之间怎么协作**。（[来源](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year)）
+
+**2026 年 7–8 月：协议走向成熟**
+MCP 发布 `2026-07-28` 规范，把协议内核改成**无状态**，这是它诞生以来最大的一次改版 —— 目的很实在：让 MCP Server 能像普通 HTTP 服务一样扩缩容。（[来源](https://blog.modelcontextprotocol.io/posts/2026-07-28/)）8 月，A2A 也加入 AAIF，和 MCP 成了兄弟项目。（[来源](https://agent2agent.info/blog/a2a-joins-aaif/)）
+
+**2026 年：生态收敛，工程话题上位**
+微软把 AutoGen 与 Semantic Kernel 合并为 Microsoft Agent Framework，AutoGen 仓库归档。与此同时，社区讨论的重心从"提示词怎么写"转向了**上下文工程**（怎么让 Agent 长时间工作不跑偏）和**评估**（怎么证明它真的变好了）。
+
+这段历史给你两个判断：
+
+1. **协议比框架活得久。** 把工具做成 MCP、把协作接口做成 A2A，换框架时这些资产不用重写。详见[第9章](../09-mcp/README.md)与[第12章](../12-multi-agent-a2a/README.md)。
+2. **能跑通不等于能上线。** 2026 年最重要的工程认知是稳定性指标（pass^k）远比单次成功率重要。详见[第13章](../13-agent-evals/README.md)。
+
 ---
 
 ## 1.6 Agent 的应用场景
@@ -243,4 +280,4 @@ Agent 从实验阶段走向实际应用。越来越多的企业开始在生产�
 
 ---
 
-> 上一篇：[目录](../README.md) | 下一篇：[第2章：LLM 基础入门](../02-llm-basics/README.md)
+> 上一篇：[目录](../../README.md) | 下一篇：[第2章：LLM 基础入门](../02-llm-basics/README.md)

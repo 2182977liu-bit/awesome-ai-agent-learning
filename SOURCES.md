@@ -1,0 +1,163 @@
+# 转译与整合声明（SOURCES）
+
+本项目主体为**中文原创**教程。2026-11 的这次更新中，新增的部分章节采用了**转译 + 多来源整合**的方式写作：以英文一手资料为事实依据，用中文重新组织、重写，并补充作者自己的解释、类比、代码与练习。
+
+本文件逐篇说明：**哪一篇是转译/整合的、来源是什么、做了哪些改动、哪些内容是原创**。
+
+---
+
+## 一、写作原则
+
+1. **事实以一手来源为准**。协议字段名、枚举值、版本号、日期，一律核对官方规范或官方公告，不采信二手评测的转述。
+2. **不是逐字翻译**。教学结构、章节编排、类比、代码注释、踩坑记录、动手练习均为原创；原文的技术事实被重新组织进本教程既有的知识体系（第1–8章）。
+3. **代码为适配本教程而重写**。新增章节的示例代码接的是第4–7章手写 Agent 的接口，不是原文示例的照搬。
+4. **厂商观点明确标注**。来自厂商博客的评分体系、评测方法论，标注为"厂商观点"，不当作行业标准。
+5. **可验证数据自己测**。仓库 Star 数、归档状态、最近推送日期，由作者通过 GitHub API 实测，并注明测量日期。
+6. **冲突如实记录**。二手来源与一手来源冲突时，采用一手来源，并在正文中写明这处冲突。
+
+---
+
+## 二、逐篇说明
+
+### 第9章：MCP —— 让工具即插即用
+
+- **路径**：`docs/09-mcp/README.md`
+- **性质**：转译 + 整合（多来源）
+- **来源**：
+
+| 来源 | 许可/性质 | 本章用到的内容 |
+|------|----------|---------------|
+| [The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/) | MCP 官方公告 | 无状态内核、`server/discover`、`Mcp-Method`/`Mcp-Name` 头部、`ttlMs`/`cacheScope`、MRTR 与 `input_required`/`inputResponses`、RFC 9207 `iss` 校验、DCR→CIMD、Tasks 扩展、12 个月弃用政策、Tier 1 SDK 名单、下载量数据 |
+| [MCP 官方博客首页](https://blog.modelcontextprotocol.io/) | MCP 官方公告 | MCP 于 2025-12 捐赠给 Linux Foundation 旗下 AAIF |
+| [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | MIT | Python 3.11+ 要求、`pip install "mcp[cli]"`、`from mcp.server import MCPServer`、`from mcp import Client`、`mcp dev` / `mcp run --transport streamable-http`、`result.structured_content` |
+| [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol) | 见仓库 | 规范仓库指向 |
+
+- **原创部分**：Host/Client/Server 的 USB 类比与图示；"会改变世界的是 Tool，只是描述世界的是 Resource"的判别口诀；9.4 节把 MCP 工具桥接回第4章 ReAct 循环的完整代码；显式状态句柄的示例；全部踩坑记录与三道练习；与第6章的对照表。
+- **改动说明**：官方公告面向协议实现者，本章重组为"先手写痛点 → 标准解决什么 → 动手 → 规范演进"的教学顺序。规范演进一节的字段与语义逐条对照原文，未作推断。
+
+---
+
+### 第10章：上下文工程
+
+- **路径**：`docs/10-context-engineering/README.md`
+- **性质**：转译 + 整合（多来源）
+- **来源**：
+
+| 来源 | 许可/性质 | 本章用到的内容 |
+|------|----------|---------------|
+| [Anthropic：Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Anthropic 官方工程博客 | 注意力预算与 n² 关系；压缩、结构化记事、子代理三大手段；Claude Code 保留最近 5 个文件的做法；"先最大化召回再优化精确率"的调优顺序；工具结果清理是最轻量压缩；子代理返回约 1000–2000 token 摘要；三种手段的选型直觉 |
+| [Anthropic：Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | Anthropic 官方工程博客 | 两种失败模式（想一次做完、误判已完成）；初始化 Agent + 编码 Agent 两段式；`init.sh` / 进度文件 / 初始 git commit；"干净状态"的定义 |
+| [Claude 提示词最佳实践](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) | Anthropic 官方文档 | 不告知压缩机制会导致模型提前收工；子代理过度使用倾向与抑制提示 |
+| [agentskills/agentskills](https://github.com/agentskills/agentskills) | Apache-2.0 | 渐进式披露：约 100 token 元数据、SKILL.md 建议 5000 token 以内、按需读资源 |
+
+- **原创部分**："上下文是工作台不是硬盘"的类比；上下文成分占用表；`clear_stale_tool_results` / `compact` / `ProgressNotes` / `run_subagent` / `should_compact` 全部代码（为对接第5章消息列表结构而写）；"写入详细、读取精简"的归纳；子代理适用/不适用对照表；`BOOTSTRAP_PROMPT`；全部踩坑记录与三道练习。
+- **改动说明**：原文是工程随笔，本章拆成四种可独立实现的手段，每种配可运行代码，并补上原文未展开的工程细节（如 OpenAI 格式下 `tool_call_id` 必须配对，因此清理要替换内容而非删消息）。
+
+---
+
+### 第11章：2026 Agent 框架全景与选型
+
+- **路径**：`docs/11-frameworks-2026/README.md`
+- **性质**：多来源整合 + 实测数据
+- **来源**：
+
+| 来源 | 许可/性质 | 本章用到的内容 |
+|------|----------|---------------|
+| [LangChain：The best AI agent frameworks in 2026](https://www.langchain.com/resources/ai-agent-frameworks) | ⚠️ 厂商官方（有立场） | 框架分类；Deep Agents 作为 agent harness 的定位；Microsoft Agent Framework 是 AutoGen + Semantic Kernel 的统一继任者 |
+| [Splunk：Top Agent Frameworks To Use in 2026](https://www.splunk.com/en_us/blog/learn/agent-frameworks.html) | 技术媒体 | LangGraph 定位与"链不能循环"的动因；MS Agent Framework 的 executor/超步架构与语言支持；OpenAI Agents SDK 源自 Swarm、三原语、2026-04 加入沙箱；Google ADK 2.0 改为图执行引擎、A2A 支持最深 |
+| [BetterClaw：Best AI Agent Frameworks 2026（2026-11-12）](https://www.betterclaw.io/blog/ai-agent-frameworks) | 技术媒体 | 按场景选型速查；**OpenAI Agent Builder 于 2026-11-30 退役**及官方迁移建议 |
+| [CannyForge：The State of Agent Frameworks — A 2026 Survey](https://cannyforge.dev/the-state-of-agent-frameworks-2026/) | 技术媒体 | MCP 支持度、模型锁定、上手成本对比 |
+| [Gamut：Best AI Agent Frameworks in 2026](https://www.gamut.so/blog/best-ai-agent-frameworks-2026) | 技术媒体 | 语言与许可对照；MCP 使工具集成可移植 |
+| **GitHub API 实测（2026-11-23）** | 一手数据 | 表中全部 Star 数、`archived` 状态、`pushed_at`、许可标识 |
+
+- **原创部分**："先问要不要，再问选哪个"的选型框架；按场景选型表；三条选型原则；`check_repos.py` 健康检查脚本；"手写 Agent → 框架"的概念对照表；全部踩坑记录与三道练习。
+- **重要编辑决定**：
+  - **不采纳**各家的精确评分（如 9.4 / 8.5 分）。这些数字口径不透明、跨文章不可比，本章只保留可验证客观字段与有明确出处的定性判断，并在正文中说明了这一取舍。
+  - **AutoGen 已归档**这一结论来自 GitHub API 的 `archived=true`，不是引用二手说法。原 README 曾把 AutoGen 列为推荐资源，本次已相应更新。
+  - Microsoft Agent Framework 的主仓库名在本次核查中未能通过 `microsoft/agent-framework` 直接命中，因此正文与资源表改为引用**官方文档入口**与已核实的 `microsoft/agent-framework-go`，避免给出未经证实的仓库地址。
+
+---
+
+### 第12章：多 Agent 协作与 A2A 协议
+
+- **路径**：`docs/12-multi-agent-a2a/README.md`
+- **性质**：转译 + 整合（以官方规范为主）
+- **来源**：
+
+| 来源 | 许可/性质 | 本章用到的内容 |
+|------|----------|---------------|
+| [A2A Protocol Specification（官方）](https://a2a-protocol.org/latest/specification/) | 官方规范 | 四条设计原则（含 Opaque Execution）；三层结构与 `spec/a2a.proto` 为权威定义；核心对象与字段；**九个 TaskState 枚举值**；终态不可再收消息、中断态需同 taskId/contextId；`AUTH_REQUIRED` 不等于授权；`/.well-known/agent-card.json` 发现路径与三种发现方式；JWS 签名与扩展 Card；三种协议绑定；核心操作清单；流式的两种合法模式 |
+| [Linux Foundation 新闻稿（2026-04-09）](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) | 官方新闻稿 | 150+ 支持组织及名单；SDK 扩展到五种语言；MCP 与 A2A 的纵向/横向分工 |
+| [A2A 加入 AAIF（2026-08-27）](https://agent2agent.info/blog/a2a-joins-aaif/) | 社区官方 | Growth Stage 项目身份；框架支持面 |
+| [Google Open Source Blog：Meet the A2Family](https://opensource.googleblog.com/2026/04/meet-the-a2family.html) | Google 官方 | A2A / A2UI / AG-UI / MCP Apps 的关系与 A2UI 的预批准组件安全设计 |
+| [Agentic Commerce for Developers（PDF）](https://www.agentic-commerce.dev/Agentic_Commerce_For_Developers.pdf) | 社区文档 | 各语言 SDK 安装命令 |
+
+- **原创部分**：12.1 "什么时候才真的需要多 Agent"的判断表；四种协作模式及失败模式的归纳；MCP/A2A 对照表；状态流转图；最小 Agent Card 示例；curl 三步走；`A2AClient` 完整实现；全部踩坑记录与三道练习。
+- **核对记录（已在正文标注）**：部分二手评测称 A2A 当前版本为 `1.0.1`，但官方规范页标注 **Latest Released Version 为 `1.0.0`**。本章采用官方页面数值，并在章首显式记录了这处冲突。
+- **改动说明**：规范文本是标准文档语言，本章改写为教学语言，但**所有枚举值、字段名、路径保持原文拼写**，未做意译。
+
+---
+
+### 第13章：Agent 评估与可观测性
+
+- **路径**：`docs/13-agent-evals/README.md`
+- **性质**：整合 + 转译（学术 + 官方 + 厂商，分级标注）
+- **来源**：
+
+| 来源 | 许可/性质 | 本章用到的内容 |
+|------|----------|---------------|
+| [Silent Instrument Errors Reorder Agent Leaderboards（arXiv 2611.04399，2026-11-03）](https://arxiv.org/html/2611.04399v1) | 学术论文 | 四个仪器误差案例及其量化影响：未判分被记为失败导致 0.30→0.43、13 分差距变平手；134 次运行中 70 次成本重复计入；2334 条记录中 68% 混入标准答案回放；重判分导致分数漂移 |
+| [AI Agent Evaluation: Task Suites, Trajectory Grading and LLM Judges](https://safeguard.sh/resources/blog/ai-agent-evaluation-explained-task-suites-trajectory-grading-llm-judges-and-safety-tests) | 技术综述 | τ-bench 机制（Sierra，2024-06，Yao 等；retail 115 / airline 50 任务）；终态数据库比对；规则一半在工具一半在政策；pass^k / pass@k 无偏估计公式；retail 平均 >60% 但 pass^8 <25%；轨迹检查应作硬约束；原仓库已提示任务过时并指向后续版本 |
+| [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) | MIT（API 实测） | 基准仓库现状 |
+| [OpenTelemetry：Building an Agent Harness for GenAI Instrumentation（2026-11-12）](https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/) | 标准组织官方 | GenAI 语义约定定义的契约；Weaver live-check 机制、advisor、三种发现级别、violation 非零退出；`gen_ai.crewai.*` 命名冲突的真实教训 |
+| [Future AGI：AI Agent Evaluation 2026 Guide](https://futureagi.com/blog/definitive-guide-ai-agent-evaluation-2026/) | ⚠️ **厂商观点** | BFCL 三轨（AST / 可执行 / 无关性检测）；公开基准是地板不是天花板；私有评测集分层与每周提升失败轨迹；四维轨迹打分思路 |
+
+- **原创部分**：三层评估（结果/轨迹/成本）的划分；`pass_metrics.py`、`trajectory_checks.py`、`llm_judge.py`、`sanity_check.py`、`tracing_min.py` 全部代码；"该记什么/不该记什么"对照表；闭环纪律四条；全部踩坑记录与三道练习。
+- **重要编辑决定**：厂商提出的"4-D trajectory score"**已在正文明确标注为厂商观点、非行业标准**，仅作为"如何写 rubric"的示例。埋点示例刻意只使用 `agent.*` 自定义命名空间，把 `gen_ai.*` 留给语义约定，正是为了呼应官方文章记录的那条教训。
+
+---
+
+### 第1章 1.5 节：Agent 发展历程（局部更新）
+
+- **路径**：`docs/01-what-is-agent/README.md`
+- **性质**：原创补写，事实依据来自上述各章一手来源
+- **改动**：在原时间线后追加 2025–2026 段落（MCP 诞生与捐赠、Agent Skills 开放与捐赠、A2A 一周年与加入 AAIF、AutoGen 归档与框架合流、MCP 2026-07-28 无状态改版）。原有 1950s–2010s 强化学习溯源段落与 2022–2025 时间线**保持不变**。
+
+---
+
+### README（整体更新）
+
+- **性质**：原创重写 + 实测数据
+- **改动**：时间范围更新到 2026；路线图重排并修复全部断链；推荐资源表按 GitHub API 实测结果更新（标注 AutoGen 归档、移除失效仓库、补充协议与评估类资源）；新增本声明文件的入口。
+- **移除的失效链接**：`happydog-intj/awesome-chinese-ai-agents`（API 返回 404）。
+- **状态标注**：`microsoft/autogen` 标注为已归档；`chatchat-space/Langchain-Chatchat` 与 `FoundationAgents/MetaGPT` 标注最近推送日期，供读者自行判断活跃度。
+
+---
+
+## 三、未采用转译的部分
+
+以下章节为**完全原创**，本次更新未改动其技术内容（仅修正导航链接）：
+
+- 第2章 LLM 基础入门
+- 第3章 Agent 的核心组件
+- 第4章 手写第一个 Agent
+- 第5章 让 Agent 拥有记忆
+- 第6章 让 Agent 使用工具（仅在末尾增加通往第9章的衔接段落）
+- 第7章 让 Agent 学会规划
+- 第8章 Agent 行为工程
+
+---
+
+## 四、许可与署名
+
+- 本项目整体采用 [MIT License](LICENSE)。
+- 转译与整合内容均在章首标注来源与链接，并在本文件登记。引用的官方规范、公告、论文的事实性内容按其原始许可与署名要求处理；本项目不主张对原文的所有权。
+- 若你认为某处引用标注不完整或署名有误，欢迎提交 Issue 或 PR 指正，我们会优先处理。
+
+---
+
+## 五、时效性声明
+
+- 本次更新的核查日期：**2026-11-23**。
+- 协议版本、仓库状态、产品退役计划均可能变化。正文中的版本号与状态请以对应官方页面为准。
+- 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。
