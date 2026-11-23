@@ -1,0 +1,90 @@
+# 可运行示例代码
+
+本目录是各章示例的**可直接运行版本**。
+
+**这些文件不是手工维护的**：它们由 `tools/extract_code.py` 从 `docs/` 的 Markdown 代码块中抽取生成，文档是唯一的真源。CI 会逐个比对，**直接改这里的文件会导致检查失败**。
+
+要改代码，请改对应章节的 Markdown，然后运行：
+
+```bash
+python tools/extract_code.py   # 重新生成本目录
+python tools/check_repo.py     # 自检
+```
+
+---
+
+## 统一的配置约定
+
+全项目只使用**三个环境变量**，所有章节、所有脚本一致：
+
+| 变量 | 含义 | 默认值 |
+|------|------|--------|
+| `API_KEY` | LLM 服务商的密钥 | `your-api-key`（请务必替换） |
+| `BASE_URL` | OpenAI 兼容接口地址 | `https://api.openai.com/v1` |
+| `MODEL` | 模型名 | `gpt-4o-mini` |
+
+```bash
+export API_KEY="你的密钥"
+export BASE_URL="https://api.openai.com/v1"   # DeepSeek、通义千问等兼容端点也可以
+export MODEL="gpt-4o-mini"
+```
+
+**唯一的例外**：第8章（Agent 行为工程）默认 `MODEL=gpt-4o`，因为该章研究的是指令遵循，对模型能力更敏感。它同样只读 `MODEL`，你可以随时覆盖。
+
+> ⚠️ **不要用 `OPENAI_API_KEY` / `OPENAI_BASE_URL`**，也不要写无参的 `OpenAI()`。
+> 无参构造只会读 `OPENAI_*` 那一套变量，按本项目 README 配置环境时会直接认证失败。
+> CI 的约定检查会把这两种写法判为不通过。
+
+## 安装依赖
+
+```bash
+# 需要 Python 3.11+（第9章的 MCP SDK 有硬性要求）
+python --version
+pip install -r requirements.txt
+```
+
+只学某一章时，可以只装对应依赖：
+
+| 章节 | 需要的包 |
+|------|---------|
+| 第2–8章 | `openai`、`python-dotenv` |
+| 第9章 | `mcp[cli]`（另需 `openai` 用于 bridge 示例） |
+| 第10章 | `openai` |
+| 第11章 | 无（只用标准库；可选 `GITHUB_TOKEN` 提高 API 限额） |
+| 第12章 | `requests` |
+| 第13章 | `openai`、`opentelemetry-api`、`opentelemetry-sdk` |
+
+## 目录与章节对照
+
+| 目录 | 对应章节 | 说明 |
+|------|---------|------|
+| `ch02_llm_basics/` | [第2章](../docs/02-llm-basics/README.md) | LLM 调用、System Prompt、Few-shot、思维链、多轮对话 |
+| `ch03_agent_components/` | [第3章](../docs/03-agent-components/README.md) | Function Calling 基本流程 |
+| `ch04_first_agent/` | [第4章](../docs/04-first-agent/README.md) | 从调用 LLM 到完整 ReAct 循环 |
+| `ch05_agent_memory/` | [第5章](../docs/05-agent-memory/README.md) | 短期记忆、长期记忆、完整记忆 Agent |
+| `ch06_agent_tools/` | [第6章](../docs/06-agent-tools/README.md) | 代码执行器、文件操作、搜索、数据库、多工具 Agent |
+| `ch07_agent_planning/` | [第7章](../docs/07-agent-planning/README.md) | Plan-and-Solve 与反思机制 |
+| `ch08_behavior_engineering/` | [第8章](../docs/08-agent-behavior-engineering/README.md) | 行为规范、门控、子代理调度 |
+| `ch09_mcp/` | [第9章](../docs/09-mcp/README.md) | MCP Server / Client / 与 ReAct 的桥接 |
+| `ch10_context_engineering/` | [第10章](../docs/10-context-engineering/README.md) | 清理、压缩、记事、子代理隔离 |
+| `ch11_frameworks/` | [第11章](../docs/11-frameworks-2026/README.md) | 框架活跃度核查脚本 |
+| `ch12_a2a/` | [第12章](../docs/12-multi-agent-a2a/README.md) | 最小 A2A 客户端 |
+| `ch13_evals/` | [第13章](../docs/13-agent-evals/README.md) | 稳定性指标、轨迹检查、裁判、自检、埋点 |
+
+## 几个可以直接跑、不需要密钥的例子
+
+```bash
+# 稳定性指标：pass@k 与 pass^k（纯计算，无需联网）
+python code/ch13_evals/pass_metrics.py
+
+# 框架活跃度核查（需要联网；不设 GITHUB_TOKEN 也能跑，只是有速率限制）
+python code/ch11_frameworks/check_repos.py
+```
+
+其余示例需要有效的 `API_KEY`，或需要先启动本地服务（第9章需先 `mcp run server.py --transport streamable-http`，第12章需要一个可访问的 A2A Agent 地址）。
+
+## 关于"可运行"的诚实说明
+
+- CI 对**全部文档代码块和本目录所有文件**做语法编译检查，并校验文档与代码同步、内部链接有效。
+- CI **不会**真正调用 LLM API 或启动服务来跑这些脚本 —— 那需要密钥和外部依赖。
+- 因此"语法正确、链接有效、文档与代码一致"是有机制保障的；**"在你的环境上一次跑通"仍需要你自己验证**。遇到出入请提 Issue。

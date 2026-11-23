@@ -1,0 +1,57 @@
+{
+  "说明": "文档代码块 -> code/ 文件的映射。block 是该文档中第几个 ```python 代码块（从 0 开始）。code/ 下的文件由 tools/extract_code.py 生成，不要手工编辑，否则 CI 的同步检查会失败。",
+  "entries": [
+    { "doc": "docs/02-llm-basics/README.md", "block": 0, "out": "code/ch02_llm_basics/01_call_llm_api.py" },
+    { "doc": "docs/02-llm-basics/README.md", "block": 1, "out": "code/ch02_llm_basics/02_system_prompt.py" },
+    { "doc": "docs/02-llm-basics/README.md", "block": 2, "out": "code/ch02_llm_basics/03_few_shot.py" },
+    { "doc": "docs/02-llm-basics/README.md", "block": 3, "out": "code/ch02_llm_basics/04_chain_of_thought.py" },
+    { "doc": "docs/02-llm-basics/README.md", "block": 4, "out": "code/ch02_llm_basics/05_multi_turn.py" },
+
+    { "doc": "docs/03-agent-components/README.md", "block": 0, "out": "code/ch03_agent_components/function_calling_demo.py" },
+
+    { "doc": "docs/04-first-agent/README.md", "block": 0, "out": "code/ch04_first_agent/step1_basic_llm.py" },
+    { "doc": "docs/04-first-agent/README.md", "block": 1, "out": "code/ch04_first_agent/step2_function_calling.py" },
+    { "doc": "docs/04-first-agent/README.md", "block": 2, "out": "code/ch04_first_agent/step3_react_loop.py" },
+    { "doc": "docs/04-first-agent/README.md", "block": 3, "out": "code/ch04_first_agent/agent.py" },
+
+    { "doc": "docs/05-agent-memory/README.md", "block": 2, "out": "code/ch05_agent_memory/agent_with_short_memory.py" },
+    { "doc": "docs/05-agent-memory/README.md", "block": 3, "out": "code/ch05_agent_memory/long_memory_file.py" },
+    { "doc": "docs/05-agent-memory/README.md", "block": 4, "out": "code/ch05_agent_memory/agent_with_long_memory.py" },
+    { "doc": "docs/05-agent-memory/README.md", "block": 5, "out": "code/ch05_agent_memory/full_memory_agent.py" },
+
+    { "doc": "docs/06-agent-tools/README.md", "block": 2, "out": "code/ch06_agent_tools/tool_code_executor.py" },
+    { "doc": "docs/06-agent-tools/README.md", "block": 3, "out": "code/ch06_agent_tools/tool_file_operations.py" },
+    { "doc": "docs/06-agent-tools/README.md", "block": 4, "out": "code/ch06_agent_tools/tool_search.py" },
+    { "doc": "docs/06-agent-tools/README.md", "block": 5, "out": "code/ch06_agent_tools/tool_database.py" },
+    { "doc": "docs/06-agent-tools/README.md", "block": 7, "out": "code/ch06_agent_tools/multi_tool_agent.py" },
+
+    { "doc": "docs/07-agent-planning/README.md", "block": 0, "out": "code/ch07_agent_planning/plan_and_solve_agent.py" },
+    { "doc": "docs/07-agent-planning/README.md", "block": 1, "out": "code/ch07_agent_planning/reflection_agent.py" },
+
+    { "doc": "docs/08-agent-behavior-engineering/README.md", "block": 0, "out": "code/ch08_behavior_engineering/tdd_discipline.py" },
+    { "doc": "docs/08-agent-behavior-engineering/README.md", "block": 4, "out": "code/ch08_behavior_engineering/gating_system.py" },
+    { "doc": "docs/08-agent-behavior-engineering/README.md", "block": 5, "out": "code/ch08_behavior_engineering/gated_workflow.py" },
+    { "doc": "docs/08-agent-behavior-engineering/README.md", "block": 6, "out": "code/ch08_behavior_engineering/subagent_dispatcher.py" },
+    { "doc": "docs/08-agent-behavior-engineering/README.md", "block": 15, "out": "code/ch08_behavior_engineering/disciplined_agent.py" },
+
+    { "doc": "docs/09-mcp/README.md", "block": 0, "out": "code/ch09_mcp/server.py" },
+    { "doc": "docs/09-mcp/README.md", "block": 1, "out": "code/ch09_mcp/client.py" },
+    { "doc": "docs/09-mcp/README.md", "block": 2, "out": "code/ch09_mcp/bridge.py" },
+
+    { "doc": "docs/10-context-engineering/README.md", "block": 0, "out": "code/ch10_context_engineering/context_clearing.py" },
+    { "doc": "docs/10-context-engineering/README.md", "block": 2, "out": "code/ch10_context_engineering/compaction.py" },
+    { "doc": "docs/10-context-engineering/README.md", "block": 4, "out": "code/ch10_context_engineering/progress_notes.py" },
+    { "doc": "docs/10-context-engineering/README.md", "block": 6, "out": "code/ch10_context_engineering/subagent.py" },
+    { "doc": "docs/10-context-engineering/README.md", "block": 7, "out": "code/ch10_context_engineering/session_bootstrap.py" },
+
+    { "doc": "docs/11-frameworks-2026/README.md", "block": 0, "out": "code/ch11_frameworks/check_repos.py" },
+
+    { "doc": "docs/12-multi-agent-a2a/README.md", "block": 0, "out": "code/ch12_a2a/a2a_client.py" },
+
+    { "doc": "docs/13-agent-evals/README.md", "block": 0, "out": "code/ch13_evals/pass_metrics.py" },
+    { "doc": "docs/13-agent-evals/README.md", "block": 1, "out": "code/ch13_evals/trajectory_checks.py" },
+    { "doc": "docs/13-agent-evals/README.md", "block": 2, "out": "code/ch13_evals/llm_judge.py" },
+    { "doc": "docs/13-agent-evals/README.md", "block": 3, "out": "code/ch13_evals/sanity_check.py" },
+    { "doc": "docs/13-agent-evals/README.md", "block": 4, "out": "code/ch13_evals/tracing_min.py" }
+  ]
+}

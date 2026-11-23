@@ -3,6 +3,8 @@
 > 作者：青松与桑叶 | 理解本质，而非堆砌框架
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![check](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml/badge.svg)](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Updated](https://img.shields.io/badge/内容更新至-2026.11-brightgreen)
 
 ## 写在前面
@@ -114,12 +116,23 @@ cd awesome-ai-agent-learning
 # 2. 安装依赖（Python 3.11+，MCP SDK 要求）
 pip install -r requirements.txt
 
-# 3. 配置 API Key（支持 OpenAI / DeepSeek / 通义千问等任何 OpenAI 兼容接口）
+# 3. 配置 API Key（全项目统一这三个变量，支持任何 OpenAI 兼容接口）
 export API_KEY="your-api-key"
 export BASE_URL="https://api.openai.com/v1"
 export MODEL="gpt-4o-mini"
 
 # 4. 开始学习！新手从第1章开始；有基础的可以直接跳到第9章看 2026 的新东西
+```
+
+**文档之外，还有一份能直接运行的代码。** [`code/`](code/README.md) 目录收录了 41 个示例脚本，由工具从各章 Markdown 中抽取生成，CI 保证两者永远一致：
+
+```bash
+# 不需要密钥就能跑的两个例子
+python code/ch13_evals/pass_metrics.py      # 体会 pass@k 与 pass^k 的差距
+python code/ch11_frameworks/check_repos.py  # 核查框架活跃度（需联网）
+
+# 改完文档后的自检（无需安装任何依赖）
+python tools/check_repo.py
 ```
 
 ## 2026 年，这几件事你必须知道
@@ -210,7 +223,12 @@ export MODEL="gpt-4o-mini"
 
 **代码能在本地运行吗？**
 
-第 1–8 章的代码沿用原有的实测约定。第 9–13 章的示例代码依据官方 SDK 文档与规范编写，**但未在本仓库的 CI 中逐条执行验证**（本仓库目前没有 CI）。运行遇到出入请以官方文档为准，并欢迎提 Issue 指正 —— 我们不会把"未验证"说成"已验证"。
+分两层说，不含糊：
+
+- **有机制保障的部分**：CI 对全部 76 个文档代码块和 `code/` 下 41 个脚本做语法编译检查，并校验文档与代码同步、内部链接有效、配置约定统一。每次 push 和 PR 都会跑。
+- **没有机制保障的部分**：CI **不会**真的调用 LLM API 或启动服务去执行这些脚本（那需要密钥和外部服务）。所以"在你的环境上一次跑通"仍需自己验证。
+
+遇到跑不通的情况请提 Issue，附上章节、报错和你的环境 —— 我们不会把"未验证"说成"已验证"。配置约定见 [code/README.md](code/README.md)。
 
 **为什么有的章节标 ⏳ 却点不开？**
 
@@ -230,16 +248,25 @@ export MODEL="gpt-4o-mini"
 
 ## 贡献指南
 
-- **提交 Issue**：发现错误、有改进建议、或想请求新内容
+**完整的贡献规范见 [CONTRIBUTING.md](CONTRIBUTING.md)**，里面写清了本地自检、配置约定、代码同步机制和转译登记要求。最常用的几种方式：
+
+- **提交 Issue**：发现错误、有改进建议、或想请求新内容（已有错误报告和资源推荐两套模板）
 - **提交 PR**：修复 Bug、优化代码、补充内容、翻译文档
 - **编写新章节**：先开 Issue 讨论大纲，确认后开始编写
 - **补充踩坑记录与评测集**：这是对本项目最有价值的贡献之一
 - **转译投稿**：请一并提交来源链接与许可说明，并在 [SOURCES.md](SOURCES.md) 登记
 
+提交前跑一下自检，能省去大部分来回：
+
+```bash
+python tools/check_repo.py
+```
+
 ## 更新日志
 
 | 日期 | 内容 |
 |------|------|
+| 2026-11-23 | **工程化**：新增 `code/`（41 个可运行脚本，由文档自动生成）、CI 自检 workflow、`tools/` 检查脚本、`CONTRIBUTING.md`、Issue/PR 模板；修复第8–13章环境变量三套写法导致的运行失败，全仓库统一为 `API_KEY`/`BASE_URL`/`MODEL` |
 | 2026-11-23 | 新增第 9–12 章与评估章（MCP / 上下文工程 / 框架全景 / A2A / 评估）；更新第1章发展历程至 2026；重排路线图并修复全部断链；按 GitHub API 实测更新资源表（标注 AutoGen 归档、移除失效链接）；新增 SOURCES.md 与 requirements.txt |
 | 2025 及更早 | 第 8 章 Agent 行为工程；Agent 与 RL 的术语辨析、资源收录标准；重写为原创中文教程 |
 

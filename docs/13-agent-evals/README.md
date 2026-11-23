@@ -229,9 +229,15 @@ BFCL 的"无关性检测"这一轨特别值得注意：**一个 AST 满分但无
 ```python
 # llm_judge.py —— 带 rubric 的裁判
 import json
+import os
+
 from openai import OpenAI
 
-client = OpenAI()
+client = OpenAI(
+    api_key=os.getenv("API_KEY", "your-api-key"),
+    base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
+)
+MODEL = os.getenv("MODEL", "gpt-4o-mini")
 
 RUBRIC = """你是评测裁判。按以下四个维度各打 1-5 分，只输出 JSON。
 
@@ -251,7 +257,7 @@ RUBRIC = """你是评测裁判。按以下四个维度各打 1-5 分，只输出
 
 def judge(question: str, answer: str, evidence: str) -> dict:
     resp = client.chat.completions.create(
-        model="gpt-4o-mini",       # 生产环境建议换一个与被测不同的模型
+        model=MODEL,               # 生产环境建议换一个与被测不同的模型
         messages=[
             {"role": "system", "content": RUBRIC},
             {"role": "user", "content": f"问题：{question}\n\n可用证据：{evidence}\n\n待评答案：{answer}"},

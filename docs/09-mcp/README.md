@@ -193,11 +193,16 @@ asyncio.run(main())
 # bridge.py —— MCP 工具 → OpenAI Function Calling 格式
 import asyncio
 import json
+import os
 
 from openai import OpenAI
 from mcp import Client
 
-llm = OpenAI()  # 沿用第2章的环境变量配置
+llm = OpenAI(
+    api_key=os.getenv("API_KEY", "your-api-key"),
+    base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
+)
+MODEL = os.getenv("MODEL", "gpt-4o-mini")
 
 
 async def run(user_question: str) -> str:
@@ -223,7 +228,7 @@ async def run(user_question: str) -> str:
         # 3) 熟悉的 ReAct 循环，和第4章一模一样
         for _ in range(10):
             resp = llm.chat.completions.create(
-                model="gpt-4o-mini",
+                model=MODEL,
                 messages=messages,
                 tools=llm_tools,
             )

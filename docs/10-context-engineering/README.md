@@ -158,9 +158,15 @@ Claude Code 的做法是：保留架构决策、未解决的 bug、实现细节�
 
 ```python
 # compaction.py —— 上下文压缩
+import os
+
 from openai import OpenAI
 
-client = OpenAI()
+client = OpenAI(
+    api_key=os.getenv("API_KEY", "your-api-key"),
+    base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
+)
+MODEL = os.getenv("MODEL", "gpt-4o-mini")
 
 # 压缩提示词：注意它是"替换"默认总结逻辑，不是补充
 COMPACT_PROMPT = """请把下面这段 Agent 工作轨迹压缩成一份交接摘要。
@@ -207,7 +213,7 @@ def compact(messages: list, keep_recent: int = 6) -> list:
     )
 
     resp = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model=MODEL,
         messages=[
             {"role": "system", "content": COMPACT_PROMPT},
             {"role": "user", "content": transcript},
@@ -397,9 +403,15 @@ def update_progress(done: str = "", next_step: str = "", fact: str = "") -> str:
 
 ```python
 # subagent.py —— 子代理隔离
+import os
+
 from openai import OpenAI
 
-client = OpenAI()
+client = OpenAI(
+    api_key=os.getenv("API_KEY", "your-api-key"),
+    base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
+)
+MODEL = os.getenv("MODEL", "gpt-4o-mini")
 
 # 子代理的系统提示：最重要的是"输出形状"的硬约束
 WORKER_SYSTEM = """你是一个只读研究助手。工作到能回答问题为止，然后停下。
@@ -428,7 +440,7 @@ def run_subagent(task_spec: str, tools: list, tool_executor, max_turns: int = 12
 
     for _ in range(max_turns):
         resp = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=MODEL,
             messages=[{"role": "system", "content": WORKER_SYSTEM}] + messages,
             tools=tools,
         )

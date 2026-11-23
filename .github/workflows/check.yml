@@ -1,0 +1,29 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  repo-check:
+    name: 文档与代码自检
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 链接 / 语法 / 同步 / 约定检查
+        run: python tools/check_repo.py
+
+      - name: 编译检查 code/ 下所有脚本
+        run: python -m compileall -q code
+
+      - name: 编译检查 tools/ 下的自检脚本
+        run: python -m compileall -q tools

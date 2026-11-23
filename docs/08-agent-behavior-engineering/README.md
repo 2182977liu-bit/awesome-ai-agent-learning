@@ -126,9 +126,10 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.getenv("OPENAI_API_KEY"),
-    base_url=os.getenv("OPENAI_BASE_URL"),  # 兼容各种 API 端点
+    api_key=os.getenv("API_KEY", "your-api-key"),
+    base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
+MODEL = os.getenv("MODEL", "gpt-4o")  # 本章默认用更强的模型，见下方说明
 
 def run_agent_with_discipline(task: str) -> str:
     """
@@ -141,7 +142,7 @@ def run_agent_with_discipline(task: str) -> str:
         Agent 的回复
     """
     response = client.chat.completions.create(
-        model=os.getenv("MODEL", "gpt-4o"),
+        model=MODEL,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"请完成以下任务：{task}"},
@@ -396,9 +397,10 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.getenv("OPENAI_API_KEY"),
-    base_url=os.getenv("OPENAI_BASE_URL"),
+    api_key=os.getenv("API_KEY", "your-api-key"),
+    base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
+MODEL = os.getenv("MODEL", "gpt-4o")
 
 
 class GatedAgentWorkflow:
@@ -418,7 +420,7 @@ class GatedAgentWorkflow:
             设计文档
         """
         response = client.chat.completions.create(
-            model=os.getenv("MODEL", "gpt-4o"),
+            model=MODEL,
             messages=[
                 {
                     "role": "system",
@@ -448,7 +450,7 @@ class GatedAgentWorkflow:
         self.gate.check_gate("design_approved")
 
         response = client.chat.completions.create(
-            model=os.getenv("MODEL", "gpt-4o"),
+            model=MODEL,
             messages=[
                 {
                     "role": "system",
@@ -478,7 +480,7 @@ class GatedAgentWorkflow:
         self.gate.check_gate("plan_approved")
 
         response = client.chat.completions.create(
-            model=os.getenv("MODEL", "gpt-4o"),
+            model=MODEL,
             messages=[
                 {
                     "role": "system",
@@ -556,9 +558,10 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.getenv("OPENAI_API_KEY"),
-    base_url=os.getenv("OPENAI_BASE_URL"),
+    api_key=os.getenv("API_KEY", "your-api-key"),
+    base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
+MODEL = os.getenv("MODEL", "gpt-4o")
 
 
 def dispatch_subagent(
@@ -612,7 +615,7 @@ def dispatch_subagent(
     ]
 
     response = client.chat.completions.create(
-        model=os.getenv("MODEL", "gpt-4o"),
+        model=MODEL,
         messages=messages,
         temperature=0.0,
     )
@@ -850,9 +853,10 @@ import json
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.getenv("OPENAI_API_KEY"),
-    base_url=os.getenv("OPENAI_BASE_URL"),
+    api_key=os.getenv("API_KEY", "your-api-key"),
+    base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
+MODEL = os.getenv("MODEL", "gpt-4o")
 
 
 # ============================================================
@@ -961,7 +965,7 @@ def dispatch_subagent(task: str, role: str, context: str) -> str:
     ]
 
     response = client.chat.completions.create(
-        model=os.getenv("MODEL", "gpt-4o"),
+        model=MODEL,
         messages=messages,
         temperature=0.0,
     )
@@ -1034,7 +1038,7 @@ class DisciplinedAgent:
     def _run_design(self, requirement: str) -> str:
         """设计阶段"""
         response = client.chat.completions.create(
-            model=os.getenv("MODEL", "gpt-4o"),
+            model=MODEL,
             messages=[
                 {"role": "system", "content": BEHAVIOR_SPEC},
                 {
@@ -1048,7 +1052,7 @@ class DisciplinedAgent:
     def _run_plan(self, design: str) -> str:
         """计划阶段"""
         response = client.chat.completions.create(
-            model=os.getenv("MODEL", "gpt-4o"),
+            model=MODEL,
             messages=[
                 {"role": "system", "content": BEHAVIOR_SPEC},
                 {
@@ -1102,9 +1106,9 @@ if __name__ == "__main__":
 1. 设置环境变量：
 
 ```bash
-export OPENAI_API_KEY="your-api-key"
-export OPENAI_BASE_URL="https://api.openai.com/v1"  # 或其他兼容端点
-export MODEL="gpt-4o"
+export API_KEY="your-api-key"
+export BASE_URL="https://api.openai.com/v1"  # 或其他兼容端点
+export MODEL="gpt-4o"  # 本章默认 gpt-4o；其余章节默认 gpt-4o-mini，都可用 MODEL 覆盖
 ```
 
 2. 运行：
