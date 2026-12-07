@@ -1,13 +1,26 @@
-# AI Agent 从入门到实战
+<div align="center">
 
-> 作者：青松与桑叶 | 理解本质，而非堆砌框架
+# 🤖 AI Agent 从入门到实战
+
+**理解本质，而非堆砌框架**
+
+不依赖框架，用纯 Python 从零构建 Agent 的保姆级中文教程 · 作者：青松与桑叶
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![check](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml/badge.svg)](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Updated](https://img.shields.io/badge/内容更新至-2026.11-brightgreen)
+[![Stars](https://img.shields.io/github/stars/2182977liu-bit/awesome-ai-agent-learning?logo=github&label=Stars)](https://github.com/2182977liu-bit/awesome-ai-agent-learning/stargazers)
 
 **简体中文** | [English](README.en-US.md)
+
+[🚀 快速开始](#快速开始) · [🗺️ 学习路线图](#学习路线图) · [💻 可运行代码](code/README.md) · [🔥 2026 必读](#2026-年这几件事你必须知道) · [❓ 常见问题](#常见问题) · [🤝 参与贡献](#贡献指南)
+
+**13 章已完成 · 41 个可运行脚本 · 76 个文档代码块 CI 校验 · 每一步都有中文注释**
+
+</div>
+
+---
 
 ## 写在前面
 
@@ -283,3 +296,15 @@ python tools/check_repo.py
 ## 关于作者
 
 **青松与桑叶** —— 一个热爱 AI 技术的开发者，相信最好的学习方式是动手实践。写这个教程的初衷很简单：希望让每一个想学 Agent 的人都能找到一条清晰、可操作的学习路径。如果你在学习过程中有任何问题，欢迎通过 GitHub Issue 与我交流。
+
+---
+
+## ⭐ Star 增长曲线
+
+如果这个教程对你有帮助，欢迎点一个 ⭐ —— 每一颗星都是持续更新的动力，也能让更多学习者看到这个项目。
+
+<div align="center">
+
+[![Star History Chart](https://api.star-history.com/svg?repos=2182977liu-bit/awesome-ai-agent-learning&type=Date)](https://star-history.com/#2182977liu-bit/awesome-ai-agent-learning&Date)
+
+</div>
