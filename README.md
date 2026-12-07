@@ -7,6 +7,8 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Updated](https://img.shields.io/badge/内容更新至-2026.11-brightgreen)
 
+**简体中文** | [English](README.en-US.md)
+
 ## 写在前面
 
 2024 年到 2025 年，AI Agent 迎来了爆发式增长。而到了 2026 年，这个领域发生的变化比前两年加起来还大：MCP 成了工具连接的事实标准并搬进了 Linux Foundation，A2A 让不同厂商的 Agent 开始互相协作，AutoGen 归档、微软把两个框架合成了一个，"上下文工程"取代"提示词工程"成了新的核心话题。
