@@ -1,0 +1,289 @@
+# AI Agent from Beginner to Practice
+
+> Authors: Qingsong & Sangye (青松与桑叶) | Understand the essence, rather than stacking frameworks
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![check](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml/badge.svg)](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
+![Updated](https://img.shields.io/badge/content-2026.11-brightgreen)
+
+**简体中文**：[README.md](README.md) | **English** (this page)
+
+> This is the English edition of the README. The tutorial chapters themselves are written in Chinese; this page mirrors the full project overview so English-speaking visitors can understand what the project offers, how it is organized, and how to contribute.
+
+## Foreword
+
+From 2024 to 2025, AI Agents experienced explosive growth. And in 2026, the field changed more than in the previous two years combined: MCP became the de facto standard for tool connectivity and moved into the Linux Foundation, A2A enabled agents from different vendors to collaborate, AutoGen was archived as Microsoft merged two frameworks into one, and "context engineering" replaced "prompt engineering" as the new core topic.
+
+**This repository went through a major update accordingly.** The old version was stuck in the 2024–2025 mindset, with half of the roadmap chapters left empty. This update fills in the five missing pieces — the protocol layer, context engineering, framework selection, multi-agent collaboration, and evaluation — and cleans up every dead link and outdated recommendation.
+
+My teaching philosophy has not changed: **understand the principles first, then learn the frameworks; write code first, then study the theory.** Only by building an Agent from scratch in pure Python can you truly understand what frameworks like LangGraph and the Claude Agent SDK are doing for you. Otherwise, you are just calling APIs, not building intelligent agents.
+
+One event in 2026 makes the value of this approach especially clear: **OpenAI announced that Agent Builder would be retired on November 30, 2026**, officially recommending the Agents SDK for workflows that need to keep running as code. Visual platforms come and go; the underlying principles stay.
+
+The biggest difference between this tutorial and others: it is **hand-holding step-by-step**, **starts from zero**, and **every step is runnable**. It will not assume you already know something, will not skip any critical step, and will not bury you in jargon. Every line of code has Chinese comments, and every concept has a plain-language explanation.
+
+> **About content sources**: the project is primarily original Chinese content. Chapters 9–13, added in 2026-11, were written by **translating and integrating multiple primary sources** — English first-party materials serve as the factual basis, reorganized and rewritten in Chinese, with original explanations, code, and exercises added. Each chapter lists its sources at the top; per-chapter details of sources, changes, and original parts are recorded in **[SOURCES.md](SOURCES.md)**.
+
+## What You Will Gain
+
+- 🧠 Understand the core principles of AI Agents (ReAct, tool calling, memory systems, planning and reflection)
+- 💻 Build a complete Agent from scratch in pure Python without relying on any framework
+- 🔌 Master **MCP** and turn tools into plug-and-play, cross-framework reusable standard components
+- 🧮 Master **context engineering** so your Agent can work for hours without drifting
+- 🧭 Read the **2026 framework landscape** and choose by scenario instead of memorizing leaderboards
+- 🤝 Understand the **A2A protocol** so mutually opaque agents can collaborate safely
+- 📊 Build an **evaluation and observability** loop, and decide on shipping with pass^k instead of "feels fine"
+- 🎯 Runnable code at every step — learn by doing
+
+## Who Should Read This
+
+- Developers with basic Python skills (no AI background required)
+- Engineers who want to understand Agent principles without slogging through papers
+- Product managers / data analysts who want to boost their productivity with Agent technology
+- Students who want to learn AI Agent technology systematically
+- **Developers who read 2024–2025 tutorials and want to know what actually changed** (start directly from Chapter 9)
+
+## Learning Roadmap
+
+```
+Part 1          Part 2          Part 3                  Part 4              Part 5
+Cognition  ──→  Building  ──→  Protocols & Context ──→  Frameworks & A2A ──→  Evals & Shipping
+Essence         From zero       MCP + context eng.      Selection + multi    Evals + capstone
+Ch 1-3          Ch 4-8          Ch 9-10                 Ch 11-12             Ch 13+
+```
+
+### Part 1: Cognition — Understanding the Essence of Agents
+
+| Chapter | Title | Core Content | Status |
+|------|------|----------|------|
+| Ch 1 | [What Is an AI Agent](docs/01-what-is-agent/README.md) | Definition, terminology vs RL agents, core capabilities, history (updated to 2026) | ✅ |
+| Ch 2 | [LLM Basics](docs/02-llm-basics/README.md) | LLM principles, API calls, prompt engineering | ✅ |
+| Ch 3 | [Core Components of an Agent](docs/03-agent-components/README.md) | Brain (LLM), tools, memory, planning | ✅ |
+
+### Part 2: Building — Building an AI Agent from Scratch
+
+| Chapter | Title | Core Content | Status |
+|------|------|----------|------|
+| Ch 4 | [Writing Your First Agent](docs/04-first-agent/README.md) | Basic LLM calls → adding tools → the ReAct loop | ✅ |
+| Ch 5 | [Giving Agents Memory](docs/05-agent-memory/README.md) | Short-term memory, long-term memory, context management | ✅ |
+| Ch 6 | [Giving Agents Tools](docs/06-agent-tools/README.md) | Function calling, custom tools, tool chains | ✅ |
+| Ch 7 | [Teaching Agents to Plan](docs/07-agent-planning/README.md) | Plan-and-Solve, reflection, self-correction | ✅ |
+| Ch 8 | [Agent Behavior Engineering](docs/08-agent-behavior-engineering/README.md) | Skills as code, anti-rationalization, gating systems, sub-agent architecture | ✅ |
+
+### Part 3: Protocols & Context — The New Fundamentals of 2026 🆕
+
+| Chapter | Title | Core Content | Status |
+|------|------|----------|------|
+| Ch 9 | [MCP: Plug-and-Play Tools](docs/09-mcp/README.md) | Host/Client/Server, Tools/Resources/Prompts, the 2026-07-28 stateless spec, MRTR | ✅ translated & integrated |
+| Ch 10 | [Context Engineering](docs/10-context-engineering/README.md) | Attention budget, tool-result clearing, compaction, structured notes, sub-agent isolation, cross-window handoff | ✅ translated & integrated |
+
+### Part 4: Frameworks & Collaboration — Selection and Practice 🆕
+
+| Chapter | Title | Core Content | Status |
+|------|------|----------|------|
+| Ch 11 | [The 2026 Agent Framework Landscape](docs/11-frameworks-2026/README.md) | Framework comparison, ecosystem shifts (AutoGen archived), scenario-based selection, activity self-check script | ✅ integrated |
+| Ch 12 | [Multi-Agent Collaboration & A2A](docs/12-multi-agent-a2a/README.md) | Four collaboration patterns, Agent Card, task lifecycle, three protocol bindings, A2UI/AG-UI | ✅ translated & integrated |
+
+### Part 5: Evaluation & Shipping — Homework Before and After Launch
+
+| Chapter | Title | Core Content | Status |
+|------|------|----------|------|
+| Ch 13 | [Agent Evaluation & Observability](docs/13-agent-evals/README.md) | pass@k vs pass^k, hard trajectory constraints, LLM-as-judge, measurement error, OTel GenAI | ✅ integrated |
+| Ch 14 | [LangGraph in Practice](docs/14-langgraph/README.md) | Graph structures, state management, persistence, human-in-the-loop interrupts | ⏳ planned |
+| Ch 15 | [Dify & Low-Code Platforms](docs/15-dify/README.md) | Low-code agents, workflow orchestration, trade-offs vs code-first | ⏳ planned |
+| Ch 16 | [RAG Knowledge-Base Agent](docs/16-rag-agent/README.md) | Document parsing, vector retrieval, knowledge Q&A | ⏳ planned |
+| Capstone | [Intelligent Research Assistant](docs/17-capstone/README.md) | Combine everything into a complete Agent application | ⏳ planned |
+
+> ✅ = completed | 🚧 = in progress | ⏳ = planned (files not created yet; links unavailable)
+>
+> **Honest note**: chapters marked ⏳ are plans only, with no content. This update deliberately ships no placeholder files just to "look complete".
+
+## What Each Chapter Contains
+
+Every chapter follows a consistent teaching structure:
+
+- **Concept explanation**: core concepts in plain language with diagrams, no jargon overload
+- **Complete code**: runnable Python code for every step, with detailed Chinese comments
+- **Execution demo**: the run process and expected output
+- **Hands-on exercises**: graded exercises at the end of each chapter
+- **Pitfall records**: common errors and how to troubleshoot them
+- **Source statement** (translated chapters): primary sources and their usage listed at the top
+
+## Quick Start
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/2182977liu-bit/awesome-ai-agent-learning.git
+cd awesome-ai-agent-learning
+
+# 2. Install dependencies (Python 3.11+, required by the MCP SDK)
+pip install -r requirements.txt
+
+# 3. Configure your API key (these three variables are used project-wide;
+#    any OpenAI-compatible endpoint works)
+export API_KEY="your-api-key"
+export BASE_URL="https://api.openai.com/v1"
+export MODEL="gpt-4o-mini"
+
+# 4. Start learning! Beginners start at Chapter 1;
+#    experienced readers can jump straight to Chapter 9 for what's new in 2026.
+```
+
+**Beyond the docs, there is a directly runnable code directory.** [`code/`](code/README.md) contains 41 example scripts extracted from the chapter Markdown by tooling; CI guarantees the two stay in sync:
+
+```bash
+# Two examples that run without any API key
+python code/ch13_evals/pass_metrics.py      # feel the gap between pass@k and pass^k
+python code/ch11_frameworks/check_repos.py  # verify framework activity (needs network)
+
+# Self-check after editing docs (no dependencies required)
+python tools/check_repo.py
+```
+
+## Five Things You Must Know in 2026
+
+If you last studied Agents in 2024–2025, the following five changes will directly overturn old assumptions. See the linked chapters for details.
+
+| Change | Explanation | Details |
+|------|------|------|
+| **MCP became public infrastructure** | Donated by Anthropic to the Linux Foundation's AAIF in 2025-12; the 2026-07-28 spec switched to a **stateless core**, the biggest revision since its inception | [Ch 9](docs/09-mcp/README.md) |
+| **Context engineering replaced prompt engineering** | Bigger windows don't fix attention dilution; clearing, compaction, note-taking, and isolation do | [Ch 10](docs/10-context-engineering/README.md) |
+| **AutoGen is archived** | Microsoft merged AutoGen and Semantic Kernel into the Microsoft Agent Framework; do not pick AutoGen for new projects | [Ch 11](docs/11-frameworks-2026/README.md) |
+| **A2A lets agents collaborate** | Over 150 supporting organizations at its first anniversary; joined AAIF in 2026-08 alongside MCP | [Ch 12](docs/12-multi-agent-a2a/README.md) |
+| **Reliability matters more than peak capability** | Agents averaging >60% success on τ-bench drop below 25% at pass^8 | [Ch 13](docs/13-agent-evals/README.md) |
+
+## Recommended Learning Resources
+
+All entries below were verified via the GitHub API on **2026-11-23** (stars / archived status / last push).
+
+### Systematic Tutorials
+
+| Project | Description | Stars | Last Push | Link |
+|------|------|------|---------|------|
+| Datawhale Hello-Agents | The most systematic Chinese Agent tutorial | 87.6k | 2026-11-13 | [GitHub](https://github.com/datawhalechina/hello-agents) |
+| Microsoft AI Agents for Beginners | Microsoft's official Agent beginner course | 80.8k | 2026-11-17 | [GitHub](https://github.com/microsoft/ai-agents-for-beginners) |
+| GenAI Agents | A large collection of Agent implementations | 25.1k | 2026-11-02 | [GitHub](https://github.com/NirDiamant/GenAI_Agents) |
+| AI Agents From Scratch | Build agents from zero, no framework dependency | 4.9k | 2026-07-24 | [GitHub](https://github.com/pguso/ai-agents-from-scratch) |
+
+### Protocols & Standards (new in 2026, read these first)
+
+| Project | Description | Stars | Last Push | Link |
+|------|------|------|---------|------|
+| MCP Specification | The tool-connectivity standard, 2026-07-28 edition | 9.8k | 2026-11-22 | [GitHub](https://github.com/modelcontextprotocol/modelcontextprotocol) |
+| MCP Python SDK | Official Python implementation (v2 API) | 24.9k | 2026-11-17 | [GitHub](https://github.com/modelcontextprotocol/python-sdk) |
+| MCP Servers | Official and community server collection | 92.2k | 2026-11-19 | [GitHub](https://github.com/modelcontextprotocol/servers) |
+| A2A Protocol | The agent interoperability standard | 26.6k | 2026-11-20 | [GitHub](https://github.com/a2aproject/A2A) |
+| Agent Skills Spec | An open format for reusable agent expertise | 27.5k | 2026-11-04 | [GitHub](https://github.com/agentskills/agentskills) |
+| AGENTS.md | An open format for guiding coding agents | 25.7k | 2026-09-10 | [GitHub](https://github.com/agentsmd/agents.md) |
+| Agentic AI Foundation | Neutral governance home of MCP / A2A / Agent Skills | — | — | [Website](https://aaif.io/) |
+
+### Frameworks
+
+| Project | Description | Stars | Last Push | Link |
+|------|------|------|---------|------|
+| LangGraph | Graph orchestration + persistence; first choice for complex stateful flows | 45.3k | 2026-11-22 | [GitHub](https://github.com/langchain-ai/langgraph) |
+| LangChain | The LLM application framework with the broadest integration catalog | 150.0k | 2026-11-22 | [GitHub](https://github.com/langchain-ai/langchain) |
+| Deep Agents | A long-task harness with built-in context management | 31.5k | 2026-11-22 | [GitHub](https://github.com/langchain-ai/deepagents) |
+| OpenAI Agents SDK | Lightweight primitives + handoffs + guardrails | 30.8k | 2026-11-23 | [GitHub](https://github.com/openai/openai-agents-python) |
+| Claude Agent SDK | The same agent loop that powers Claude Code | 8.6k | 2026-11-20 | [GitHub](https://github.com/anthropics/claude-agent-sdk-python) |
+| CrewAI | Role-based multi-agent; fastest for prototypes | 61.2k | 2026-11-21 | [GitHub](https://github.com/crewAIInc/crewAI) |
+| Google ADK | Multi-language, multimodal, deepest A2A support | 22.3k | 2026-11-21 | [GitHub](https://github.com/google/adk-python) |
+| Microsoft Agent Framework | Official successor of AutoGen + Semantic Kernel | — | — | [Docs](https://learn.microsoft.com/agent-framework/) · [Go edition](https://github.com/microsoft/agent-framework-go) |
+| Pydantic AI | Type-safe Python agents | 21.3k | 2026-11-23 | [GitHub](https://github.com/pydantic/pydantic-ai) |
+| smolagents | A minimalist code-agent, great for reading the source | 30.5k | 2026-11-20 | [GitHub](https://github.com/huggingface/smolagents) |
+| Mastra | A full-stack TypeScript agent framework | 29.7k | 2026-11-23 | [GitHub](https://github.com/mastra-ai/mastra) |
+| Dify | Open-source LLM application development platform | 161.7k | 2026-11-23 | [GitHub](https://github.com/langgenius/dify) |
+| ⚠️ Microsoft AutoGen | **Archived (read-only)**; use the Microsoft Agent Framework for new projects | 62.0k | 2026-11-12 | [GitHub](https://github.com/microsoft/autogen) |
+| MetaGPT | Multi-agent meta-programming framework (updates have slowed) | 71.4k | 2026-01-21 | [GitHub](https://github.com/FoundationAgents/MetaGPT) |
+| Langchain-Chatchat | Chinese knowledge-base Q&A (no updates for a year; choose with care) | 38.7k | 2025-11-10 | [GitHub](https://github.com/chatchat-space/Langchain-Chatchat) |
+
+### Memory, Evaluation & Observability (new in 2026)
+
+| Project | Description | Stars | Last Push | Link |
+|------|------|------|---------|------|
+| Mem0 | A memory layer for agents | 69.4k | 2026-11-18 | [GitHub](https://github.com/mem0ai/mem0) |
+| Letta | Stateful agent services | 25.5k | 2026-10-18 | [GitHub](https://github.com/letta-ai/letta) |
+| DeepEval | LLM / Agent evaluation framework | 19.6k | 2026-11-23 | [GitHub](https://github.com/confident-ai/deepeval) |
+| Arize Phoenix | Tracing and evaluation | 12.4k | 2026-11-22 | [GitHub](https://github.com/Arize-ai/phoenix) |
+| OpenLLMetry | OpenTelemetry-based LLM instrumentation | 7.5k | 2026-11-22 | [GitHub](https://github.com/traceloop/openllmetry) |
+| τ²-bench | A multi-turn agent benchmark with policy constraints | 2.5k | 2026-11-21 | [GitHub](https://github.com/sierra-research/tau2-bench) |
+
+**Inclusion criteria**: this list only accepts **publicly verifiable teaching projects or open-source codebases that directly help learners** — you can read the source, reproduce it, and it is not a pure traffic-redirect page. Third-party skill/tool marketplaces, paywalled platforms, and promotional submissions are out of scope. If you believe a project meets these criteria, feel free to open a PR explaining what problem it solves and how to reproduce it.
+
+**Status annotation convention**: stars are a historical accumulation; `archived` status and the last push date reflect the current state. This list honestly marks archived and stalled projects instead of hiding them. You can re-verify with the [script from Chapter 11](docs/11-frameworks-2026/README.md).
+
+## FAQ
+
+**What background do I need?**
+
+Just basic Python. If you can write simple functions and understand lists and dictionaries, you can start. No AI or ML background is required. Note that the MCP SDK in Chapter 9 requires **Python 3.11+**.
+
+**Do I need a paid API?**
+
+No. The tutorial supports multiple LLM providers; you can complete the exercises with free tiers from DeepSeek, Qwen, and others. An OpenAI API key works too.
+
+**I already read 2024–2025 Agent tutorials. Do I need to start over?**
+
+No. Chapters 1–8 cover principles and hand-written implementations, which have not gone stale. You can start directly from **Chapter 9** to catch up on the five new topics of 2026: MCP, context engineering, framework selection, A2A, and evaluation.
+
+**Does the code run locally?**
+
+Two layers, stated plainly:
+
+- **What is mechanically guaranteed**: CI compiles all 76 documentation code blocks and all 41 scripts under `code/`, and verifies doc-code sync, internal links, and configuration conventions. It runs on every push and PR.
+- **What is not mechanically guaranteed**: CI does **not** actually call LLM APIs or start services to execute these scripts (that would require keys and external services). So "runs on your machine on the first try" still needs your own verification.
+
+If something fails to run, please open an Issue with the chapter, the error, and your environment — we will never claim "verified" for something unverified. Configuration conventions are in [code/README.md](code/README.md).
+
+**Why do some chapters marked ⏳ fail to open?**
+
+Because they genuinely have not been written yet. We would rather leave blanks than pad the repo with placeholder files.
+
+**Is "Agent" / "planning" here the same as in reinforcement learning?**
+
+No. In RL, an agent is the abstract decision-making entity interacting with an environment in an MDP, and planning means searching for optimal action sequences given a known environment model. This tutorial's AI Agent is an implementation with "an LLM as the decision core"; planning means task decomposition and step generation, with no explicit environment model and no optimality guarantee. See the full discussion and terminology table in [Chapter 1, sections 1.2 / 1.4](docs/01-what-is-agent/README.md).
+
+**Could the translated content be distorted?**
+
+Every translated chapter lists its primary sources at the top, and [SOURCES.md](SOURCES.md) records sources, changes, and original parts per chapter. Protocol field names, enum values, and version numbers are always checked against official specs; when secondary sources conflict with official ones, the official version wins and the conflict is noted in the text (e.g., the A2A version-number case). Vendor opinions are explicitly labeled and never treated as industry standards.
+
+**How do I contribute?**
+
+Issues for problems and suggestions are welcome, and so are PRs. See the [contributing guide](#contributing) below.
+
+## Contributing
+
+**The full contribution guide is in [CONTRIBUTING.md](CONTRIBUTING.md)** — local self-checks, configuration conventions, the code-sync mechanism, and translation registration requirements. The most common ways:
+
+- **Open an Issue**: report errors, suggest improvements, or request new content (templates exist for bug reports and resource recommendations)
+- **Open a PR**: fix bugs, improve code, add content, or translate docs
+- **Write a new chapter**: open an Issue to discuss the outline first, then start writing once confirmed
+- **Add pitfall records and eval sets**: among the most valuable contributions to this project
+- **Translation submissions**: include source links and license notes, and register them in [SOURCES.md](SOURCES.md)
+
+Run the self-check before submitting to save most of the back-and-forth:
+
+```bash
+python tools/check_repo.py
+```
+
+## Changelog
+
+| Date | Content |
+|------|------|
+| 2026-11-23 | **Engineering**: added `code/` (41 runnable scripts auto-generated from the docs), the CI self-check workflow, `tools/` check scripts, `CONTRIBUTING.md`, and Issue/PR templates; fixed run failures caused by three different environment-variable styles in Chapters 8–13, unified project-wide to `API_KEY`/`BASE_URL`/`MODEL` |
+| 2026-11-23 | Added Chapters 9–12 and the evaluation chapter (MCP / context engineering / framework landscape / A2A / evals); updated the Chapter 1 history to 2026; reorganized the roadmap and fixed all dead links; refreshed the resource tables with GitHub API measurements (marking AutoGen's archival, removing dead links); added SOURCES.md and requirements.txt |
+| 2025 and earlier | Chapter 8 on agent behavior engineering; Agent-vs-RL terminology discussion and resource inclusion criteria; rewritten as an original Chinese tutorial |
+
+## Acknowledgements
+
+Thanks to the open-source community and all the excellent teaching projects. Special thanks to Datawhale, Microsoft, and the LangChain community for their sustained investment in AI education, and to Anthropic, Google, and the Linux Foundation / AAIF for their work on open protocols — the factual basis of Chapters 9–13 draws heavily on their public specs and engineering blogs, with detailed attribution in [SOURCES.md](SOURCES.md). And thanks to everyone who reads, suggests, and contributes.
+
+## License
+
+This project is open-sourced under the [MIT License](LICENSE); you are free to use, modify, and distribute it. Attribution for translated and integrated parts is in [SOURCES.md](SOURCES.md).
+
+## About the Authors
+
+**Qingsong & Sangye (青松与桑叶)** — developers who love AI technology and believe the best way to learn is by doing. The motivation for this tutorial is simple: to give everyone who wants to learn Agents a clear, actionable learning path. If you have questions along the way, feel free to reach out via GitHub Issues.
