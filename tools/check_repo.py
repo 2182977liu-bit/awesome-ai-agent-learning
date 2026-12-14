@@ -85,7 +85,12 @@ def check_code_files(errors: list[str]) -> int:
 
 
 # 这两个文件的作用就是解释配置约定，必然会提到被禁止的写法，故豁免。
-CONVENTION_ALLOWLIST = {"code/README.md", "CONTRIBUTING.md"}
+CONVENTION_ALLOWLIST = {
+    "code/README.md",
+    "code/README.en-US.md",
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.en-US.md",
+}
 
 
 def check_conventions(errors: list[str]) -> int:

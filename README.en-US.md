@@ -9,7 +9,7 @@
 
 **简体中文**：[README.md](README.md) | **English** (this page)
 
-> This is the English edition of the README. The tutorial chapters themselves are written in Chinese; this page mirrors the full project overview so English-speaking visitors can understand what the project offers, how it is organized, and how to contribute.
+> This is the English edition of the README. **Every chapter also has a full English edition** (`docs/*/README.en-US.md`), sitting side by side with the original Chinese chapter; each page carries a language switcher at the top. One exception: the 41 scripts under `code/` are generated from the Chinese documents, so their comments and prompt strings stay in Chinese.
 
 ## Foreword
 
@@ -23,7 +23,7 @@ One event in 2026 makes the value of this approach especially clear: **OpenAI an
 
 The biggest difference between this tutorial and others: it is **hand-holding step-by-step**, **starts from zero**, and **every step is runnable**. It will not assume you already know something, will not skip any critical step, and will not bury you in jargon. Every line of code has Chinese comments, and every concept has a plain-language explanation.
 
-> **About content sources**: the project is primarily original Chinese content. Chapters 9–13, added in 2026-11, were written by **translating and integrating multiple primary sources** — English first-party materials serve as the factual basis, reorganized and rewritten in Chinese, with original explanations, code, and exercises added. Each chapter lists its sources at the top; per-chapter details of sources, changes, and original parts are recorded in **[SOURCES.md](SOURCES.md)**.
+> **About content sources**: the project is primarily original Chinese content. Chapters 9–13, added in 2026-11, were written by **translating and integrating multiple primary sources** — English first-party materials serve as the factual basis, reorganized and rewritten in Chinese, with original explanations, code, and exercises added. Each chapter lists its sources at the top; per-chapter details of sources, changes, and original parts are recorded in **[SOURCES.en-US.md](SOURCES.en-US.md)**.
 
 ## What You Will Gain
 
@@ -57,39 +57,39 @@ Ch 1-3          Ch 4-8          Ch 9-10                 Ch 11-12             Ch 
 
 | Chapter | Title | Core Content | Status |
 |------|------|----------|------|
-| Ch 1 | [What Is an AI Agent](docs/01-what-is-agent/README.md) | Definition, terminology vs RL agents, core capabilities, history (updated to 2026) | ✅ |
-| Ch 2 | [LLM Basics](docs/02-llm-basics/README.md) | LLM principles, API calls, prompt engineering | ✅ |
-| Ch 3 | [Core Components of an Agent](docs/03-agent-components/README.md) | Brain (LLM), tools, memory, planning | ✅ |
+| Ch 1 | [What Is an AI Agent](docs/01-what-is-agent/README.en-US.md) | Definition, terminology vs RL agents, core capabilities, history (updated to 2026) | ✅ |
+| Ch 2 | [LLM Basics](docs/02-llm-basics/README.en-US.md) | LLM principles, API calls, prompt engineering | ✅ |
+| Ch 3 | [Core Components of an Agent](docs/03-agent-components/README.en-US.md) | Brain (LLM), tools, memory, planning | ✅ |
 
 ### Part 2: Building — Building an AI Agent from Scratch
 
 | Chapter | Title | Core Content | Status |
 |------|------|----------|------|
-| Ch 4 | [Writing Your First Agent](docs/04-first-agent/README.md) | Basic LLM calls → adding tools → the ReAct loop | ✅ |
-| Ch 5 | [Giving Agents Memory](docs/05-agent-memory/README.md) | Short-term memory, long-term memory, context management | ✅ |
-| Ch 6 | [Giving Agents Tools](docs/06-agent-tools/README.md) | Function calling, custom tools, tool chains | ✅ |
-| Ch 7 | [Teaching Agents to Plan](docs/07-agent-planning/README.md) | Plan-and-Solve, reflection, self-correction | ✅ |
-| Ch 8 | [Agent Behavior Engineering](docs/08-agent-behavior-engineering/README.md) | Skills as code, anti-rationalization, gating systems, sub-agent architecture | ✅ |
+| Ch 4 | [Writing Your First Agent](docs/04-first-agent/README.en-US.md) | Basic LLM calls → adding tools → the ReAct loop | ✅ |
+| Ch 5 | [Giving Agents Memory](docs/05-agent-memory/README.en-US.md) | Short-term memory, long-term memory, context management | ✅ |
+| Ch 6 | [Giving Agents Tools](docs/06-agent-tools/README.en-US.md) | Function calling, custom tools, tool chains | ✅ |
+| Ch 7 | [Teaching Agents to Plan](docs/07-agent-planning/README.en-US.md) | Plan-and-Solve, reflection, self-correction | ✅ |
+| Ch 8 | [Agent Behavior Engineering](docs/08-agent-behavior-engineering/README.en-US.md) | Skills as code, anti-rationalization, gating systems, sub-agent architecture | ✅ |
 
 ### Part 3: Protocols & Context — The New Fundamentals of 2026 🆕
 
 | Chapter | Title | Core Content | Status |
 |------|------|----------|------|
-| Ch 9 | [MCP: Plug-and-Play Tools](docs/09-mcp/README.md) | Host/Client/Server, Tools/Resources/Prompts, the 2026-07-28 stateless spec, MRTR | ✅ translated & integrated |
-| Ch 10 | [Context Engineering](docs/10-context-engineering/README.md) | Attention budget, tool-result clearing, compaction, structured notes, sub-agent isolation, cross-window handoff | ✅ translated & integrated |
+| Ch 9 | [MCP: Plug-and-Play Tools](docs/09-mcp/README.en-US.md) | Host/Client/Server, Tools/Resources/Prompts, the 2026-07-28 stateless spec, MRTR | ✅ translated & integrated |
+| Ch 10 | [Context Engineering](docs/10-context-engineering/README.en-US.md) | Attention budget, tool-result clearing, compaction, structured notes, sub-agent isolation, cross-window handoff | ✅ translated & integrated |
 
 ### Part 4: Frameworks & Collaboration — Selection and Practice 🆕
 
 | Chapter | Title | Core Content | Status |
 |------|------|----------|------|
-| Ch 11 | [The 2026 Agent Framework Landscape](docs/11-frameworks-2026/README.md) | Framework comparison, ecosystem shifts (AutoGen archived), scenario-based selection, activity self-check script | ✅ integrated |
-| Ch 12 | [Multi-Agent Collaboration & A2A](docs/12-multi-agent-a2a/README.md) | Four collaboration patterns, Agent Card, task lifecycle, three protocol bindings, A2UI/AG-UI | ✅ translated & integrated |
+| Ch 11 | [The 2026 Agent Framework Landscape](docs/11-frameworks-2026/README.en-US.md) | Framework comparison, ecosystem shifts (AutoGen archived), scenario-based selection, activity self-check script | ✅ integrated |
+| Ch 12 | [Multi-Agent Collaboration & A2A](docs/12-multi-agent-a2a/README.en-US.md) | Four collaboration patterns, Agent Card, task lifecycle, three protocol bindings, A2UI/AG-UI | ✅ translated & integrated |
 
 ### Part 5: Evaluation & Shipping — Homework Before and After Launch
 
 | Chapter | Title | Core Content | Status |
 |------|------|----------|------|
-| Ch 13 | [Agent Evaluation & Observability](docs/13-agent-evals/README.md) | pass@k vs pass^k, hard trajectory constraints, LLM-as-judge, measurement error, OTel GenAI | ✅ integrated |
+| Ch 13 | [Agent Evaluation & Observability](docs/13-agent-evals/README.en-US.md) | pass@k vs pass^k, hard trajectory constraints, LLM-as-judge, measurement error, OTel GenAI | ✅ integrated |
 | Ch 14 | [LangGraph in Practice](docs/14-langgraph/README.md) | Graph structures, state management, persistence, human-in-the-loop interrupts | ⏳ planned |
 | Ch 15 | [Dify & Low-Code Platforms](docs/15-dify/README.md) | Low-code agents, workflow orchestration, trade-offs vs code-first | ⏳ planned |
 | Ch 16 | [RAG Knowledge-Base Agent](docs/16-rag-agent/README.md) | Document parsing, vector retrieval, knowledge Q&A | ⏳ planned |
@@ -130,7 +130,7 @@ export MODEL="gpt-4o-mini"
 #    experienced readers can jump straight to Chapter 9 for what's new in 2026.
 ```
 
-**Beyond the docs, there is a directly runnable code directory.** [`code/`](code/README.md) contains 41 example scripts extracted from the chapter Markdown by tooling; CI guarantees the two stay in sync:
+**Beyond the docs, there is a directly runnable code directory.** [`code/`](code/README.en-US.md) contains 41 example scripts extracted from the chapter Markdown by tooling; CI guarantees the two stay in sync:
 
 ```bash
 # Two examples that run without any API key
@@ -147,11 +147,11 @@ If you last studied Agents in 2024–2025, the following five changes will direc
 
 | Change | Explanation | Details |
 |------|------|------|
-| **MCP became public infrastructure** | Donated by Anthropic to the Linux Foundation's AAIF in 2025-12; the 2026-07-28 spec switched to a **stateless core**, the biggest revision since its inception | [Ch 9](docs/09-mcp/README.md) |
-| **Context engineering replaced prompt engineering** | Bigger windows don't fix attention dilution; clearing, compaction, note-taking, and isolation do | [Ch 10](docs/10-context-engineering/README.md) |
-| **AutoGen is archived** | Microsoft merged AutoGen and Semantic Kernel into the Microsoft Agent Framework; do not pick AutoGen for new projects | [Ch 11](docs/11-frameworks-2026/README.md) |
-| **A2A lets agents collaborate** | Over 150 supporting organizations at its first anniversary; joined AAIF in 2026-08 alongside MCP | [Ch 12](docs/12-multi-agent-a2a/README.md) |
-| **Reliability matters more than peak capability** | Agents averaging >60% success on τ-bench drop below 25% at pass^8 | [Ch 13](docs/13-agent-evals/README.md) |
+| **MCP became public infrastructure** | Donated by Anthropic to the Linux Foundation's AAIF in 2025-12; the 2026-07-28 spec switched to a **stateless core**, the biggest revision since its inception | [Ch 9](docs/09-mcp/README.en-US.md) |
+| **Context engineering replaced prompt engineering** | Bigger windows don't fix attention dilution; clearing, compaction, note-taking, and isolation do | [Ch 10](docs/10-context-engineering/README.en-US.md) |
+| **AutoGen is archived** | Microsoft merged AutoGen and Semantic Kernel into the Microsoft Agent Framework; do not pick AutoGen for new projects | [Ch 11](docs/11-frameworks-2026/README.en-US.md) |
+| **A2A lets agents collaborate** | Over 150 supporting organizations at its first anniversary; joined AAIF in 2026-08 alongside MCP | [Ch 12](docs/12-multi-agent-a2a/README.en-US.md) |
+| **Reliability matters more than peak capability** | Agents averaging >60% success on τ-bench drop below 25% at pass^8 | [Ch 13](docs/13-agent-evals/README.en-US.md) |
 
 ## Recommended Learning Resources
 
@@ -211,7 +211,7 @@ All entries below were verified via the GitHub API on **2026-11-23** (stars / ar
 
 **Inclusion criteria**: this list only accepts **publicly verifiable teaching projects or open-source codebases that directly help learners** — you can read the source, reproduce it, and it is not a pure traffic-redirect page. Third-party skill/tool marketplaces, paywalled platforms, and promotional submissions are out of scope. If you believe a project meets these criteria, feel free to open a PR explaining what problem it solves and how to reproduce it.
 
-**Status annotation convention**: stars are a historical accumulation; `archived` status and the last push date reflect the current state. This list honestly marks archived and stalled projects instead of hiding them. You can re-verify with the [script from Chapter 11](docs/11-frameworks-2026/README.md).
+**Status annotation convention**: stars are a historical accumulation; `archived` status and the last push date reflect the current state. This list honestly marks archived and stalled projects instead of hiding them. You can re-verify with the [script from Chapter 11](docs/11-frameworks-2026/README.en-US.md).
 
 ## FAQ
 
@@ -231,10 +231,10 @@ No. Chapters 1–8 cover principles and hand-written implementations, which have
 
 Two layers, stated plainly:
 
-- **What is mechanically guaranteed**: CI compiles all 76 documentation code blocks and all 41 scripts under `code/`, and verifies doc-code sync, internal links, and configuration conventions. It runs on every push and PR.
+- **What is mechanically guaranteed**: CI compiles every documentation code block and all 41 scripts under `code/`, and verifies doc-code sync, internal links, and configuration conventions. It runs on every push and PR.
 - **What is not mechanically guaranteed**: CI does **not** actually call LLM APIs or start services to execute these scripts (that would require keys and external services). So "runs on your machine on the first try" still needs your own verification.
 
-If something fails to run, please open an Issue with the chapter, the error, and your environment — we will never claim "verified" for something unverified. Configuration conventions are in [code/README.md](code/README.md).
+If something fails to run, please open an Issue with the chapter, the error, and your environment — we will never claim "verified" for something unverified. Configuration conventions are in [code/README.en-US.md](code/README.en-US.md).
 
 **Why do some chapters marked ⏳ fail to open?**
 
@@ -242,11 +242,11 @@ Because they genuinely have not been written yet. We would rather leave blanks t
 
 **Is "Agent" / "planning" here the same as in reinforcement learning?**
 
-No. In RL, an agent is the abstract decision-making entity interacting with an environment in an MDP, and planning means searching for optimal action sequences given a known environment model. This tutorial's AI Agent is an implementation with "an LLM as the decision core"; planning means task decomposition and step generation, with no explicit environment model and no optimality guarantee. See the full discussion and terminology table in [Chapter 1, sections 1.2 / 1.4](docs/01-what-is-agent/README.md).
+No. In RL, an agent is the abstract decision-making entity interacting with an environment in an MDP, and planning means searching for optimal action sequences given a known environment model. This tutorial's AI Agent is an implementation with "an LLM as the decision core"; planning means task decomposition and step generation, with no explicit environment model and no optimality guarantee. See the full discussion and terminology table in [Chapter 1, sections 1.2 / 1.4](docs/01-what-is-agent/README.en-US.md).
 
 **Could the translated content be distorted?**
 
-Every translated chapter lists its primary sources at the top, and [SOURCES.md](SOURCES.md) records sources, changes, and original parts per chapter. Protocol field names, enum values, and version numbers are always checked against official specs; when secondary sources conflict with official ones, the official version wins and the conflict is noted in the text (e.g., the A2A version-number case). Vendor opinions are explicitly labeled and never treated as industry standards.
+Every translated chapter lists its primary sources at the top, and [SOURCES.en-US.md](SOURCES.en-US.md) records sources, changes, and original parts per chapter. Protocol field names, enum values, and version numbers are always checked against official specs; when secondary sources conflict with official ones, the official version wins and the conflict is noted in the text (e.g., the A2A version-number case). Vendor opinions are explicitly labeled and never treated as industry standards.
 
 **How do I contribute?**
 
@@ -254,13 +254,13 @@ Issues for problems and suggestions are welcome, and so are PRs. See the [contri
 
 ## Contributing
 
-**The full contribution guide is in [CONTRIBUTING.md](CONTRIBUTING.md)** — local self-checks, configuration conventions, the code-sync mechanism, and translation registration requirements. The most common ways:
+**The full contribution guide is in [CONTRIBUTING.en-US.md](CONTRIBUTING.en-US.md)** — local self-checks, configuration conventions, the code-sync mechanism, and translation registration requirements. The most common ways:
 
 - **Open an Issue**: report errors, suggest improvements, or request new content (templates exist for bug reports and resource recommendations)
 - **Open a PR**: fix bugs, improve code, add content, or translate docs
 - **Write a new chapter**: open an Issue to discuss the outline first, then start writing once confirmed
 - **Add pitfall records and eval sets**: among the most valuable contributions to this project
-- **Translation submissions**: include source links and license notes, and register them in [SOURCES.md](SOURCES.md)
+- **Translation submissions**: include source links and license notes, and register them in [SOURCES.en-US.md](SOURCES.en-US.md)
 
 Run the self-check before submitting to save most of the back-and-forth:
 
@@ -272,17 +272,18 @@ python tools/check_repo.py
 
 | Date | Content |
 |------|------|
+| 2026-12-14 | **Full English edition**: added `README.en-US.md` for Chapters 1–13 (the Chinese originals are kept, with a language switcher at the top of each page), plus `SOURCES.en-US.md`, `CONTRIBUTING.en-US.md`, `code/README.en-US.md`, and English Issue/PR templates; the English prose, code comments, and prompt strings are all translated, while the scripts under `code/` are still generated from the Chinese documents (Chinese comments kept) |
 | 2026-11-23 | **Engineering**: added `code/` (41 runnable scripts auto-generated from the docs), the CI self-check workflow, `tools/` check scripts, `CONTRIBUTING.md`, and Issue/PR templates; fixed run failures caused by three different environment-variable styles in Chapters 8–13, unified project-wide to `API_KEY`/`BASE_URL`/`MODEL` |
 | 2026-11-23 | Added Chapters 9–12 and the evaluation chapter (MCP / context engineering / framework landscape / A2A / evals); updated the Chapter 1 history to 2026; reorganized the roadmap and fixed all dead links; refreshed the resource tables with GitHub API measurements (marking AutoGen's archival, removing dead links); added SOURCES.md and requirements.txt |
 | 2025 and earlier | Chapter 8 on agent behavior engineering; Agent-vs-RL terminology discussion and resource inclusion criteria; rewritten as an original Chinese tutorial |
 
 ## Acknowledgements
 
-Thanks to the open-source community and all the excellent teaching projects. Special thanks to Datawhale, Microsoft, and the LangChain community for their sustained investment in AI education, and to Anthropic, Google, and the Linux Foundation / AAIF for their work on open protocols — the factual basis of Chapters 9–13 draws heavily on their public specs and engineering blogs, with detailed attribution in [SOURCES.md](SOURCES.md). And thanks to everyone who reads, suggests, and contributes.
+Thanks to the open-source community and all the excellent teaching projects. Special thanks to Datawhale, Microsoft, and the LangChain community for their sustained investment in AI education, and to Anthropic, Google, and the Linux Foundation / AAIF for their work on open protocols — the factual basis of Chapters 9–13 draws heavily on their public specs and engineering blogs, with detailed attribution in [SOURCES.en-US.md](SOURCES.en-US.md). And thanks to everyone who reads, suggests, and contributes.
 
 ## License
 
-This project is open-sourced under the [MIT License](LICENSE); you are free to use, modify, and distribute it. Attribution for translated and integrated parts is in [SOURCES.md](SOURCES.md).
+This project is open-sourced under the [MIT License](LICENSE); you are free to use, modify, and distribute it. Attribution for translated and integrated parts is in [SOURCES.en-US.md](SOURCES.en-US.md).
 
 ## About the Authors
 

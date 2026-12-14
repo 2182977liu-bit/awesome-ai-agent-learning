@@ -1,0 +1,165 @@
+# Translation and Integration Statement (SOURCES)
+
+The main body of this project is an **originally written Chinese** tutorial. In the November 2026 update, some newly added chapters were written as **translation + multi-source integration**: English primary sources were used as the factual basis, then reorganized and rewritten in Chinese, with the authors' own explanations, analogies, code, and exercises added.
+
+This file explains, chapter by chapter: **which chapter is translated/integrated, what its sources are, what was changed, and which parts are original**.
+
+> **简体中文** | **English** (this page)
+
+---
+
+## 1. Writing Principles
+
+1. **Facts follow primary sources.** Protocol field names, enum values, version numbers, and dates are all checked against the official specification or official announcement; second-hand reviews are not trusted.
+2. **Not a word-for-word translation.** The teaching structure, chapter organization, analogies, code comments, pitfall records, and hands-on exercises are all original; the technical facts of the originals were reorganized into this tutorial's existing body of knowledge (Chapters 1–8).
+3. **Code was rewritten to fit this tutorial.** The sample code in the new chapters connects to the hand-written Agent interfaces from Chapters 4–7; it is not copied from the original examples.
+4. **Vendor opinions are explicitly labeled.** Scoring systems and evaluation methodologies from vendor blogs are marked as "vendor opinion" and are not treated as industry standards.
+5. **Verifiable data is measured by us.** Repository star counts, archive status, and last-push dates were measured by the authors through the GitHub API, with the measurement date noted.
+6. **Conflicts are recorded honestly.** When a second-hand source conflicts with a primary source, the primary source is used and the conflict is noted in the text.
+
+---
+
+## 2. Chapter-by-Chapter Notes
+
+### Chapter 9: MCP — Plug-and-Play Tools
+
+- **Path**: `docs/09-mcp/README.md`
+- **Nature**: translation + integration (multiple sources)
+- **Sources**:
+
+| Source | License / nature | What this chapter uses |
+|------|----------|---------------|
+| [The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/) | Official MCP announcement | Stateless core, `server/discover`, `Mcp-Method` / `Mcp-Name` headers, `ttlMs` / `cacheScope`, MRTR with `input_required` / `inputResponses`, RFC 9207 `iss` validation, DCR → CIMD, the Tasks extension, the 12-month deprecation policy, the Tier 1 SDK list, download figures |
+| [MCP official blog home](https://blog.modelcontextprotocol.io/) | Official MCP announcement | MCP was donated to AAIF under the Linux Foundation in 2025-12 |
+| [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | MIT | The Python 3.11+ requirement, `pip install "mcp[cli]"`, `from mcp.server import MCPServer`, `from mcp import Client`, `mcp dev` / `mcp run --transport streamable-http`, `result.structured_content` |
+| [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol) | See the repository | The specification repository reference |
+
+- **Original parts**: the USB analogy and diagram for Host/Client/Server; the rule of thumb "a Tool changes the world, a Resource only describes it"; the complete code in 9.4 bridging MCP tools back into Chapter 4's ReAct loop; the explicit state-handle example; all pitfall records and the three exercises; the comparison table with Chapter 6.
+- **Changes**: the official announcement is written for protocol implementers; this chapter reorganizes it into the teaching order "feel the pain by hand → what the standard solves → hands-on → how the spec evolved". The fields and semantics in the spec-evolution section were checked line by line against the original, with no inference added.
+
+---
+
+### Chapter 10: Context Engineering
+
+- **Path**: `docs/10-context-engineering/README.md`
+- **Nature**: translation + integration (multiple sources)
+- **Sources**:
+
+| Source | License / nature | What this chapter uses |
+|------|----------|---------------|
+| [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Official Anthropic engineering blog | The attention budget and n² relations; the three big tools (compaction, structured note-taking, subagents); Claude Code keeping the five most recent files; the "maximize recall first, then optimize precision" tuning order; tool result clearing as the lightest compaction; subagents returning a 1000–2000 token summary; the intuition for choosing among the three |
+| [Anthropic: Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | Official Anthropic engineering blog | The two failure modes (trying to finish everything at once, mistaking progress for completion); the two-role design of Initializer Agent + Coding Agent; `init.sh` / progress file / initial git commit; the definition of a "clean state" |
+| [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) | Official Anthropic documentation | Not telling the model about compaction makes it stop early; the tendency to overuse subagents and the suppression prompt |
+| [agentskills/agentskills](https://github.com/agentskills/agentskills) | Apache-2.0 | Progressive disclosure: about 100 tokens of metadata, SKILL.md recommended under 5000 tokens, resources read on demand |
+
+- **Original parts**: the analogy "context is a workbench, not a hard drive"; the table of what occupies the context; all of `clear_stale_tool_results` / `compact` / `ProgressNotes` / `run_subagent` / `should_compact` (written to match Chapter 5's message-list structure); the summary "write in detail, read in brief"; the suitable/not-suitable table for subagents; `BOOTSTRAP_PROMPT`; all pitfall records and the three exercises.
+- **Changes**: the original is an engineering essay; this chapter splits it into four independently implementable tools, each with runnable code, and adds engineering details the original did not expand on (for example, in the OpenAI format every `tool_call_id` must be paired, so clearing replaces content instead of deleting messages).
+
+---
+
+### Chapter 11: The 2026 Agent Framework Landscape and How to Choose
+
+- **Path**: `docs/11-frameworks-2026/README.md`
+- **Nature**: multi-source integration + measured data
+- **Sources**:
+
+| Source | License / nature | What this chapter uses |
+|------|----------|---------------|
+| [LangChain: The best AI agent frameworks in 2026](https://www.langchain.com/resources/ai-agent-frameworks) | ⚠️ Official vendor (has a standpoint) | Framework categories; Deep Agents positioned as an agent harness; Microsoft Agent Framework as the unified successor to AutoGen + Semantic Kernel |
+| [Splunk: Top Agent Frameworks To Use in 2026](https://www.splunk.com/en_us/blog/learn/agent-frameworks.html) | Technical media | LangGraph's positioning and the "chains cannot loop" motivation; MS Agent Framework's executor / superstep architecture and language support; OpenAI Agents SDK coming from Swarm, its three primitives, and the sandbox added in 2026-04; Google ADK 2.0 switching to a graph execution engine with the deepest A2A support |
+| [BetterClaw: Best AI Agent Frameworks 2026 (2026-11-12)](https://www.betterclaw.io/blog/ai-agent-frameworks) | Technical media | Quick selection by scenario; **OpenAI Agent Builder retiring on 2026-11-30** and the official migration advice |
+| [CannyForge: The State of Agent Frameworks — A 2026 Survey](https://cannyforge.dev/the-state-of-agent-frameworks-2026/) | Technical media | MCP support, model lock-in, and onboarding cost comparison |
+| [Gamut: Best AI Agent Frameworks in 2026](https://www.gamut.so/blog/best-ai-agent-frameworks-2026) | Technical media | Language and license comparison; MCP making tool integrations portable |
+| **GitHub API measurements (2026-11-23)** | First-hand data | All star counts, `archived` status, `pushed_at`, and license labels in the table |
+
+- **Original parts**: the "ask whether before which" selection framework; the scenario-based selection table; the three selection principles; the `check_repos.py` health-check script; the "hand-written Agent → framework" concept mapping table; all pitfall records and the three exercises.
+- **Important editorial decisions**:
+  - **We do not adopt** the precise scores from various outlets (such as 9.4 / 8.5). Those numbers have opaque methodology and are not comparable across articles; this chapter keeps only verifiable objective fields and qualitative judgments with a clear source, and explains this trade-off in the text.
+  - The conclusion **AutoGen is archived** comes from the GitHub API's `archived=true`, not from a second-hand claim. The original README listed AutoGen as a recommended resource; this update reflects that.
+  - The main repository name of Microsoft Agent Framework could not be hit directly via `microsoft/agent-framework` during this check, so the text and the resource table cite the **official documentation entry** and the verified `microsoft/agent-framework-go`, avoiding an unverified repository address.
+
+---
+
+### Chapter 12: Multi-Agent Collaboration and the A2A Protocol
+
+- **Path**: `docs/12-multi-agent-a2a/README.md`
+- **Nature**: translation + integration (mainly the official specification)
+- **Sources**:
+
+| Source | License / nature | What this chapter uses |
+|------|----------|---------------|
+| [A2A Protocol Specification (official)](https://a2a-protocol.org/latest/specification/) | Official specification | The four design principles (including Opaque Execution); the three-layer structure with `spec/a2a.proto` as the authoritative definition; core objects and fields; **the nine TaskState enum values**; terminal tasks can no longer receive messages, interrupted states require the same taskId/contextId; `AUTH_REQUIRED` is not authorization; the `/.well-known/agent-card.json` discovery path and the three discovery methods; JWS signatures and the extended Card; the three protocol bindings; the list of core operations; the two legal streaming patterns |
+| [Linux Foundation press release (2026-04-09)](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) | Official press release | The 150+ supporting organizations and their names; SDKs expanded to five languages; the vertical/horizontal division of labor between MCP and A2A |
+| [A2A joins AAIF (2026-08-27)](https://agent2agent.info/blog/a2a-joins-aaif/) | Community official | Growth Stage project status; framework support |
+| [Google Open Source Blog: Meet the A2Family](https://opensource.googleblog.com/2026/04/meet-the-a2family.html) | Google official | The relationship among A2A / A2UI / AG-UI / MCP Apps and A2UI's pre-approved-component security design |
+| [Agentic Commerce for Developers (PDF)](https://www.agentic-commerce.dev/Agentic_Commerce_For_Developers.pdf) | Community documentation | SDK install commands for each language |
+
+- **Original parts**: the 12.1 decision table "when you actually need multiple Agents"; the summary of four collaboration patterns and their failure modes; the MCP/A2A comparison table; the state transition diagram; the minimal Agent Card example; the three curl steps; the complete `A2AClient` implementation; all pitfall records and the three exercises.
+- **Verification record (noted in the text)**: some second-hand reviews say the current A2A version is `1.0.1`, but the official specification page marks the **Latest Released Version as `1.0.0`**. This chapter uses the official value and records the conflict explicitly at the top of the chapter.
+- **Changes**: the specification is written in standards language; this chapter rewrites it in teaching language, but **all enum values, field names, and paths keep their original spelling** — nothing was paraphrased.
+
+---
+
+### Chapter 13: Agent Evaluation and Observability
+
+- **Path**: `docs/13-agent-evals/README.md`
+- **Nature**: integration + translation (academic + official + vendor, labeled by tier)
+- **Sources**:
+
+| Source | License / nature | What this chapter uses |
+|------|----------|---------------|
+| [Silent Instrument Errors Reorder Agent Leaderboards (arXiv 2611.04399, 2026-11-03)](https://arxiv.org/html/2611.04399v1) | Academic paper | The four instrument-error cases and their quantified impact: ungraded cases counted as failures leading to 0.30 → 0.43 and a 13-point gap becoming a tie; 70 of 134 runs double-counting cost; 68% of 2334 records containing replayed ground truth; rescoring causing score drift |
+| [AI Agent Evaluation: Task Suites, Trajectory Grading and LLM Judges](https://safeguard.sh/resources/blog/ai-agent-evaluation-explained-task-suites-trajectory-grading-llm-judges-and-safety-tests) | Technical survey | τ-bench mechanics (Sierra, 2024-06, Yao et al.; retail 115 / airline 50 tasks); final-state database comparison; half the rules in tools and half in policy; the pass^k / pass@k unbiased estimators; retail averaging >60% but pass^8 <25%; trajectory checks should be hard constraints; the original repository now notes its tasks are outdated and points to later versions |
+| [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) | MIT (API measured) | Current status of the benchmark repository |
+| [OpenTelemetry: Building an Agent Harness for GenAI Instrumentation (2026-11-12)](https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/) | Standards body official | The contract defined by the GenAI semantic conventions; Weaver's live-check mechanism, advisors, the three finding severities, and non-zero exit on violations; the real lesson of the `gen_ai.crewai.*` naming conflict |
+| [Future AGI: AI Agent Evaluation 2026 Guide](https://futureagi.com/blog/definitive-guide-ai-agent-evaluation-2026/) | ⚠️ **Vendor opinion** | BFCL's three tracks (AST / executable / irrelevance detection); public benchmarks are a floor, not a ceiling; stratification of private eval sets and weekly promotion of failed trajectories; the four-dimension trajectory scoring idea |
+
+- **Original parts**: the division into three evaluation layers (outcome / trajectory / cost); all of `pass_metrics.py`, `trajectory_checks.py`, `llm_judge.py`, `sanity_check.py`, `tracing_min.py`; the "what to record / what not to record" table; the four closed-loop disciplines; all pitfall records and the three exercises.
+- **Important editorial decisions**: the vendor-proposed "4-D trajectory score" **is explicitly labeled in the text as vendor opinion, not an industry standard**, used only as an example of "how to write a rubric". The instrumentation example deliberately uses only the custom `agent.*` namespace and leaves `gen_ai.*` to the semantic conventions — precisely to echo the lesson recorded in the official article.
+
+---
+
+### Chapter 1, Section 1.5: The History of Agents (partial update)
+
+- **Path**: `docs/01-what-is-agent/README.md`
+- **Nature**: originally written supplement; facts based on the primary sources of the chapters above
+- **Changes**: appended 2025–2026 paragraphs after the original timeline (MCP's birth and donation, Agent Skills opening and donation, A2A's first anniversary and joining AAIF, AutoGen archived and frameworks merging, MCP's 2026-07-28 stateless revision). The original 1950s–2010s reinforcement-learning history and the 2022–2025 timeline **are unchanged**.
+
+---
+
+### README (overall update)
+
+- **Nature**: original rewrite + measured data
+- **Changes**: the time range updated to 2026; the roadmap reordered and all broken links fixed; the recommended-resources table updated with GitHub API measurements (AutoGen marked archived, dead repositories removed, protocol and evaluation resources added); an entry to this statement file added.
+- **Removed dead link**: `happydog-intj/awesome-chinese-ai-agents` (API returned 404).
+- **Status labels**: `microsoft/autogen` marked archived; `chatchat-space/Langchain-Chatchat` and `FoundationAgents/MetaGPT` labeled with their last-push dates so readers can judge activity themselves.
+
+---
+
+## 3. Parts Not Translated
+
+The following chapters are **entirely original**; this update did not change their technical content (only navigation links were fixed):
+
+- Chapter 2: LLM Basics
+- Chapter 3: The Core Components of an Agent
+- Chapter 4: Writing Your First Agent
+- Chapter 5: Giving Agents Memory
+- Chapter 6: Letting Agents Use Tools (only a bridging paragraph to Chapter 9 was added at the end)
+- Chapter 7: Teaching Agents to Plan
+- Chapter 8: Agent Behavior Engineering
+
+---
+
+## 4. License and Attribution
+
+- The project as a whole uses the [MIT License](LICENSE).
+- Translated and integrated content is labeled with its sources and links at the top of each chapter and registered in this file. Factual content quoted from official specifications, announcements, and papers is handled per the original license and attribution requirements; this project claims no ownership of the originals.
+- If you believe some citation is incompletely labeled or misattributed, please open an Issue or PR and we will prioritize it.
+
+---
+
+## 5. Timeliness Statement
+
+- Verification date for this update: **2026-11-23**.
+- Protocol versions, repository status, and product retirement plans may all change. For version numbers and status in the text, refer to the corresponding official pages.
+- We recommend that readers use [the script in Chapter 11, section 11.5](docs/11-frameworks-2026/README.en-US.md) to check repository activity themselves, rather than relying on snapshot numbers in any tutorial (including this project).
