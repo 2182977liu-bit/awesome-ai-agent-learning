@@ -88,14 +88,15 @@
 
 | 来源 | 许可/性质 | 本章用到的内容 |
 |------|----------|---------------|
-| [A2A Protocol Specification（官方）](https://a2a-protocol.org/latest/specification/) | 官方规范 | 四条设计原则（含 Opaque Execution）；三层结构与 `spec/a2a.proto` 为权威定义；核心对象与字段；**九个 TaskState 枚举值**；终态不可再收消息、中断态需同 taskId/contextId；`AUTH_REQUIRED` 不等于授权；`/.well-known/agent-card.json` 发现路径与三种发现方式；JWS 签名与扩展 Card；三种协议绑定；核心操作清单；流式的两种合法模式 |
+| [A2A Protocol Specification（官方）](https://a2a-protocol.org/latest/specification/) | 官方规范 | 四条设计原则（含 Opaque Execution）；三层结构与 `spec/a2a.proto` 为权威定义；核心对象与字段；**九个 TaskState 枚举值**；终态不可再收消息、中断态需同 taskId/contextId；`AUTH_REQUIRED` 不等于授权；`/.well-known/agent-card.json` 发现路径与三种发现方式；JWS 签名与扩展 Card；三种协议绑定；核心操作清单；流式的两种合法模式；**§3.2.5/§3.6 的 `A2A-Version` 版本协商规则（只认 Major.Minor）与 `VersionNotSupportedError`；附录 A 的 v1.0 破坏性变更（移除 `kind` 判别、`extendedAgentCard` 移入 `capabilities`）** |
+| [A2A GitHub Releases](https://github.com/a2aproject/A2A/releases) | 官方发布记录 | v1.0.0（2026-03-12）与 v1.0.1（2026-05-28）发布日期；2026-12-15 经 GitHub API 实测 |
 | [Linux Foundation 新闻稿（2026-04-09）](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) | 官方新闻稿 | 150+ 支持组织及名单；SDK 扩展到五种语言；MCP 与 A2A 的纵向/横向分工 |
 | [A2A 加入 AAIF（2026-08-27）](https://agent2agent.info/blog/a2a-joins-aaif/) | 社区官方 | Growth Stage 项目身份；框架支持面 |
 | [Google Open Source Blog：Meet the A2Family](https://opensource.googleblog.com/2026/04/meet-the-a2family.html) | Google 官方 | A2A / A2UI / AG-UI / MCP Apps 的关系与 A2UI 的预批准组件安全设计 |
 | [Agentic Commerce for Developers（PDF）](https://www.agentic-commerce.dev/Agentic_Commerce_For_Developers.pdf) | 社区文档 | 各语言 SDK 安装命令 |
 
 - **原创部分**：12.1 "什么时候才真的需要多 Agent"的判断表；四种协作模式及失败模式的归纳；MCP/A2A 对照表；状态流转图；最小 Agent Card 示例；curl 三步走；`A2AClient` 完整实现；全部踩坑记录与三道练习。
-- **核对记录（已在正文标注）**：部分二手评测称 A2A 当前版本为 `1.0.1`，但官方规范页标注 **Latest Released Version 为 `1.0.0`**。本章采用官方页面数值，并在章首显式记录了这处冲突。
+- **核对记录（已在正文标注，2026-12-15 复核）**：官方规范页标注的 **Latest Released Version 为 `1.0.0`**，而官方 GitHub Releases 中另有 **2026-05-28 发布的 `v1.0.1` 维护版**。本章按规范 §3.6 说明这处出入的实质：协议版本只取 `Major.Minor`（`1.0`），补丁号不影响兼容性、也不应出现在请求/响应/Agent Card 中，因此实现上写 `A2A-Version: 1.0`。新增 12.7 的"版本协商"一节与 12.6 的"v1.0 迁移提醒"，依据分别为规范 §3.2.5/§3.6 与附录 A。
 - **改动说明**：规范文本是标准文档语言，本章改写为教学语言，但**所有枚举值、字段名、路径保持原文拼写**，未做意译。
 
 ---

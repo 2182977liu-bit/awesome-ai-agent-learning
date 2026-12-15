@@ -11,11 +11,12 @@
 > | 来源 | 用途 |
 > |------|------|
 > | [A2A Protocol Specification（官方）](https://a2a-protocol.org/latest/specification/) | 数据模型、TaskState 枚举、Agent Card、协议绑定、发现机制 |
+| [A2A GitHub Releases（官方发布记录）](https://github.com/a2aproject/A2A/releases) | v1.0.0（2026-03-12）与 v1.0.1（2026-05-28）的发布日期，2026-12-15 经 GitHub API 实测 |
 > | [Linux Foundation：A2A 一周年新闻稿（2026-04-09）](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) | 150+ 组织、SDK 语言、与 MCP 的分工 |
 > | [A2A 加入 AAIF 公告（2026-08-27）](https://agent2agent.info/blog/a2a-joins-aaif/) | 治理归属与框架支持面 |
 > | [Google Open Source Blog：Meet the A2Family](https://opensource.googleblog.com/2026/04/meet-the-a2family.html) | A2A / A2UI / AG-UI 的关系 |
 >
-> ⚠️ **一处需要说明的核对结果**：部分二手评测称 A2A 当前版本为 `1.0.1`，但作者查阅官方规范页时，标注的 **Latest Released Version 为 `1.0.0`**。本章以官方页面为准。这类冲突请以一手规范为准，不要采信二手数字。
+> ⚠️ **一处需要说明的核对结果（2026-12-15 复核）**：官方规范页标注的 **Latest Released Version 仍是 `1.0.0`**，而官方 GitHub Releases 中另有 **2026-05-28 发布的 `v1.0.1` 维护版**（只有规范级修正，无破坏性变更）。两者并不矛盾：规范 §3.6 规定协议版本只取 `Major.Minor`（即 `1.0`），**补丁号不影响兼容性，也不应出现在请求、响应和 Agent Card 里**。所以实现上要写的是 `A2A-Version: 1.0`，而不是 `1.0.1`。详见 12.7 的"版本协商"。
 >
 > 完整来源与改动说明见 [SOURCES.md](../../SOURCES.md)。
 
@@ -206,6 +207,13 @@ A2A Server **必须**提供 Agent Card。客户端有三种发现方式：（[�
 
 如果公开 Card 里声明了 `extendedAgentCard: true`，客户端可以在拿到凭证后，通过 `GET /extendedAgentCard` 取更详细的版本 —— 敏感能力放在认证后才可见的那一份里。
 
+### v1.0 迁移提醒
+
+如果你参考的是 0.3 及更早的教程，有两处最容易踩（规范附录 A）：
+
+- **扩展 Card 的字段位置变了**：0.3 时代是顶层 `supportsExtendedAgentCard: true`；1.0 起改为 `capabilities.extendedAgentCard`。上面的示例已经是 1.0 写法。
+- **多态对象不再用 `kind` 判别**：1.0 移除了 `Part` 与流式事件里的 `kind` 字段，改由 JSON 成员本身区分类型。
+
 ---
 
 ## 12.7 三种协议绑定
@@ -240,6 +248,23 @@ A2A Server **必须**提供 Agent Card。客户端有三种发现方式：（[�
 | **Push Notification** | 提供 webhook URL，服务端主动 HTTP POST | 任务几小时、客户端会断开 |
 
 **流式有一个容易踩的规则**：如果 Agent 返回的是 `Message`（而不是 Task），流里**必须只有一个 Message 然后立刻关闭**；如果返回 Task，流必须以 Task 开头，到终态时关闭。
+
+### 版本协商：每个请求都要带 `A2A-Version`
+
+规范 §3.2.5 与 §3.6 的要求：
+
+- 客户端**每次请求都必须**带上 `A2A-Version` 服务参数（HTTP 绑定用请求头，gRPC 绑定用 metadata）。唯一的例外是 0.3 客户端 —— 头部为空时服务端按 `0.3` 处理。
+- 取值必须是 `Major.Minor`（如 `1.0`、`0.3`）。**补丁号不应出现在请求、响应和 Agent Card 中，协商时也不得考虑补丁号。**
+- 服务端不支持该版本时，返回 `VersionNotSupportedError`。
+- 另一个标准服务参数是 `A2A-Extensions`（逗号分隔的扩展 URI 列表）。规范声明它定义的服务参数统一使用 `a2a-` 前缀。
+
+```http
+POST /a2a HTTP/1.1
+Content-Type: application/a2a+json
+A2A-Version: 1.0
+```
+
+> 📌 这也解释了章首那处"1.0.0 还是 1.0.1"的争议：**对实现没有影响**。补丁号只是规范文档的修订号，线上协商只看 `1.0`。
 
 ---
 
@@ -474,6 +499,10 @@ A2UI 的安全设计值得学：**只允许使用你目录里预先批准的组�
 
 Card 是可以被篡改的 JSON。有签名就验签，没有签名就当普通外部输入对待，别把里面的 URL 直接拿去发凭证。
 
+**坑9：把 `A2A-Version` 写成 `1.0.1`**
+
+规范只认 `Major.Minor`。补丁号不应出现在请求里，协商时也不得考虑，写 `1.0.1` 属于违反规范，应写 `1.0`。
+
 ---
 
 ## 12.12 动手练习
@@ -513,6 +542,7 @@ Card 是可以被篡改的 JSON。有签名就验签，没有签名就当普通�
 | **三种绑定** | JSON-RPC 2.0 / gRPC / HTTP+JSON REST |
 | **长任务** | 轮询、SSE 流式、webhook 推送三选一 |
 | **MCP vs A2A** | 纵向连工具 vs 横向连同事，同属 AAIF |
+| **版本协商** | 每个请求带 `A2A-Version: 1.0`（只认 Major.Minor），不支持时返回 `VersionNotSupportedError` |
 
 一句话总结：
 

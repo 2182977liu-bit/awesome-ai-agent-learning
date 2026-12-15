@@ -9,11 +9,12 @@
 > | Source | Used for |
 > |------|------|
 > | [A2A Protocol Specification (official)](https://a2a-protocol.org/latest/specification/) | Data model, TaskState enum, Agent Card, protocol bindings, discovery |
+| [A2A GitHub Releases (official release record)](https://github.com/a2aproject/A2A/releases) | Release dates of v1.0.0 (2026-03-12) and v1.0.1 (2026-05-28), measured through the GitHub API on 2026-12-15 |
 > | [Linux Foundation: A2A first-anniversary press release (2026-04-09)](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) | 150+ organizations, SDK languages, division of labor with MCP |
 > | [Announcement of A2A joining AAIF (2026-08-27)](https://agent2agent.info/blog/a2a-joins-aaif/) | Governance and framework support |
 > | [Google Open Source Blog: Meet the A2Family](https://opensource.googleblog.com/2026/04/meet-the-a2family.html) | The relationship among A2A / A2UI / AG-UI |
 >
-> ⚠️ **One verification result worth stating**: some second-hand reviews say the current A2A version is `1.0.1`, but when the authors checked the official specification page, the **Latest Released Version was marked `1.0.0`**. This chapter follows the official page. When such conflicts appear, trust the primary specification, not second-hand numbers.
+> ⚠️ **One verification result worth stating (re-checked 2026-12-15)**: the official specification page still marks the **Latest Released Version as `1.0.0`**, while the official GitHub Releases also contain a **maintenance release `v1.0.1` published on 2026-05-28** (specification-level fixes only, no breaking changes). The two are not in conflict: specification §3.6 says the protocol version uses only `Major.Minor` (that is, `1.0`), and **patch numbers do not affect compatibility and should not appear in requests, responses, or Agent Cards**. So what an implementation sends is `A2A-Version: 1.0`, not `1.0.1`. See "Version negotiation" in 12.7.
 >
 > Full sources and a description of the changes are in [SOURCES.md](../../SOURCES.en-US.md).
 
@@ -206,6 +207,13 @@ An A2A Server **must** provide an Agent Card. Clients have three discovery optio
 
 If the public Card declares `extendedAgentCard: true`, the client can, after obtaining credentials, fetch a more detailed version via `GET /extendedAgentCard` — sensitive capabilities live in the copy that is only visible after authentication.
 
+### v1.0 Migration Notes
+
+If you are following a 0.3-or-earlier tutorial, two things trip people up most often (specification Appendix A):
+
+- **The extended Card field moved**: in 0.3 it was the top-level `supportsExtendedAgentCard: true`; since 1.0 it is `capabilities.extendedAgentCard`. The example above already uses the 1.0 form.
+- **Polymorphic objects no longer use a `kind` discriminator**: 1.0 removed the `kind` field from `Part` and from streaming events; the type is now determined by the JSON members themselves.
+
 ---
 
 ## 12.7 Three Protocol Bindings
@@ -240,6 +248,23 @@ The core operations are these (independent of the binding):
 | **Push Notification** | Provide a webhook URL; the server posts proactively | Tasks of several hours; the client will disconnect |
 
 **One easy-to-trip rule about streaming**: if the Agent returns a `Message` (not a Task), the stream **must contain exactly one Message and then close immediately**; if it returns a Task, the stream must start with the Task and close when it reaches a terminal state.
+
+### Version Negotiation: Every Request Carries `A2A-Version`
+
+What specification §3.2.5 and §3.6 require:
+
+- Clients **must send** the `A2A-Version` service parameter with **every** request (an HTTP header for the HTTP bindings, metadata for gRPC). The only exception is 0.3 clients — an empty header means the server treats it as `0.3`.
+- The value must be `Major.Minor` (such as `1.0` or `0.3`). **Patch numbers should not appear in requests, responses, or Agent Cards, and must not be considered when negotiating versions.**
+- If the server does not support the version, it returns `VersionNotSupportedError`.
+- The other standard service parameter is `A2A-Extensions` (a comma-separated list of extension URIs). The specification states that the service parameters it defines all use the `a2a-` prefix.
+
+```http
+POST /a2a HTTP/1.1
+Content-Type: application/a2a+json
+A2A-Version: 1.0
+```
+
+> 📌 This also explains the "1.0.0 or 1.0.1" dispute at the top of the chapter: **it has no effect on implementations**. A patch number is only a revision number of the specification document; negotiation on the wire looks at `1.0` alone.
 
 ---
 
@@ -474,6 +499,10 @@ If two Agents must share all context, you have only added communication cost. Go
 
 A Card is JSON that can be tampered with. Verify the signature if there is one; if not, treat it as ordinary external input, and don't send credentials to the URL inside it.
 
+**Pitfall 9: writing `A2A-Version` as `1.0.1`**
+
+The specification only accepts `Major.Minor`. Patch numbers should not appear in requests and must not be considered during negotiation; sending `1.0.1` violates the specification — send `1.0`.
+
 ---
 
 ## 12.12 Hands-On Exercises
@@ -513,6 +542,7 @@ Acceptance criteria: the client from 12.9 can run the whole flow "discover → s
 | **Three bindings** | JSON-RPC 2.0 / gRPC / HTTP+JSON REST |
 | **Long tasks** | Polling, SSE streaming, or webhook push — pick one |
 | **MCP vs A2A** | Vertical tool integration vs horizontal colleagues; both under AAIF |
+| **Version negotiation** | Send `A2A-Version: 1.0` with every request (Major.Minor only); unsupported versions return `VersionNotSupportedError` |
 
 In one sentence:
 
