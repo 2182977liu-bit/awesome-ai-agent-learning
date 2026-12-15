@@ -17,7 +17,9 @@ class A2AClient:
     def __init__(self, base_url: str, token: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.session = requests.Session()
-        self.session.headers["Content-Type"] = "application/a2a+json"
+        # JSON-RPC 绑定要求 application/json（规范 §9.1）；协议版本按 §3.6.1 每次请求必带
+        self.session.headers["Content-Type"] = "application/json"
+        self.session.headers["A2A-Version"] = "1.0"
         if token:
             self.session.headers["Authorization"] = f"Bearer {token}"
         self._endpoint = None

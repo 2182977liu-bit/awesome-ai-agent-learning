@@ -16,7 +16,7 @@
 > | [A2A 加入 AAIF 公告（2026-08-27）](https://agent2agent.info/blog/a2a-joins-aaif/) | 治理归属与框架支持面 |
 > | [Google Open Source Blog：Meet the A2Family](https://opensource.googleblog.com/2026/04/meet-the-a2family.html) | A2A / A2UI / AG-UI 的关系 |
 >
-> ⚠️ **一处需要说明的核对结果（2026-12-15 复核）**：官方规范页标注的 **Latest Released Version 仍是 `1.0.0`**，而官方 GitHub Releases 中另有 **2026-05-28 发布的 `v1.0.1` 维护版**（只有规范级修正，无破坏性变更）。两者并不矛盾：规范 §3.6 规定协议版本只取 `Major.Minor`（即 `1.0`），**补丁号不影响兼容性，也不应出现在请求、响应和 Agent Card 里**。所以实现上要写的是 `A2A-Version: 1.0`，而不是 `1.0.1`。详见 12.7 的"版本协商"。
+> ⚠️ **一处需要说明的核对结果（2026-12-15 复核）**：官方规范页标注的 **Latest Released Version 仍是 `1.0.0`**，而官方 GitHub Releases 中另有 **2026-05-28 发布的 `v1.0.1` 维护版**（其官方发布说明只列了 Bug Fixes）。两者并不矛盾：规范 §3.6 规定协议版本只取 `Major.Minor`（即 `1.0`），**补丁号不影响兼容性，也不应出现在请求、响应和 Agent Card 里**。所以实现上要写的是 `A2A-Version: 1.0`，而不是 `1.0.1`。详见 12.7 的"版本协商"。
 >
 > 完整来源与改动说明见 [SOURCES.md](../../SOURCES.md)。
 
@@ -251,7 +251,7 @@ A2A Server **必须**提供 Agent Card。客户端有三种发现方式：（[�
 
 ### 版本协商：每个请求都要带 `A2A-Version`
 
-规范 §3.2.5 与 §3.6 的要求：
+规范 §3.2.6（Service Parameters）与 §3.6（Versioning）的要求：
 
 - 客户端**每次请求都必须**带上 `A2A-Version` 服务参数（HTTP 绑定用请求头，gRPC 绑定用 metadata）。唯一的例外是 0.3 客户端 —— 头部为空时服务端按 `0.3` 处理。
 - 取值必须是 `Major.Minor`（如 `1.0`、`0.3`）。**补丁号不应出现在请求、响应和 Agent Card 中，协商时也不得考虑补丁号。**
@@ -259,10 +259,13 @@ A2A Server **必须**提供 Agent Card。客户端有三种发现方式：（[�
 - 另一个标准服务参数是 `A2A-Extensions`（逗号分隔的扩展 URI 列表）。规范声明它定义的服务参数统一使用 `a2a-` 前缀。
 
 ```http
-POST /a2a HTTP/1.1
-Content-Type: application/a2a+json
+POST /rpc HTTP/1.1
+Host: agent.example.com
+Content-Type: application/json
 A2A-Version: 1.0
 ```
+
+> 📌 路径 `/rpc` 是规范 §9.2 示例里的写法，真实端点 URL 以 Agent Card 的 `supportedInterfaces` 为准。`Content-Type` 取决于绑定：JSON-RPC 绑定要求 `application/json`（§9.1），HTTP+JSON/REST 绑定 SHOULD 使用 `application/a2a+json`（§11.1）。
 
 > 📌 这也解释了章首那处"1.0.0 还是 1.0.1"的争议：**对实现没有影响**。补丁号只是规范文档的修订号，线上协商只看 `1.0`。
 
@@ -280,11 +283,14 @@ curl -s https://agent.example.com/.well-known/agent-card.json | python3 -m json.
 
 看三件事：`supportedInterfaces` 里的 URL 和绑定、`capabilities` 支持不支持流式、`skills` 里有没有你要的能力。
 
+> 📌 下面示例里的路径 `/a2a` 只是示意，真实端点 URL 取自 `supportedInterfaces`。这里发的是 JSON-RPC 请求，所以 `Content-Type` 用 `application/json`（规范 §9.1），并按 §3.6.1 带上 `A2A-Version: 1.0`。
+
 ### 第二步：发一个任务
 
 ```bash
 curl -s -X POST https://agent.example.com/a2a \
-  -H "Content-Type: application/a2a+json" \
+  -H "Content-Type: application/json" \
+  -H "A2A-Version: 1.0" \
   -H "Authorization: Bearer $A2A_TOKEN" \
   -d '{
     "jsonrpc": "2.0",
@@ -324,7 +330,8 @@ curl -s -X POST https://agent.example.com/a2a \
 
 ```bash
 curl -s -X POST https://agent.example.com/a2a \
-  -H "Content-Type: application/a2a+json" \
+  -H "Content-Type: application/json" \
+  -H "A2A-Version: 1.0" \
   -H "Authorization: Bearer $A2A_TOKEN" \
   -d '{"jsonrpc":"2.0","id":"req-2","method":"GetTask","params":{"id":"task-uuid"}}'
 ```
@@ -353,7 +360,9 @@ class A2AClient:
     def __init__(self, base_url: str, token: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.session = requests.Session()
-        self.session.headers["Content-Type"] = "application/a2a+json"
+        # JSON-RPC 绑定要求 application/json（规范 §9.1）；协议版本按 §3.6.1 每次请求必带
+        self.session.headers["Content-Type"] = "application/json"
+        self.session.headers["A2A-Version"] = "1.0"
         if token:
             self.session.headers["Authorization"] = f"Bearer {token}"
         self._endpoint = None
@@ -501,7 +510,7 @@ Card 是可以被篡改的 JSON。有签名就验签，没有签名就当普通�
 
 **坑9：把 `A2A-Version` 写成 `1.0.1`**
 
-规范只认 `Major.Minor`。补丁号不应出现在请求里，协商时也不得考虑，写 `1.0.1` 属于违反规范，应写 `1.0`。
+规范只认 `Major.Minor`：对"在请求里使用补丁号"用的是 SHOULD NOT（不应），对"协商时考虑补丁号"用的是 MUST NOT（不得）。稳妥做法是只发 `1.0`。
 
 ---
 

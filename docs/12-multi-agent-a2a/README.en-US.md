@@ -14,7 +14,7 @@
 > | [Announcement of A2A joining AAIF (2026-08-27)](https://agent2agent.info/blog/a2a-joins-aaif/) | Governance and framework support |
 > | [Google Open Source Blog: Meet the A2Family](https://opensource.googleblog.com/2026/04/meet-the-a2family.html) | The relationship among A2A / A2UI / AG-UI |
 >
-> ⚠️ **One verification result worth stating (re-checked 2026-12-15)**: the official specification page still marks the **Latest Released Version as `1.0.0`**, while the official GitHub Releases also contain a **maintenance release `v1.0.1` published on 2026-05-28** (specification-level fixes only, no breaking changes). The two are not in conflict: specification §3.6 says the protocol version uses only `Major.Minor` (that is, `1.0`), and **patch numbers do not affect compatibility and should not appear in requests, responses, or Agent Cards**. So what an implementation sends is `A2A-Version: 1.0`, not `1.0.1`. See "Version negotiation" in 12.7.
+> ⚠️ **One verification result worth stating (re-checked 2026-12-15)**: the official specification page still marks the **Latest Released Version as `1.0.0`**, while the official GitHub Releases also contain a **maintenance release `v1.0.1` published on 2026-05-28** (its official release notes list only Bug Fixes). The two are not in conflict: specification §3.6 says the protocol version uses only `Major.Minor` (that is, `1.0`), and **patch numbers do not affect compatibility and should not appear in requests, responses, or Agent Cards**. So what an implementation sends is `A2A-Version: 1.0`, not `1.0.1`. See "Version negotiation" in 12.7.
 >
 > Full sources and a description of the changes are in [SOURCES.md](../../SOURCES.en-US.md).
 
@@ -251,7 +251,7 @@ The core operations are these (independent of the binding):
 
 ### Version Negotiation: Every Request Carries `A2A-Version`
 
-What specification §3.2.5 and §3.6 require:
+What specification §3.2.6 (Service Parameters) and §3.6 (Versioning) require:
 
 - Clients **must send** the `A2A-Version` service parameter with **every** request (an HTTP header for the HTTP bindings, metadata for gRPC). The only exception is 0.3 clients — an empty header means the server treats it as `0.3`.
 - The value must be `Major.Minor` (such as `1.0` or `0.3`). **Patch numbers should not appear in requests, responses, or Agent Cards, and must not be considered when negotiating versions.**
@@ -259,10 +259,13 @@ What specification §3.2.5 and §3.6 require:
 - The other standard service parameter is `A2A-Extensions` (a comma-separated list of extension URIs). The specification states that the service parameters it defines all use the `a2a-` prefix.
 
 ```http
-POST /a2a HTTP/1.1
-Content-Type: application/a2a+json
+POST /rpc HTTP/1.1
+Host: agent.example.com
+Content-Type: application/json
 A2A-Version: 1.0
 ```
+
+> 📌 The path `/rpc` is the form used in the specification's §9.2 example; the real endpoint URL comes from the Agent Card's `supportedInterfaces`. The `Content-Type` depends on the binding: the JSON-RPC binding requires `application/json` (§9.1), while the HTTP+JSON/REST binding SHOULD use `application/a2a+json` (§11.1).
 
 > 📌 This also explains the "1.0.0 or 1.0.1" dispute at the top of the chapter: **it has no effect on implementations**. A patch number is only a revision number of the specification document; negotiation on the wire looks at `1.0` alone.
 
@@ -280,11 +283,14 @@ curl -s https://agent.example.com/.well-known/agent-card.json | python3 -m json.
 
 Look at three things: the URL and binding in `supportedInterfaces`, whether `capabilities` supports streaming, and whether `skills` contains what you need.
 
+> 📌 The path `/a2a` in the examples below is illustrative; the real endpoint URL comes from `supportedInterfaces`. These are JSON-RPC requests, so `Content-Type` is `application/json` (specification §9.1), and `A2A-Version: 1.0` is sent per §3.6.1.
+
 ### Step 2: Send a Task
 
 ```bash
 curl -s -X POST https://agent.example.com/a2a \
-  -H "Content-Type: application/a2a+json" \
+  -H "Content-Type: application/json" \
+  -H "A2A-Version: 1.0" \
   -H "Authorization: Bearer $A2A_TOKEN" \
   -d '{
     "jsonrpc": "2.0",
@@ -324,7 +330,8 @@ If it returns `TASK_STATE_WORKING`, it is an async task: note the `id` and poll:
 
 ```bash
 curl -s -X POST https://agent.example.com/a2a \
-  -H "Content-Type: application/a2a+json" \
+  -H "Content-Type: application/json" \
+  -H "A2A-Version: 1.0" \
   -H "Authorization: Bearer $A2A_TOKEN" \
   -d '{"jsonrpc":"2.0","id":"req-2","method":"GetTask","params":{"id":"task-uuid"}}'
 ```
@@ -353,7 +360,9 @@ class A2AClient:
     def __init__(self, base_url: str, token: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.session = requests.Session()
-        self.session.headers["Content-Type"] = "application/a2a+json"
+        # The JSON-RPC binding requires application/json (spec §9.1); §3.6.1 requires the protocol version on every request
+        self.session.headers["Content-Type"] = "application/json"
+        self.session.headers["A2A-Version"] = "1.0"
         if token:
             self.session.headers["Authorization"] = f"Bearer {token}"
         self._endpoint = None
@@ -501,7 +510,7 @@ A Card is JSON that can be tampered with. Verify the signature if there is one; 
 
 **Pitfall 9: writing `A2A-Version` as `1.0.1`**
 
-The specification only accepts `Major.Minor`. Patch numbers should not appear in requests and must not be considered during negotiation; sending `1.0.1` violates the specification — send `1.0`.
+The specification only accepts `Major.Minor`: it uses SHOULD NOT for "using patch numbers in requests" and MUST NOT for "considering patch numbers during negotiation". The safe choice is to send `1.0` only.
 
 ---
 

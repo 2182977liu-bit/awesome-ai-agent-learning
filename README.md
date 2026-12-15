@@ -164,59 +164,59 @@ python tools/check_repo.py
 
 ## 推荐学习资源
 
-以下资源均于 **2026-11-23** 通过 GitHub API 核实过状态（Star / 归档 / 最近推送）。
+以下资源均于 **2026-12-15** 通过 GitHub API 核实过状态（Star / 归档 / 最近推送）。
 
 ### 系统教程
 
 | 项目 | 说明 | Star | 最近推送 | 链接 |
 |------|------|------|---------|------|
-| Datawhale Hello-Agents | 最系统的中文 Agent 教程 | 87.6k | 2026-11-13 | [GitHub](https://github.com/datawhalechina/hello-agents) |
-| Microsoft AI Agents for Beginners | 微软官方 Agent 入门课程 | 80.8k | 2026-11-17 | [GitHub](https://github.com/microsoft/ai-agents-for-beginners) |
-| GenAI Agents | 大量 Agent 实现合集 | 25.1k | 2026-11-02 | [GitHub](https://github.com/NirDiamant/GenAI_Agents) |
-| AI Agents From Scratch | 从零构建 Agent，无框架依赖 | 4.9k | 2026-07-24 | [GitHub](https://github.com/pguso/ai-agents-from-scratch) |
+| Datawhale Hello-Agents | 最系统的中文 Agent 教程 | 90.0k | 2026-12-07 | [GitHub](https://github.com/datawhalechina/hello-agents) |
+| Microsoft AI Agents for Beginners | 微软官方 Agent 入门课程 | 83.2k | 2026-12-13 | [GitHub](https://github.com/microsoft/ai-agents-for-beginners) |
+| GenAI Agents | 大量 Agent 实现合集 | 25.3k | 2026-11-24 | [GitHub](https://github.com/NirDiamant/GenAI_Agents) |
+| AI Agents From Scratch | 从零构建 Agent，无框架依赖 | 4.9k | 2026-12-14 | [GitHub](https://github.com/pguso/ai-agents-from-scratch) |
 
 ### 协议与标准（2026 新增，优先读）
 
 | 项目 | 说明 | Star | 最近推送 | 链接 |
 |------|------|------|---------|------|
-| MCP 规范 | 工具连接标准，2026-07-28 版 | 9.8k | 2026-11-22 | [GitHub](https://github.com/modelcontextprotocol/modelcontextprotocol) |
-| MCP Python SDK | 官方 Python 实现（v2 API） | 24.9k | 2026-11-17 | [GitHub](https://github.com/modelcontextprotocol/python-sdk) |
-| MCP Servers | 官方与社区 Server 合集 | 92.2k | 2026-11-19 | [GitHub](https://github.com/modelcontextprotocol/servers) |
-| A2A 协议 | Agent 间互操作标准 | 26.6k | 2026-11-20 | [GitHub](https://github.com/a2aproject/A2A) |
-| Agent Skills 规范 | 可复用 Agent 专长的开放格式 | 27.5k | 2026-11-04 | [GitHub](https://github.com/agentskills/agentskills) |
-| AGENTS.md | 引导编码 Agent 的开放格式 | 25.7k | 2026-09-10 | [GitHub](https://github.com/agentsmd/agents.md) |
+| MCP 规范 | 工具连接标准，2026-07-28 版 | 9.9k | 2026-12-15 | [GitHub](https://github.com/modelcontextprotocol/modelcontextprotocol) |
+| MCP Python SDK | 官方 Python 实现（v2 API） | 25.2k | 2026-12-14 | [GitHub](https://github.com/modelcontextprotocol/python-sdk) |
+| MCP Servers | 官方与社区 Server 合集 | 92.9k | 2026-12-13 | [GitHub](https://github.com/modelcontextprotocol/servers) |
+| A2A 协议 | Agent 间互操作标准 | 27.0k | 2026-12-14 | [GitHub](https://github.com/a2aproject/A2A) |
+| Agent Skills 规范 | 可复用 Agent 专长的开放格式 | 28.2k | 2026-11-04 | [GitHub](https://github.com/agentskills/agentskills) |
+| AGENTS.md | 引导编码 Agent 的开放格式 | 26.0k | 2026-09-10 | [GitHub](https://github.com/agentsmd/agents.md) |
 | Agentic AI Foundation | MCP / A2A / Agent Skills 的中立治理之家 | — | — | [官网](https://aaif.io/) |
 
 ### 框架
 
 | 项目 | 说明 | Star | 最近推送 | 链接 |
 |------|------|------|---------|------|
-| LangGraph | 图编排 + 持久化，复杂有状态流程首选 | 45.3k | 2026-11-22 | [GitHub](https://github.com/langchain-ai/langgraph) |
-| LangChain | 集成目录最广的 LLM 应用框架 | 150.0k | 2026-11-22 | [GitHub](https://github.com/langchain-ai/langchain) |
-| Deep Agents | 长任务 harness，内置上下文管理 | 31.5k | 2026-11-22 | [GitHub](https://github.com/langchain-ai/deepagents) |
-| OpenAI Agents SDK | 轻量原语 + handoffs + guardrails | 30.8k | 2026-11-23 | [GitHub](https://github.com/openai/openai-agents-python) |
-| Claude Agent SDK | Claude Code 同款 agent loop | 8.6k | 2026-11-20 | [GitHub](https://github.com/anthropics/claude-agent-sdk-python) |
-| CrewAI | 角色化多 Agent，原型最快 | 61.2k | 2026-11-21 | [GitHub](https://github.com/crewAIInc/crewAI) |
-| Google ADK | 多语言、多模态、A2A 支持最深 | 22.3k | 2026-11-21 | [GitHub](https://github.com/google/adk-python) |
+| LangGraph | 图编排 + 持久化，复杂有状态流程首选 | 46.3k | 2026-12-14 | [GitHub](https://github.com/langchain-ai/langgraph) |
+| LangChain | 集成目录最广的 LLM 应用框架 | 150.8k | 2026-12-15 | [GitHub](https://github.com/langchain-ai/langchain) |
+| Deep Agents | 长任务 harness，内置上下文管理 | 32.0k | 2026-12-15 | [GitHub](https://github.com/langchain-ai/deepagents) |
+| OpenAI Agents SDK | 轻量原语 + handoffs + guardrails | 31.3k | 2026-12-15 | [GitHub](https://github.com/openai/openai-agents-python) |
+| Claude Agent SDK | Claude Code 同款 agent loop | 8.8k | 2026-12-15 | [GitHub](https://github.com/anthropics/claude-agent-sdk-python) |
+| CrewAI | 角色化多 Agent，原型最快 | 61.9k | 2026-12-15 | [GitHub](https://github.com/crewAIInc/crewAI) |
+| Google ADK | 多语言、多模态、A2A 支持最深 | 22.7k | 2026-12-15 | [GitHub](https://github.com/google/adk-python) |
 | Microsoft Agent Framework | AutoGen + Semantic Kernel 的官方继任者 | — | — | [官方文档](https://learn.microsoft.com/agent-framework/) · [Go 版](https://github.com/microsoft/agent-framework-go) |
-| Pydantic AI | 类型安全 Python Agent | 21.3k | 2026-11-23 | [GitHub](https://github.com/pydantic/pydantic-ai) |
-| smolagents | 极简 code-agent，适合读源码学习 | 30.5k | 2026-11-20 | [GitHub](https://github.com/huggingface/smolagents) |
-| Mastra | TypeScript 全栈 Agent 框架 | 29.7k | 2026-11-23 | [GitHub](https://github.com/mastra-ai/mastra) |
-| Dify | 开源 LLM 应用开发平台 | 161.7k | 2026-11-23 | [GitHub](https://github.com/langgenius/dify) |
+| Pydantic AI | 类型安全 Python Agent | 21.7k | 2026-12-15 | [GitHub](https://github.com/pydantic/pydantic-ai) |
+| smolagents | 极简 code-agent，适合读源码学习 | 30.8k | 2026-12-14 | [GitHub](https://github.com/huggingface/smolagents) |
+| Mastra | TypeScript 全栈 Agent 框架 | 30.2k | 2026-12-15 | [GitHub](https://github.com/mastra-ai/mastra) |
+| Dify | 开源 LLM 应用开发平台 | 163.1k | 2026-12-15 | [GitHub](https://github.com/langgenius/dify) |
 | ⚠️ Microsoft AutoGen | **已归档（只读）**，新项目请改用 Microsoft Agent Framework | 62.0k | 2026-11-12 | [GitHub](https://github.com/microsoft/autogen) |
-| MetaGPT | 多 Agent 元编程框架（更新已放缓） | 71.4k | 2026-01-21 | [GitHub](https://github.com/FoundationAgents/MetaGPT) |
+| MetaGPT | 多 Agent 元编程框架（更新已放缓） | 71.7k | 2026-01-21 | [GitHub](https://github.com/FoundationAgents/MetaGPT) |
 | Langchain-Chatchat | 中文知识库问答（近一年未更新，谨慎选用） | 38.7k | 2025-11-10 | [GitHub](https://github.com/chatchat-space/Langchain-Chatchat) |
 
 ### 记忆、评估与可观测性（2026 新增）
 
 | 项目 | 说明 | Star | 最近推送 | 链接 |
 |------|------|------|---------|------|
-| Mem0 | Agent 记忆层 | 69.4k | 2026-11-18 | [GitHub](https://github.com/mem0ai/mem0) |
-| Letta | 有状态 Agent 服务 | 25.5k | 2026-10-18 | [GitHub](https://github.com/letta-ai/letta) |
-| DeepEval | LLM / Agent 评测框架 | 19.6k | 2026-11-23 | [GitHub](https://github.com/confident-ai/deepeval) |
-| Arize Phoenix | 追踪与评估 | 12.4k | 2026-11-22 | [GitHub](https://github.com/Arize-ai/phoenix) |
-| OpenLLMetry | 基于 OpenTelemetry 的 LLM 埋点 | 7.5k | 2026-11-22 | [GitHub](https://github.com/traceloop/openllmetry) |
-| τ²-bench | 多轮带政策约束的 Agent 基准 | 2.5k | 2026-11-21 | [GitHub](https://github.com/sierra-research/tau2-bench) |
+| Mem0 | Agent 记忆层 | 70.5k | 2026-12-11 | [GitHub](https://github.com/mem0ai/mem0) |
+| Letta | 有状态 Agent 服务 | 25.7k | 2026-10-18 | [GitHub](https://github.com/letta-ai/letta) |
+| DeepEval | LLM / Agent 评测框架 | 20.2k | 2026-12-15 | [GitHub](https://github.com/confident-ai/deepeval) |
+| Arize Phoenix | 追踪与评估 | 12.7k | 2026-12-15 | [GitHub](https://github.com/Arize-ai/phoenix) |
+| OpenLLMetry | 基于 OpenTelemetry 的 LLM 埋点 | 7.6k | 2026-12-14 | [GitHub](https://github.com/traceloop/openllmetry) |
+| τ²-bench | 多轮带政策约束的 Agent 基准 | 2.6k | 2026-12-14 | [GitHub](https://github.com/sierra-research/tau2-bench) |
 
 **收录标准**：本表只收**公开可验证、对学习者有直接帮助**的教学项目或开源代码库——能读到源码、能复现、不是纯导流页。第三方 Skill/工具市场、需付费才能看到内容的平台、以推广为目的的投稿不在收录范围。如果你觉得有项目符合以上标准，欢迎提交 PR 说明它解决什么问题、怎么复现。
 

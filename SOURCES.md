@@ -88,7 +88,7 @@
 
 | 来源 | 许可/性质 | 本章用到的内容 |
 |------|----------|---------------|
-| [A2A Protocol Specification（官方）](https://a2a-protocol.org/latest/specification/) | 官方规范 | 四条设计原则（含 Opaque Execution）；三层结构与 `spec/a2a.proto` 为权威定义；核心对象与字段；**九个 TaskState 枚举值**；终态不可再收消息、中断态需同 taskId/contextId；`AUTH_REQUIRED` 不等于授权；`/.well-known/agent-card.json` 发现路径与三种发现方式；JWS 签名与扩展 Card；三种协议绑定；核心操作清单；流式的两种合法模式；**§3.2.5/§3.6 的 `A2A-Version` 版本协商规则（只认 Major.Minor）与 `VersionNotSupportedError`；附录 A 的 v1.0 破坏性变更（移除 `kind` 判别、`extendedAgentCard` 移入 `capabilities`）** |
+| [A2A Protocol Specification（官方）](https://a2a-protocol.org/latest/specification/) | 官方规范 | 四条设计原则（含 Opaque Execution）；三层结构与 `spec/a2a.proto` 为权威定义；核心对象与字段；**九个 TaskState 枚举值**；终态不可再收消息、中断态需同 taskId/contextId；`AUTH_REQUIRED` 不等于授权；`/.well-known/agent-card.json` 发现路径与三种发现方式；JWS 签名与扩展 Card；三种协议绑定；核心操作清单；流式的两种合法模式；**§3.2.6（Service Parameters）/ §3.6 的 `A2A-Version` 版本协商规则（只认 Major.Minor）与 `VersionNotSupportedError`；§9.1 与 §11.1 各自的 `Content-Type` 要求；附录 A 的 v1.0 破坏性变更（移除 `kind` 判别、`extendedAgentCard` 移入 `capabilities`）** |
 | [A2A GitHub Releases](https://github.com/a2aproject/A2A/releases) | 官方发布记录 | v1.0.0（2026-03-12）与 v1.0.1（2026-05-28）发布日期；2026-12-15 经 GitHub API 实测 |
 | [Linux Foundation 新闻稿（2026-04-09）](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year) | 官方新闻稿 | 150+ 支持组织及名单；SDK 扩展到五种语言；MCP 与 A2A 的纵向/横向分工 |
 | [A2A 加入 AAIF（2026-08-27）](https://agent2agent.info/blog/a2a-joins-aaif/) | 社区官方 | Growth Stage 项目身份；框架支持面 |
@@ -96,7 +96,12 @@
 | [Agentic Commerce for Developers（PDF）](https://www.agentic-commerce.dev/Agentic_Commerce_For_Developers.pdf) | 社区文档 | 各语言 SDK 安装命令 |
 
 - **原创部分**：12.1 "什么时候才真的需要多 Agent"的判断表；四种协作模式及失败模式的归纳；MCP/A2A 对照表；状态流转图；最小 Agent Card 示例；curl 三步走；`A2AClient` 完整实现；全部踩坑记录与三道练习。
-- **核对记录（已在正文标注，2026-12-15 复核）**：官方规范页标注的 **Latest Released Version 为 `1.0.0`**，而官方 GitHub Releases 中另有 **2026-05-28 发布的 `v1.0.1` 维护版**。本章按规范 §3.6 说明这处出入的实质：协议版本只取 `Major.Minor`（`1.0`），补丁号不影响兼容性、也不应出现在请求/响应/Agent Card 中，因此实现上写 `A2A-Version: 1.0`。新增 12.7 的"版本协商"一节与 12.6 的"v1.0 迁移提醒"，依据分别为规范 §3.2.5/§3.6 与附录 A。
+- **核对记录（已在正文标注，2026-12-15 复核）**：官方规范页标注的 **Latest Released Version 为 `1.0.0`**，而官方 GitHub Releases 中另有 **2026-05-28 发布的 `v1.0.1` 维护版**。本章按规范 §3.6 说明这处出入的实质：协议版本只取 `Major.Minor`（`1.0`），补丁号不影响兼容性、也不应出现在请求/响应/Agent Card 中，因此实现上写 `A2A-Version: 1.0`。新增 12.7 的"版本协商"一节与 12.6 的"v1.0 迁移提醒"，依据分别为规范 §3.2.6/§3.6 与附录 A。
+- **2026-12-15 纠错审查修正**（依据 `a2aproject/A2A` 仓库 `docs/specification.md` 的 `v1.0.1` 标签原文）：
+  - 章节编号勘误：服务参数章节是 **§3.2.6 Service Parameters**，不是 §3.2.5（§3.2.5 是 Metadata）。规范自身 §14.2 的两个 HTTP 头注册条目仍写着"Section 3.2.5"，属于规范内部的编号不一致，正文以 §3.2.6 为准。
+  - 示例修正：原先写的 `POST /a2a` + `Content-Type: application/a2a+json` 与规范不符 —— JSON-RPC 绑定要求 `application/json`（§9.1），`application/a2a+json` 是 HTTP+JSON/REST 绑定的 SHOULD 写法（§11.1）；端点路径应取自 Agent Card 的 `supportedInterfaces`。12.7 与 12.8 的示例已按规范 §9.2 的写法改正。
+  - 表述修正：v1.0.1"无破坏性变更"改为"其官方发布说明只列了 Bug Fixes"（只陈述发布说明的实际内容）；坑 9 的"违反规范"改为按规范原文区分 SHOULD NOT（请求里不应使用补丁号）与 MUST NOT（协商时不得考虑补丁号）。
+  - 补充：v1.0.1 的发布说明标题日期为 2026-05-26，GitHub 发布时间（`published_at`）为 2026-05-28，正文采用后者。
 - **改动说明**：规范文本是标准文档语言，本章改写为教学语言，但**所有枚举值、字段名、路径保持原文拼写**，未做意译。
 
 ---
