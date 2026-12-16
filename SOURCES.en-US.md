@@ -70,13 +70,18 @@ This file explains, chapter by chapter: **which chapter is translated/integrated
 | [BetterClaw: Best AI Agent Frameworks 2026 (2026-11-12)](https://www.betterclaw.io/blog/ai-agent-frameworks) | Technical media | Quick selection by scenario; **OpenAI Agent Builder retiring on 2026-11-30** and the official migration advice |
 | [CannyForge: The State of Agent Frameworks — A 2026 Survey](https://cannyforge.dev/the-state-of-agent-frameworks-2026/) | Technical media | MCP support, model lock-in, and onboarding cost comparison |
 | [Gamut: Best AI Agent Frameworks in 2026](https://www.gamut.so/blog/best-ai-agent-frameworks-2026) | Technical media | Language and license comparison; MCP making tool integrations portable |
-| **GitHub API measurements (2026-11-23)** | First-hand data | All star counts, `archived` status, `pushed_at`, and license labels in the table |
+| **GitHub API measurements (2026-12-15)** | First-hand data | All star counts, `archived` status, `pushed_at`, and license labels in the table |
+| [LangGraph Releases (GitHub)](https://github.com/langchain-ai/langgraph/releases) | First-hand (official repository releases) | Publication dates and change entries for langgraph 1.3.0–1.3.3, langgraph-checkpoint 4.4.0, langgraph-sdk 0.4.17, langgraph-cli 0.5.2 |
+| [PyPI: langgraph](https://pypi.org/project/langgraph/) | First-hand (package metadata) | `requires_python` is `>=3.11` (same for langgraph / langgraph-checkpoint / langgraph-sdk); upload times of each version |
+| [LangGraph PR #10137](https://github.com/langchain-ai/langgraph/pull/10137) · [#10138](https://github.com/langchain-ai/langgraph/pull/10138) · [#10089](https://github.com/langchain-ai/langgraph/pull/10089) · [#10110](https://github.com/langchain-ai/langgraph/pull/10110) | First-hand (official PR text) | Deprecation and planned removal versions for v3 event streaming and `client.threads.stream()`; TranscriptChannel's storage structure and errors; the `langgraph up` deprecation and billing notice |
+| [LangChain docs: event-streaming migration guide](https://docs.langchain.com/oss/python/migrate/event-streaming) | First-hand (official docs) | The official replacement for v3 event streaming |
 
 - **Original parts**: the "ask whether before which" selection framework; the scenario-based selection table; the three selection principles; the `check_repos.py` health-check script; the "hand-written Agent → framework" concept mapping table; all pitfall records and the three exercises.
 - **Important editorial decisions**:
   - **We do not adopt** the precise scores from various outlets (such as 9.4 / 8.5). Those numbers have opaque methodology and are not comparable across articles; this chapter keeps only verifiable objective fields and qualitative judgments with a clear source, and explains this trade-off in the text.
   - The conclusion **AutoGen is archived** comes from the GitHub API's `archived=true`, not from a second-hand claim. The original README listed AutoGen as a recommended resource; this update reflects that.
   - The main repository name of Microsoft Agent Framework could not be hit directly via `microsoft/agent-framework` during this check, so the text and the resource table cite the **official documentation entry** and the verified `microsoft/agent-framework-go`, avoiding an unverified repository address.
+  - **2026-12-16 added section 11.3 "LangGraph 1.3 (December 2026)"**: only verifiable version facts are written (release records, PyPI `requires_python`, official PR text, the official migration guide). **The authors did not install and run it locally**, which the text states plainly; the `langgraph up` billing notice is labeled as a "vendor announcement", not an industry standard.
 
 ---
 

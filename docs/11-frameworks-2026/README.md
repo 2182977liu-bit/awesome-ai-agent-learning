@@ -104,6 +104,18 @@ MCP 在 2025 年 12 月被 Anthropic 捐给 Linux Foundation 旗下的 Agentic A
 - **OpenAI Agents SDK** 2025 年 3 月作为 Swarm 的生产版继任者出现，三个核心概念是 agents / handoffs / guardrails；2026 年 4 月加入了原生沙箱层，用于会执行代码的 Agent。（[来源](https://www.splunk.com/en_us/blog/learn/agent-frameworks.html)）它现在通过 LiteLLM 支持 100+ 模型，不再是 OpenAI 独占。
 - **LangGraph** 的定位是"低层编排框架与运行时"，主打持久执行、持久化、流式和人机协作。它存在的理由很朴素：**链式流水线不能循环，而 Agent 需要循环。**（[来源](https://www.splunk.com/en_us/blog/learn/agent-frameworks.html)）
 
+### LangGraph 1.3（2026 年 12 月）：三件会直接影响你写代码的事
+
+本节事实来自 LangGraph 官方仓库的 Releases 与 PR 原文，以及 PyPI 包元数据；**作者未在本机安装运行验证**，只核对了版本号、`requires_python` 与官方文字说明。
+
+1. **Python 3.10 支持已移除，环境必须 3.11+。** langgraph 1.3.0 于 2026-12-08 上传 PyPI，1.3.1 / 1.3.2 于 12-10、1.3.3 于 12-12 发布（[Releases](https://github.com/langchain-ai/langgraph/releases)）。PyPI 上 `langgraph` 1.3.3、`langgraph-checkpoint` 4.4.0、`langgraph-sdk` 0.4.17 的 `requires_python` 都是 `>=3.11`。还在用 Python 3.10 的环境，升级前要先换解释器。
+2. **v3 事件流被弃用，官方计划在 1.4.0 移除。** 1.3.3 起，`stream_events(version="v3")` 与 `astream_events(version="v3")` 每次调用都会在调用处抛 `LangGraphDeprecatedSinceV13`（[PR #10137](https://github.com/langchain-ai/langgraph/pull/10137)）；官方替代是 `stream()` / `astream()` 配 `stream_mode` 与 `version="v2"`，迁移指南见 [event-streaming 迁移页](https://docs.langchain.com/oss/python/migrate/event-streaming)。同一批改动里，SDK 的 `client.threads.stream()` 也被弃用、计划在 `langgraph-sdk` 0.5.0 移除，替代为 `client.runs.stream()` / `client.runs.join_stream()` / `client.threads.join_stream()`（[PR #10138](https://github.com/langchain-ai/langgraph/pull/10138)）。注意：用 `compile(transformers=...)` 编译的图不会告警。
+3. **TranscriptChannel：消息列表不再整份写进每个 checkpoint。** 这是一个 beta 通道（[PR #10089](https://github.com/langchain-ai/langgraph/pull/10089)，2026-12-10 合入，1.3.2 起接入 Pregel），它通过 saver 的 transcript API 把消息列表存成只追加的 transcript：checkpoint 里只留一个指针 `_TranscriptRef(transcript_id, head)`，每条消息只写一次 `_TranscriptEntry(seq, message_id, value)`。节点看到的列表与 `add_messages` 一致，`Overwrite` 仍然整份替换；没有非空字符串 `id` 的消息会抛 `InvalidUpdateError`；如果一次写入后列表没有变化，它不会像 `BinaryOperatorAggregate` 那样产生新版本。
+
+> **厂商公告（不是行业标准）**：langgraph-cli 0.5.2（2026-12-15）为 `langgraph up` 加了弃用警告，指向 `langgraph dev`（需 `langgraph-api` ≥ 0.19.0）或 `langgraph build` + LangSmith / 独立部署，并提示自 2027-01-04 起 `up` 的使用按自托管独立 Agent Server 计费（[PR #10110](https://github.com/langchain-ai/langgraph/pull/10110)）。这是 LangChain 对自家产品线的调整，与其他框架无关。
+
+**对学习者的影响**：本教程第 14 章（LangGraph 实战，仍在计划中）将以 1.3.x 的 API 为准，也就是 `stream(stream_mode=..., version="v2")` 这一套，而不是 v3 事件流。
+
 ---
 
 ## 11.4 按场景选型（而不是按分数）
