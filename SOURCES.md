@@ -70,7 +70,7 @@
 | [BetterClaw：Best AI Agent Frameworks 2026（2026-11-12）](https://www.betterclaw.io/blog/ai-agent-frameworks) | 技术媒体 | 按场景选型速查；**OpenAI Agent Builder 于 2026-11-30 退役**及官方迁移建议 |
 | [CannyForge：The State of Agent Frameworks — A 2026 Survey](https://cannyforge.dev/the-state-of-agent-frameworks-2026/) | 技术媒体 | MCP 支持度、模型锁定、上手成本对比 |
 | [Gamut：Best AI Agent Frameworks in 2026](https://www.gamut.so/blog/best-ai-agent-frameworks-2026) | 技术媒体 | 语言与许可对照；MCP 使工具集成可移植 |
-| **GitHub API 实测（2026-12-15）** | 一手数据 | 表中全部 Star 数、`archived` 状态、`pushed_at`、许可标识 |
+| **GitHub API 实测（2026-12-16）** | 一手数据 | 表中全部 Star 数、`archived` 状态、`pushed_at`、许可标识 |
 | [LangGraph Releases（GitHub）](https://github.com/langchain-ai/langgraph/releases) | 一手（官方仓库发布记录） | langgraph 1.3.0–1.3.3、langgraph-checkpoint 4.4.0、langgraph-sdk 0.4.17、langgraph-cli 0.5.2 的发布时间与变更条目 |
 | [PyPI：langgraph](https://pypi.org/project/langgraph/) | 一手（包元数据） | `requires_python` 为 `>=3.11`（langgraph / langgraph-checkpoint / langgraph-sdk 一致）；各版本上传时间 |
 | [LangGraph PR #10137](https://github.com/langchain-ai/langgraph/pull/10137) · [#10138](https://github.com/langchain-ai/langgraph/pull/10138) · [#10089](https://github.com/langchain-ai/langgraph/pull/10089) · [#10110](https://github.com/langchain-ai/langgraph/pull/10110) | 一手（官方 PR 原文） | v3 事件流与 `client.threads.stream()` 的弃用及计划移除版本；TranscriptChannel 的存储结构与异常；`langgraph up` 弃用与计费提示 |
@@ -81,7 +81,8 @@
   - **不采纳**各家的精确评分（如 9.4 / 8.5 分）。这些数字口径不透明、跨文章不可比，本章只保留可验证客观字段与有明确出处的定性判断，并在正文中说明了这一取舍。
   - **AutoGen 已归档**这一结论来自 GitHub API 的 `archived=true`，不是引用二手说法。原 README 曾把 AutoGen 列为推荐资源，本次已相应更新。
   - Microsoft Agent Framework 的主仓库名在本次核查中未能通过 `microsoft/agent-framework` 直接命中，因此正文与资源表改为引用**官方文档入口**与已核实的 `microsoft/agent-framework-go`，避免给出未经证实的仓库地址。
-  - **2026-12-16 新增 11.3 节"LangGraph 1.3（2026 年 12 月）"**：只写可核对的版本事实（发布记录、PyPI `requires_python`、官方 PR 原文、官方迁移指南）。**作者未在本机安装运行验证**，正文已如实标注；`langgraph up` 的计费提示按"厂商公告"标注，不当作行业标准。
+  - **2026-12-16 在第 11.3 节内新增 `###` 子节"LangGraph 1.3（2026 年 12 月）：三件会直接影响你写代码的事"**：只写可核对的版本事实（发布记录、PyPI `requires_python`、官方 PR 原文、官方迁移指南）。**作者未在本机安装运行验证**，正文已如实标注；`langgraph up` 的计费提示按"厂商公告"标注，不当作行业标准。
+  - **2026-12-16 纠错审查修正**（依据 `langgraph` 1.3.3 的 PyPI 源码 `langgraph/pregel/main.py`、`langgraph/warnings.py`，并在 Python 3.12 + langgraph 1.3.3 上实际运行）：原文"每次调用都会在调用处**抛** `LangGraphDeprecatedSinceV13`"不准确——源码用的是 `warnings.warn(..., category=LangGraphDeprecatedSinceV13, stacklevel=2)`，发出的是 `DeprecationWarning` 子类**警告**而非异常，调用照常返回。中英正文已改为"发出警告"，并补充了测试中如何捕获（`warnings.catch_warnings` / `pytest.warns`）。
 
 ---
 

@@ -7,7 +7,7 @@
 
 > **📌 本章内容来源声明（整合 + 转译）**
 > 本章是**多来源整合**：把下列英文评测与官方文档的观点交叉比对后用中文重写，并剔除了互相矛盾或无法验证的说法。
-> 表格中的 Star 数、归档状态、最近推送日期，是作者于 **2026-12-15** 通过 GitHub API 实测所得，不是引用二手数字。
+> 表格中的 Star 数、归档状态、最近推送日期，是作者于 **2026-12-16** 通过 GitHub API 实测所得，不是引用二手数字。
 >
 > | 来源 | 用途 |
 > |------|------|
@@ -46,7 +46,7 @@
 
 ### ① AutoGen 已经归档
 
-**这是本章最重要的一条事实。** 微软的 AutoGen 仓库在 GitHub 上已标记为 **archived（归档，只读）**。作者于 2026-11-23 通过 GitHub API 核实：`microsoft/autogen` 的 `archived` 字段为 `true`；2026-12-15 复查仍为 `true`。
+**这是本章最重要的一条事实。** 微软的 AutoGen 仓库在 GitHub 上已标记为 **archived（归档，只读）**。作者于 2026-11-23 通过 GitHub API 核实：`microsoft/autogen` 的 `archived` 字段为 `true`；2026-12-15 与 2026-12-16 复查仍为 `true`。
 
 微软把 AutoGen 和 Semantic Kernel 合并成了 **Microsoft Agent Framework** —— 继承 AutoGen 的事件驱动 actor 内核，加上 Semantic Kernel 的企业级管线，工作流由带类型边的 executor 组成、按超步（superstep）执行。（[来源](https://www.splunk.com/en_us/blog/learn/agent-frameworks.html)）
 
@@ -78,22 +78,22 @@ MCP 在 2025 年 12 月被 Anthropic 捐给 Linux Foundation 旗下的 Agentic A
 
 ## 11.3 主流框架横向对照
 
-下表的 Star / 归档 / 最近推送为 **2026-12-15 GitHub API 实测值**；架构与定位来自上表所列来源。
+下表的 Star / 归档 / 最近推送为 **2026-12-16 GitHub API 实测值**；架构与定位来自上表所列来源。
 
 | 框架 | 语言 | 编排模型 | Star | 最近推送 | 许可 | 最适合 |
 |------|------|---------|------|---------|------|--------|
-| **LangGraph** | Python / TS | 有向图 + 状态机，支持环 | 46.3k | 2026-12-14 | MIT | 需要精确控制流、持久化、断点续跑的复杂有状态流程 |
+| **LangGraph** | Python / TS | 有向图 + 状态机，支持环 | 46.4k | 2026-12-15 | MIT | 需要精确控制流、持久化、断点续跑的复杂有状态流程 |
 | **LangChain** | Python / TS | 组件 + 集成层 | 150.8k | 2026-12-15 | MIT | 需要最广集成目录、快速原型 |
-| **Deep Agents** | Python / TS | Agent harness | 32.0k | 2026-12-15 | 见仓库 | 长时运行的研究/编码任务，想直接要上下文管理 |
-| **OpenAI Agents SDK** | Python / TS | 轻量 agent loop + handoffs | 31.3k（Py） | 2026-12-15 | MIT | OpenAI 为主、要极简抽象和干净的代理交接 |
-| **Claude Agent SDK** | Python / TS | 自治循环 + Skills + 子代理 | 8.8k（Py） | 2026-12-15 | MIT | 长时编码、OS 级自动化、深度用 MCP |
-| **CrewAI** | Python | 角色化 crew + Flows | 61.9k | 2026-12-15 | MIT | 用"一支专家团队"建模，最快的多 Agent 原型 |
+| **Deep Agents** | Python / TS | Agent harness | 32.0k | 2026-12-16 | 见仓库 | 长时运行的研究/编码任务，想直接要上下文管理 |
+| **OpenAI Agents SDK** | Python / TS | 轻量 agent loop + handoffs | 31.3k（Py） | 2026-12-16 | MIT | OpenAI 为主、要极简抽象和干净的代理交接 |
+| **Claude Agent SDK** | Python / TS | 自治循环 + Skills + 子代理 | 8.8k（Py） | 2026-12-16 | MIT | 长时编码、OS 级自动化、深度用 MCP |
+| **CrewAI** | Python | 角色化 crew + Flows | 61.9k | 2026-12-16 | MIT | 用"一支专家团队"建模，最快的多 Agent 原型 |
 | **Microsoft Agent Framework** | .NET / Python / Go | 图 + 会话式，超步执行 | Go 版 0.7k | 2026-12-15 | MIT | Azure / .NET 体系，AutoGen 与 Semantic Kernel 的官方继任者 |
-| **Google ADK** | Python / Go / Java / Kotlin / TS | 2.0 起改为图执行引擎 | 22.7k（Py） | 2026-12-15 | Apache-2.0 | GCP 原生、多模态、多语言团队；A2A 支持最深 |
-| **Pydantic AI** | Python | 类型安全 agent + 持久执行 | 21.7k | 2026-12-15 | MIT | 已经在用 Pydantic、想要类型安全和轻松换模型 |
-| **Mastra** | TypeScript | 可视化 IDE + agent 原语 | 30.2k | 2026-12-15 | 见仓库 | TS 全栈团队 |
-| **smolagents** | Python | 极简 code-agent | 30.8k | 2026-12-14 | Apache-2.0 | 想读懂全部源码、教学与轻量场景 |
-| **Strands（AWS）** | Python | harness SDK | 9.5k | 2026-12-14 | Apache-2.0 | AWS 体系 |
+| **Google ADK** | Python / Go / Java / Kotlin / TS | 2.0 起改为图执行引擎 | 22.7k（Py） | 2026-12-16 | Apache-2.0 | GCP 原生、多模态、多语言团队；A2A 支持最深 |
+| **Pydantic AI** | Python | 类型安全 agent + 持久执行 | 21.7k | 2026-12-16 | MIT | 已经在用 Pydantic、想要类型安全和轻松换模型 |
+| **Mastra** | TypeScript | 可视化 IDE + agent 原语 | 30.2k | 2026-12-16 | 见仓库 | TS 全栈团队 |
+| **smolagents** | Python | 极简 code-agent | 30.8k | 2026-12-15 | Apache-2.0 | 想读懂全部源码、教学与轻量场景 |
+| **Strands（AWS）** | Python | harness SDK | 9.5k | 2026-12-16 | Apache-2.0 | AWS 体系 |
 | ~~AutoGen~~ | Python / .NET | 会话式多 Agent | 62.0k | **已归档** | CC-BY-4.0 | ❌ 新项目不要选，迁移到 MS Agent Framework |
 
 > ⚠️ **关于评分**：网上不少"2026 框架排行榜"给出 9.4 分、8.5 分这类精确评分。本章**不采纳**这些数字 —— 它们出自各家自己的评测口径，样本、任务集、打分权重都不透明，跨文章不可比。本表只保留**可验证的客观字段**和**有明确出处的定性判断**。
@@ -106,10 +106,10 @@ MCP 在 2025 年 12 月被 Anthropic 捐给 Linux Foundation 旗下的 Agentic A
 
 ### LangGraph 1.3（2026 年 12 月）：三件会直接影响你写代码的事
 
-本节事实来自 LangGraph 官方仓库的 Releases 与 PR 原文，以及 PyPI 包元数据；**作者未在本机安装运行验证**，只核对了版本号、`requires_python` 与官方文字说明。
+本节事实来自 LangGraph 官方仓库的 Releases 与 PR 原文，以及 PyPI 包元数据。**作者未在本机安装运行验证**，只核对了版本号、`requires_python` 与官方文字说明（2026-12-16 纠错审查在 Python 3.12 + langgraph 1.3.3 上实际安装，复现了第 2 条里 v3 事件流会发出弃用警告这一点；其余条目未做运行时验证）。
 
 1. **Python 3.10 支持已移除，环境必须 3.11+。** langgraph 1.3.0 于 2026-12-08 上传 PyPI，1.3.1 / 1.3.2 于 12-10、1.3.3 于 12-12 发布（[Releases](https://github.com/langchain-ai/langgraph/releases)）。PyPI 上 `langgraph` 1.3.3、`langgraph-checkpoint` 4.4.0、`langgraph-sdk` 0.4.17 的 `requires_python` 都是 `>=3.11`。还在用 Python 3.10 的环境，升级前要先换解释器。
-2. **v3 事件流被弃用，官方计划在 1.4.0 移除。** 1.3.3 起，`stream_events(version="v3")` 与 `astream_events(version="v3")` 每次调用都会在调用处抛 `LangGraphDeprecatedSinceV13`（[PR #10137](https://github.com/langchain-ai/langgraph/pull/10137)）；官方替代是 `stream()` / `astream()` 配 `stream_mode` 与 `version="v2"`，迁移指南见 [event-streaming 迁移页](https://docs.langchain.com/oss/python/migrate/event-streaming)。同一批改动里，SDK 的 `client.threads.stream()` 也被弃用、计划在 `langgraph-sdk` 0.5.0 移除，替代为 `client.runs.stream()` / `client.runs.join_stream()` / `client.threads.join_stream()`（[PR #10138](https://github.com/langchain-ai/langgraph/pull/10138)）。注意：用 `compile(transformers=...)` 编译的图不会告警。
+2. **v3 事件流被弃用，官方计划在 1.4.0 移除。** 1.3.3 起，`stream_events(version="v3")` 与 `astream_events(version="v3")` 每次调用都会在调用处发出 `LangGraphDeprecatedSinceV13` 警告（它是 `DeprecationWarning` 的子类，**不是抛异常**，调用照常返回；Python 默认会忽略非 `__main__` 模块里的 `DeprecationWarning`，测试里请用 `warnings.catch_warnings` 或 `pytest.warns` 捕获。见 [PR #10137](https://github.com/langchain-ai/langgraph/pull/10137)，已在 langgraph 1.3.3 源码与运行时核实）；官方替代是 `stream()` / `astream()` 配 `stream_mode` 与 `version="v2"`，迁移指南见 [event-streaming 迁移页](https://docs.langchain.com/oss/python/migrate/event-streaming)。同一批改动里，SDK 的 `client.threads.stream()` 也被弃用、计划在 `langgraph-sdk` 0.5.0 移除，替代为 `client.runs.stream()` / `client.runs.join_stream()` / `client.threads.join_stream()`（[PR #10138](https://github.com/langchain-ai/langgraph/pull/10138)）。注意：用 `compile(transformers=...)` 编译的图不会告警。
 3. **TranscriptChannel：消息列表不再整份写进每个 checkpoint。** 这是一个 beta 通道（[PR #10089](https://github.com/langchain-ai/langgraph/pull/10089)，2026-12-10 合入，1.3.2 起接入 Pregel），它通过 saver 的 transcript API 把消息列表存成只追加的 transcript：checkpoint 里只留一个指针 `_TranscriptRef(transcript_id, head)`，每条消息只写一次 `_TranscriptEntry(seq, message_id, value)`。节点看到的列表与 `add_messages` 一致，`Overwrite` 仍然整份替换；没有非空字符串 `id` 的消息会抛 `InvalidUpdateError`；如果一次写入后列表没有变化，它不会像 `BinaryOperatorAggregate` 那样产生新版本。
 
 > **厂商公告（不是行业标准）**：langgraph-cli 0.5.2（2026-12-15）为 `langgraph up` 加了弃用警告，指向 `langgraph dev`（需 `langgraph-api` ≥ 0.19.0）或 `langgraph build` + LangSmith / 独立部署，并提示自 2027-01-04 起 `up` 的使用按自托管独立 Agent Server 计费（[PR #10110](https://github.com/langchain-ai/langgraph/pull/10110)）。这是 LangChain 对自家产品线的调整，与其他框架无关。
@@ -197,9 +197,9 @@ for repo in REPOS:
 ```
 仓库                                          Star  归档    最近推送
 --------------------------------------------------------------------------
-langchain-ai/langgraph                       46330  否     2026-12-14
+langchain-ai/langgraph                       46376  否     2026-12-15
 ...
-microsoft/autogen                            62001  ⚠️是   2026-11-12
+microsoft/autogen                            62000  ⚠️是   2026-11-12
 ```
 
 **把这段代码加进你的技术选型流程。** 它比读十篇评测都管用。

@@ -5,7 +5,7 @@
 
 > **📌 Source statement for this chapter (integration + translation)**
 > This chapter is **a multi-source integration**: the viewpoints in the English reviews and official docs below were cross-checked and then rewritten in Chinese, with contradictory or unverifiable claims removed.
-> The star counts, archive status, and last-push dates in the table were measured by the authors through the GitHub API on **2026-12-15** — they are not second-hand numbers.
+> The star counts, archive status, and last-push dates in the table were measured by the authors through the GitHub API on **2026-12-16** — they are not second-hand numbers.
 >
 > | Source | Used for |
 > |------|------|
@@ -46,7 +46,7 @@ If the last Agent tutorial you read was from 2024–2025, the following will ove
 
 ### ① AutoGen Is Archived
 
-**This is the most important fact in the chapter.** Microsoft's AutoGen repository is marked **archived (read-only)** on GitHub. The authors verified through the GitHub API on 2026-11-23 that the `archived` field of `microsoft/autogen` is `true`; re-checked on 2026-12-15, it is still `true`.
+**This is the most important fact in the chapter.** Microsoft's AutoGen repository is marked **archived (read-only)** on GitHub. The authors verified through the GitHub API on 2026-11-23 that the `archived` field of `microsoft/autogen` is `true`; re-checked on 2026-12-15 and 2026-12-16, it is still `true`.
 
 Microsoft merged AutoGen and Semantic Kernel into the **Microsoft Agent Framework** — it inherits AutoGen's event-driven actor core plus Semantic Kernel's enterprise-grade pipeline; workflows are composed of executors with typed edges and executed in supersteps. ([source](https://www.splunk.com/en_us/blog/learn/agent-frameworks.html))
 
@@ -78,22 +78,22 @@ This confirms the path this tutorial has taken since Chapter 1: **understand the
 
 ## 11.3 A Side-by-Side Comparison of Mainstream Frameworks
 
-Stars / archive status / last push below are **GitHub API measurements on 2026-12-15**; architecture and positioning come from the sources listed above.
+Stars / archive status / last push below are **GitHub API measurements on 2026-12-16**; architecture and positioning come from the sources listed above.
 
 | Framework | Language | Orchestration model | Stars | Last push | License | Best for |
 |------|------|---------|------|---------|------|--------|
-| **LangGraph** | Python / TS | Directed graph + state machine, cycles allowed | 46.3k | 2026-12-14 | MIT | Complex stateful flows needing precise control flow, persistence, and resume-from-checkpoint |
+| **LangGraph** | Python / TS | Directed graph + state machine, cycles allowed | 46.4k | 2026-12-15 | MIT | Complex stateful flows needing precise control flow, persistence, and resume-from-checkpoint |
 | **LangChain** | Python / TS | Components + integration layer | 150.8k | 2026-12-15 | MIT | The widest integration catalog, fast prototyping |
-| **Deep Agents** | Python / TS | Agent harness | 32.0k | 2026-12-15 | See repo | Long-running research/coding tasks where you want context management out of the box |
-| **OpenAI Agents SDK** | Python / TS | Lightweight agent loop + handoffs | 31.3k (Py) | 2026-12-15 | MIT | Mostly OpenAI; want minimal abstraction and clean agent handoffs |
-| **Claude Agent SDK** | Python / TS | Autonomous loop + Skills + subagents | 8.8k (Py) | 2026-12-15 | MIT | Long-running coding, OS-level automation, deep MCP usage |
-| **CrewAI** | Python | Role-based crews + Flows | 61.9k | 2026-12-15 | MIT | Modeling "a team of experts"; the fastest multi-agent prototype |
+| **Deep Agents** | Python / TS | Agent harness | 32.0k | 2026-12-16 | See repo | Long-running research/coding tasks where you want context management out of the box |
+| **OpenAI Agents SDK** | Python / TS | Lightweight agent loop + handoffs | 31.3k (Py) | 2026-12-16 | MIT | Mostly OpenAI; want minimal abstraction and clean agent handoffs |
+| **Claude Agent SDK** | Python / TS | Autonomous loop + Skills + subagents | 8.8k (Py) | 2026-12-16 | MIT | Long-running coding, OS-level automation, deep MCP usage |
+| **CrewAI** | Python | Role-based crews + Flows | 61.9k | 2026-12-16 | MIT | Modeling "a team of experts"; the fastest multi-agent prototype |
 | **Microsoft Agent Framework** | .NET / Python / Go | Graph + conversational, superstep execution | Go version 0.7k | 2026-12-15 | MIT | Azure / .NET stacks; the official successor to AutoGen and Semantic Kernel |
-| **Google ADK** | Python / Go / Java / Kotlin / TS | Graph execution engine since 2.0 | 22.7k (Py) | 2026-12-15 | Apache-2.0 | GCP-native, multimodal, multi-language teams; deepest A2A support |
-| **Pydantic AI** | Python | Type-safe agents + durable execution | 21.7k | 2026-12-15 | MIT | Already using Pydantic; want type safety and easy model swapping |
-| **Mastra** | TypeScript | Visual IDE + agent primitives | 30.2k | 2026-12-15 | See repo | Full-stack TypeScript teams |
-| **smolagents** | Python | Minimal code-agent | 30.8k | 2026-12-14 | Apache-2.0 | Want to read every line of the source; teaching and lightweight scenarios |
-| **Strands (AWS)** | Python | Harness SDK | 9.5k | 2026-12-14 | Apache-2.0 | AWS stacks |
+| **Google ADK** | Python / Go / Java / Kotlin / TS | Graph execution engine since 2.0 | 22.7k (Py) | 2026-12-16 | Apache-2.0 | GCP-native, multimodal, multi-language teams; deepest A2A support |
+| **Pydantic AI** | Python | Type-safe agents + durable execution | 21.7k | 2026-12-16 | MIT | Already using Pydantic; want type safety and easy model swapping |
+| **Mastra** | TypeScript | Visual IDE + agent primitives | 30.2k | 2026-12-16 | See repo | Full-stack TypeScript teams |
+| **smolagents** | Python | Minimal code-agent | 30.8k | 2026-12-15 | Apache-2.0 | Want to read every line of the source; teaching and lightweight scenarios |
+| **Strands (AWS)** | Python | Harness SDK | 9.5k | 2026-12-16 | Apache-2.0 | AWS stacks |
 | ~~AutoGen~~ | Python / .NET | Conversational multi-agent | 62.0k | **Archived** | CC-BY-4.0 | ❌ Do not pick for new projects; migrate to MS Agent Framework |
 
 > ⚠️ **About scores**: many "2026 framework rankings" online give precise scores like 9.4 and 8.5. This chapter **does not adopt** those numbers — they come from each outlet's own methodology, with opaque samples, task sets, and weights, and are not comparable across articles. This table keeps only **verifiable objective fields** and **qualitative judgments with a clear source**.
@@ -106,10 +106,10 @@ Stars / archive status / last push below are **GitHub API measurements on 2026-1
 
 ### LangGraph 1.3 (December 2026): Three Things That Directly Affect Your Code
 
-The facts in this section come from the LangGraph official repository's Releases and PR text, plus PyPI package metadata; **the authors did not install and run it locally**, we only verified version numbers, `requires_python`, and the official wording.
+The facts in this section come from the LangGraph official repository's Releases and PR text, plus PyPI package metadata. **The authors did not install and run it locally**; we only verified version numbers, `requires_python`, and the official wording (during the 2026-12-16 correction review, langgraph 1.3.3 was installed on Python 3.12 and the deprecation warning from v3 event streaming in item 2 was reproduced; the remaining items were not verified at runtime).
 
 1. **Python 3.10 support is gone; you need 3.11+.** langgraph 1.3.0 was uploaded to PyPI on 2026-12-08, followed by 1.3.1 / 1.3.2 on 12-10 and 1.3.3 on 12-12 ([Releases](https://github.com/langchain-ai/langgraph/releases)). On PyPI, `langgraph` 1.3.3, `langgraph-checkpoint` 4.4.0 and `langgraph-sdk` 0.4.17 all declare `requires_python` as `>=3.11`. If your environment is still on Python 3.10, switch the interpreter before upgrading.
-2. **v3 event streaming is deprecated, with removal planned in 1.4.0.** Since 1.3.3, every call to `stream_events(version="v3")` and `astream_events(version="v3")` raises `LangGraphDeprecatedSinceV13` at the caller's line ([PR #10137](https://github.com/langchain-ai/langgraph/pull/10137)); the official replacement is `stream()` / `astream()` with `stream_mode` and `version="v2"`, and the migration guide is the [event-streaming migration page](https://docs.langchain.com/oss/python/migrate/event-streaming). In the same batch, the SDK's `client.threads.stream()` was deprecated as well, with removal planned in `langgraph-sdk` 0.5.0; use `client.runs.stream()` / `client.runs.join_stream()` / `client.threads.join_stream()` instead ([PR #10138](https://github.com/langchain-ai/langgraph/pull/10138)). Note: graphs compiled with `compile(transformers=...)` stay silent.
+2. **v3 event streaming is deprecated, with removal planned in 1.4.0.** Since 1.3.3, every call to `stream_events(version="v3")` and `astream_events(version="v3")` emits a `LangGraphDeprecatedSinceV13` warning at the caller's line (it is a `DeprecationWarning` subclass, **not an exception** — the call returns normally; Python ignores `DeprecationWarning` outside `__main__` by default, so catch it in tests with `warnings.catch_warnings` or `pytest.warns`. See [PR #10137](https://github.com/langchain-ai/langgraph/pull/10137); verified in the langgraph 1.3.3 source and at runtime); the official replacement is `stream()` / `astream()` with `stream_mode` and `version="v2"`, and the migration guide is the [event-streaming migration page](https://docs.langchain.com/oss/python/migrate/event-streaming). In the same batch, the SDK's `client.threads.stream()` was deprecated as well, with removal planned in `langgraph-sdk` 0.5.0; use `client.runs.stream()` / `client.runs.join_stream()` / `client.threads.join_stream()` instead ([PR #10138](https://github.com/langchain-ai/langgraph/pull/10138)). Note: graphs compiled with `compile(transformers=...)` stay silent.
 3. **TranscriptChannel: the message list is no longer written in full into every checkpoint.** This is a beta channel ([PR #10089](https://github.com/langchain-ai/langgraph/pull/10089), merged 2026-12-10, wired into Pregel since 1.3.2) that stores the message list as an append-only transcript through the saver's transcript API: the checkpoint holds only a pointer, `_TranscriptRef(transcript_id, head)`, and each message is written once as `_TranscriptEntry(seq, message_id, value)`. Nodes see the same list as with `add_messages`, and `Overwrite` still replaces the whole list; a message without a non-empty string `id` raises `InvalidUpdateError`; if a write leaves the list unchanged, it does not create a new version the way `BinaryOperatorAggregate` does.
 
 > **Vendor announcement (not an industry standard)**: langgraph-cli 0.5.2 (2026-12-15) adds a deprecation warning to `langgraph up`, pointing to `langgraph dev` (requires `langgraph-api` >= 0.19.0) or `langgraph build` plus LangSmith / standalone deploys, and notes that `up` usage is billed as a self-hosted standalone Agent Server starting 2027-01-04 ([PR #10110](https://github.com/langchain-ai/langgraph/pull/10110)). This is LangChain adjusting its own product line and has nothing to do with other frameworks.
@@ -197,9 +197,9 @@ Expected output (the numbers change over time; the archive flag is the key):
 ```
 repo                                          stars  archived last push
 --------------------------------------------------------------------------
-langchain-ai/langgraph                       46330  no       2026-12-14
+langchain-ai/langgraph                       46376  no       2026-12-15
 ...
-microsoft/autogen                            62001  ⚠️yes    2026-11-12
+microsoft/autogen                            62000  ⚠️yes    2026-11-12
 ```
 
 **Add this code to your technology-selection process.** It beats reading ten reviews.

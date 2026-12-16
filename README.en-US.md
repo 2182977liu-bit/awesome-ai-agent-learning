@@ -155,14 +155,14 @@ If you last studied Agents in 2024–2025, the following five changes will direc
 
 ## Recommended Learning Resources
 
-All entries below were verified via the GitHub API on **2026-12-15** (stars / archived status / last push).
+All entries below were verified via the GitHub API on **2026-12-16** (stars / archived status / last push).
 
 ### Systematic Tutorials
 
 | Project | Description | Stars | Last Push | Link |
 |------|------|------|---------|------|
-| Datawhale Hello-Agents | The most systematic Chinese Agent tutorial | 90.0k | 2026-12-07 | [GitHub](https://github.com/datawhalechina/hello-agents) |
-| Microsoft AI Agents for Beginners | Microsoft's official Agent beginner course | 83.2k | 2026-12-13 | [GitHub](https://github.com/microsoft/ai-agents-for-beginners) |
+| Datawhale Hello-Agents | The most systematic Chinese Agent tutorial | 90.0k | 2026-12-16 | [GitHub](https://github.com/datawhalechina/hello-agents) |
+| Microsoft AI Agents for Beginners | Microsoft's official Agent beginner course | 83.3k | 2026-12-13 | [GitHub](https://github.com/microsoft/ai-agents-for-beginners) |
 | GenAI Agents | A large collection of Agent implementations | 25.3k | 2026-11-24 | [GitHub](https://github.com/NirDiamant/GenAI_Agents) |
 | AI Agents From Scratch | Build agents from zero, no framework dependency | 4.9k | 2026-12-14 | [GitHub](https://github.com/pguso/ai-agents-from-scratch) |
 
@@ -170,10 +170,10 @@ All entries below were verified via the GitHub API on **2026-12-15** (stars / ar
 
 | Project | Description | Stars | Last Push | Link |
 |------|------|------|---------|------|
-| MCP Specification | The tool-connectivity standard, 2026-07-28 edition | 9.9k | 2026-12-15 | [GitHub](https://github.com/modelcontextprotocol/modelcontextprotocol) |
-| MCP Python SDK | Official Python implementation (v2 API) | 25.2k | 2026-12-14 | [GitHub](https://github.com/modelcontextprotocol/python-sdk) |
+| MCP Specification | The tool-connectivity standard, 2026-07-28 edition | 9.9k | 2026-12-16 | [GitHub](https://github.com/modelcontextprotocol/modelcontextprotocol) |
+| MCP Python SDK | Official Python implementation (v2 API) | 25.2k | 2026-12-15 | [GitHub](https://github.com/modelcontextprotocol/python-sdk) |
 | MCP Servers | Official and community server collection | 92.9k | 2026-12-13 | [GitHub](https://github.com/modelcontextprotocol/servers) |
-| A2A Protocol | The agent interoperability standard | 27.0k | 2026-12-14 | [GitHub](https://github.com/a2aproject/A2A) |
+| A2A Protocol | The agent interoperability standard | 27.0k | 2026-12-15 | [GitHub](https://github.com/a2aproject/A2A) |
 | Agent Skills Spec | An open format for reusable agent expertise | 28.2k | 2026-11-04 | [GitHub](https://github.com/agentskills/agentskills) |
 | AGENTS.md | An open format for guiding coding agents | 26.0k | 2026-09-10 | [GitHub](https://github.com/agentsmd/agents.md) |
 | Agentic AI Foundation | Neutral governance home of MCP / A2A / Agent Skills | — | — | [Website](https://aaif.io/) |
@@ -182,32 +182,32 @@ All entries below were verified via the GitHub API on **2026-12-15** (stars / ar
 
 | Project | Description | Stars | Last Push | Link |
 |------|------|------|---------|------|
-| LangGraph | Graph orchestration + persistence; first choice for complex stateful flows | 46.3k | 2026-12-14 | [GitHub](https://github.com/langchain-ai/langgraph) |
+| LangGraph | Graph orchestration + persistence; first choice for complex stateful flows | 46.4k | 2026-12-15 | [GitHub](https://github.com/langchain-ai/langgraph) |
 | LangChain | The LLM application framework with the broadest integration catalog | 150.8k | 2026-12-15 | [GitHub](https://github.com/langchain-ai/langchain) |
-| Deep Agents | A long-task harness with built-in context management | 32.0k | 2026-12-15 | [GitHub](https://github.com/langchain-ai/deepagents) |
-| OpenAI Agents SDK | Lightweight primitives + handoffs + guardrails | 31.3k | 2026-12-15 | [GitHub](https://github.com/openai/openai-agents-python) |
-| Claude Agent SDK | The same agent loop that powers Claude Code | 8.8k | 2026-12-15 | [GitHub](https://github.com/anthropics/claude-agent-sdk-python) |
-| CrewAI | Role-based multi-agent; fastest for prototypes | 61.9k | 2026-12-15 | [GitHub](https://github.com/crewAIInc/crewAI) |
-| Google ADK | Multi-language, multimodal, deepest A2A support | 22.7k | 2026-12-15 | [GitHub](https://github.com/google/adk-python) |
+| Deep Agents | A long-task harness with built-in context management | 32.0k | 2026-12-16 | [GitHub](https://github.com/langchain-ai/deepagents) |
+| OpenAI Agents SDK | Lightweight primitives + handoffs + guardrails | 31.3k | 2026-12-16 | [GitHub](https://github.com/openai/openai-agents-python) |
+| Claude Agent SDK | The same agent loop that powers Claude Code | 8.8k | 2026-12-16 | [GitHub](https://github.com/anthropics/claude-agent-sdk-python) |
+| CrewAI | Role-based multi-agent; fastest for prototypes | 61.9k | 2026-12-16 | [GitHub](https://github.com/crewAIInc/crewAI) |
+| Google ADK | Multi-language, multimodal, deepest A2A support | 22.7k | 2026-12-16 | [GitHub](https://github.com/google/adk-python) |
 | Microsoft Agent Framework | Official successor of AutoGen + Semantic Kernel | — | — | [Docs](https://learn.microsoft.com/agent-framework/) · [Go edition](https://github.com/microsoft/agent-framework-go) |
-| Pydantic AI | Type-safe Python agents | 21.7k | 2026-12-15 | [GitHub](https://github.com/pydantic/pydantic-ai) |
-| smolagents | A minimalist code-agent, great for reading the source | 30.8k | 2026-12-14 | [GitHub](https://github.com/huggingface/smolagents) |
-| Mastra | A full-stack TypeScript agent framework | 30.2k | 2026-12-15 | [GitHub](https://github.com/mastra-ai/mastra) |
-| Dify | Open-source LLM application development platform | 163.1k | 2026-12-15 | [GitHub](https://github.com/langgenius/dify) |
+| Pydantic AI | Type-safe Python agents | 21.7k | 2026-12-16 | [GitHub](https://github.com/pydantic/pydantic-ai) |
+| smolagents | A minimalist code-agent, great for reading the source | 30.8k | 2026-12-15 | [GitHub](https://github.com/huggingface/smolagents) |
+| Mastra | A full-stack TypeScript agent framework | 30.2k | 2026-12-16 | [GitHub](https://github.com/mastra-ai/mastra) |
+| Dify | Open-source LLM application development platform | 163.1k | 2026-12-16 | [GitHub](https://github.com/langgenius/dify) |
 | ⚠️ Microsoft AutoGen | **Archived (read-only)**; use the Microsoft Agent Framework for new projects | 62.0k | 2026-11-12 | [GitHub](https://github.com/microsoft/autogen) |
-| MetaGPT | Multi-agent meta-programming framework (updates have slowed) | 71.7k | 2026-01-21 | [GitHub](https://github.com/FoundationAgents/MetaGPT) |
+| MetaGPT | Multi-agent meta-programming framework (updates have slowed) | 71.8k | 2026-01-21 | [GitHub](https://github.com/FoundationAgents/MetaGPT) |
 | Langchain-Chatchat | Chinese knowledge-base Q&A (no updates for a year; choose with care) | 38.7k | 2025-11-10 | [GitHub](https://github.com/chatchat-space/Langchain-Chatchat) |
 
 ### Memory, Evaluation & Observability (new in 2026)
 
 | Project | Description | Stars | Last Push | Link |
 |------|------|------|---------|------|
-| Mem0 | A memory layer for agents | 70.5k | 2026-12-11 | [GitHub](https://github.com/mem0ai/mem0) |
+| Mem0 | A memory layer for agents | 70.6k | 2026-12-16 | [GitHub](https://github.com/mem0ai/mem0) |
 | Letta | Stateful agent services | 25.7k | 2026-10-18 | [GitHub](https://github.com/letta-ai/letta) |
-| DeepEval | LLM / Agent evaluation framework | 20.2k | 2026-12-15 | [GitHub](https://github.com/confident-ai/deepeval) |
-| Arize Phoenix | Tracing and evaluation | 12.7k | 2026-12-15 | [GitHub](https://github.com/Arize-ai/phoenix) |
-| OpenLLMetry | OpenTelemetry-based LLM instrumentation | 7.6k | 2026-12-14 | [GitHub](https://github.com/traceloop/openllmetry) |
-| τ²-bench | A multi-turn agent benchmark with policy constraints | 2.6k | 2026-12-14 | [GitHub](https://github.com/sierra-research/tau2-bench) |
+| DeepEval | LLM / Agent evaluation framework | 20.3k | 2026-12-15 | [GitHub](https://github.com/confident-ai/deepeval) |
+| Arize Phoenix | Tracing and evaluation | 12.7k | 2026-12-16 | [GitHub](https://github.com/Arize-ai/phoenix) |
+| OpenLLMetry | OpenTelemetry-based LLM instrumentation | 7.6k | 2026-12-16 | [GitHub](https://github.com/traceloop/openllmetry) |
+| τ²-bench | A multi-turn agent benchmark with policy constraints | 2.6k | 2026-12-16 | [GitHub](https://github.com/sierra-research/tau2-bench) |
 
 **Inclusion criteria**: this list only accepts **publicly verifiable teaching projects or open-source codebases that directly help learners** — you can read the source, reproduce it, and it is not a pure traffic-redirect page. Third-party skill/tool marketplaces, paywalled platforms, and promotional submissions are out of scope. If you believe a project meets these criteria, feel free to open a PR explaining what problem it solves and how to reproduce it.
 
