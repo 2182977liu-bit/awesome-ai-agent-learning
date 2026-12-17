@@ -179,6 +179,33 @@
 
 ---
 
+### 全仓库模型引用更新（2026-12 时效性刷新）
+
+- **涉及路径**：`docs/02-llm-basics/README.md`、`docs/04-first-agent/README.md`、`docs/05-agent-memory/README.md`、`docs/08-agent-behavior-engineering/README.md`、`docs/03`/`09`/`10`/`13`/`14` 章代码默认值、根 `README.md`、`code/README.md`、`CONTRIBUTING.md` 及对应英文版；`code/` 由 `tools/extract_code.py` 重新生成
+- **性质**：时效性更新（模型名称与默认模型），不涉及章节结构或知识点改动
+- **核对日期**：2026-12-17（仅依据各厂商官方文档；未使用 API Key 实际调用新模型，官方文档以外的价格/能力数据未采纳）
+- **一手来源**：
+
+| 来源 | 性质 | 用于核对的内容 |
+|------|------|---------------|
+| [OpenAI API Models](https://developers.openai.com/api/docs/models) 及单页 `gpt-6.3-astra` / `gpt-6.2-sol` / `gpt-6.1-terra` / `gpt-6-luna` | 官方文档 | 最新模型 ID、定价、上下文窗口、Chat Completions/Responses 与工具调用支持；`gpt-6.1-terra` 的工具调用需要 Responses API，`gpt-6-luna` 在 Chat Completions 下调用工具需 `reasoning_effort=none` |
+| [OpenAI Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes) | 官方公告 | 2026-12-11 GPT-6.3 Astra 进入 API；GPT-6.2 Astra/Sol（11-17）、GPT-6.1 Terra（10-26）发布记录 |
+| [Claude Models overview](https://platform.claude.com/docs/en/models/overview) | 官方文档 | Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 的 API ID、定价、1M 上下文、128K 输出 |
+| [DeepSeek 更新日志](https://api-docs.deepseek.com/zh-cn/updates/)、[模型 & 价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)、[首次调用 API](https://api-docs.deepseek.com/zh-cn/) | 官方文档 | `deepseek-flash`（对应 DeepSeek-V4.1-Flash-1214，2026-12-14 更新）与 `deepseek-v4-pro`（V4-Pro-0813）；1M 上下文；`deepseek-chat` / `deepseek-reasoner` 已于 2026-07-24 停用；OpenAI 兼容 BASE_URL 为 `https://api.deepseek.com` |
+| [阿里云百炼：选择模型](https://help.aliyun.com/zh/model-studio/models)、[OpenAI 兼容接口](https://help.aliyun.com/zh/model-studio/compatibility-of-openai-with-dashscope) | 官方文档 | 最新文本模型 `qwen4-max`、`qwen3.7-plus`、`qwen3.8-flash`；旧 `dashscope.aliyuncs.com` 域名仍可用，官方推荐业务空间专属域名 |
+| [智谱：模型概览](https://docs.bigmodel.cn/cn/guide/start/model-overview)、[GLM-4.7-Flash](https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash) | 官方文档 | 旗舰 `GLM-5.4`、原生多模态 `GLM-5.3-Flash`、免费文本模型 `glm-4.7-flash`（200K 上下文） |
+| [Gemini API Models](https://ai.google.dev/gemini-api/docs/models) | 官方文档 | Gemini 4 Argon（旗舰稳定版）、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite |
+| [Meta：The Llama 4 herd](https://ai.meta.com/blog/llama-4-multimodal-intelligence/) | 官方博客 | Llama 4 Scout / Maverick 为当前最新一代公开的 Llama 开源权重模型 |
+
+- **改动**：
+  1. 全仓库代码示例的默认 `MODEL` 由 `gpt-4o-mini` 改为 `gpt-6.2-sol`（支持 Chat Completions 工具调用，适配后续第4、6章的 Function Calling 示例，也避免 `gpt-6.1-terra` / `gpt-6-luna` 在 Chat Completions 工具调用上的限制）；第8章“更强的模型”默认值由 `gpt-4o` 改为 `gpt-6.3-astra`。同步更新根 README、`code/README.md`、`CONTRIBUTING.md` 中的默认值说明及英文版。
+  2. 第2章“常见的 LLM”表与 2.4.5 平台配置表按官方文档更新为 2026-12 版本：OpenAI `gpt-6.2-sol`（旗舰 `gpt-6.3-astra`）、DeepSeek `deepseek-flash`（`https://api.deepseek.com`，旧名 `deepseek-chat` 已停用）、通义千问 `qwen3.8-flash`（旗舰 `qwen4-max`）、智谱 `glm-4.7-flash`（旗舰 `glm-5.4`），并新增 Anthropic、Google、Meta 行的最新模型；说明来源与核对日期。
+  3. 第5章上下文窗口表由 GPT-4o-mini / GPT-4o / DeepSeek-V3 / Claude 3.5 更新为 GPT-6.2 Sol（1.05M）/ Claude Sonnet 5.5（1M）/ DeepSeek-V4.1-Flash（1M）/ GLM-5.4（1M），并注明估算口径。
+  4. 第4章“模型不支持 Function Calling”踩坑说明更新为当前模型，并补充 `gpt-6.1-terra` 在 Chat Completions 下不支持工具调用的提示；第2章“模型名称错误”与“费用超出预期”两处旧模型名同步更新。
+  5. 中英文同步；修改中文文档后运行 `tools/extract_code.py` 重新生成 `code/`。
+
+---
+
 ### README（整体更新）
 
 - **性质**：原创重写 + 实测数据
@@ -216,5 +243,6 @@
 
 - 本次更新的核查日期：**2026-11-23**。
 - 第14章（LangGraph 实战）的核查与实测日期：**2026-12-17**。
+- 全仓库模型名称与默认模型（第2章、第5章及各章代码默认值）的核查日期：**2026-12-17**，仅依据各厂商官方文档，未用真实 API Key 调用新模型验证。
 - 协议版本、仓库状态、产品退役计划均可能变化。正文中的版本号与状态请以对应官方页面为准。
 - 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。

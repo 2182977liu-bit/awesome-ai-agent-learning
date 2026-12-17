@@ -48,7 +48,7 @@ The whole project uses `API_KEY` / `BASE_URL` / `MODEL`; see [code/README.en-US.
 - ❌ Do not write a no-argument `OpenAI()` — it cannot read the variables this project specifies
 - ✅ Use `model=MODEL` instead of hard-coding a model name string
 
-The only exception to the default model is Chapter 8 (default `gpt-4o`); the reason is written in that chapter and in code/README.en-US.md.
+The only exception to the default model is Chapter 8 (default `gpt-6.3-astra`); the reason is written in that chapter and in code/README.en-US.md.
 
 ### 2. The Documents Are the Single Source of Truth for Code
 

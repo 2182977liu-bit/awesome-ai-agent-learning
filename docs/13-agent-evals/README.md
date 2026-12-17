@@ -239,7 +239,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o-mini")
+MODEL = os.getenv("MODEL", "gpt-6.2-sol")
 
 RUBRIC = """你是评测裁判。按以下四个维度各打 1-5 分，只输出 JSON。
 

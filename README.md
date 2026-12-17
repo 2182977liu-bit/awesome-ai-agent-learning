@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![check](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml/badge.svg)](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Updated](https://img.shields.io/badge/内容更新至-2026.11-brightgreen)
+![Updated](https://img.shields.io/badge/内容更新至-2026.12-brightgreen)
 [![Stars](https://img.shields.io/github/stars/2182977liu-bit/awesome-ai-agent-learning?logo=github&label=Stars)](https://github.com/2182977liu-bit/awesome-ai-agent-learning/stargazers)
 
 **简体中文** | [English](README.en-US.md)
@@ -134,7 +134,7 @@ pip install -r requirements.txt
 # 3. 配置 API Key（全项目统一这三个变量，支持任何 OpenAI 兼容接口）
 export API_KEY="your-api-key"
 export BASE_URL="https://api.openai.com/v1"
-export MODEL="gpt-4o-mini"
+export MODEL="gpt-6.2-sol"
 
 # 4. 开始学习！新手从第1章开始；有基础的可以直接跳到第9章看 2026 的新东西
 ```
@@ -281,6 +281,7 @@ python tools/check_repo.py
 
 | 日期 | 内容 |
 |------|------|
+| 2026-12-17 | **第1章新增 1.6 节“2026 热门 Agent 术语速查表”**（中英双语，原 1.6–1.8 顺延为 1.7–1.9）；**全仓库模型引用刷新**：第2章常见模型表与平台配置表、第5章上下文窗口表、第4章踩坑说明更新至 2026-12 各厂商官方文档版本，各章代码默认 `MODEL` 由 `gpt-4o-mini` 改为 `gpt-6.2-sol`（第8章由 `gpt-4o` 改为 `gpt-6.3-astra`），DeepSeek 改用 `deepseek-flash`（旧名 `deepseek-chat` 已于 2026-07-24 停用），来源与核对日期登记在 SOURCES |
 | 2026-12-17 | **新增第14章《LangGraph 实战》**（中英双语）：State / Reducer / 超步、checkpointer 与 `thread_id`、`interrupt()` + `Command(resume=...)` 人机协作、手搭 ReAct 图、`version="v2"` 流式；3 个示例脚本登记进 `code/ch14_langgraph/`（其中 2 个无需密钥、已在 langgraph 1.3.4 实测，3 号示例用脚本化假模型验证）；路线图第14章状态改为 ✅；来源与验证说明同步登记进 SOURCES |
 | 2026-12-14 | **全站英文版**：第 1–13 章新增 `README.en-US.md`（中文原文保留，页首加语言切换），新增 `SOURCES.en-US.md`、`CONTRIBUTING.en-US.md`、`code/README.en-US.md` 与英文 Issue/PR 模板；英文版正文、代码注释与提示词一并译为英文，`code/` 下脚本仍由中文文档生成（保留中文注释） |
 | 2026-11-23 | **工程化**：新增 `code/`（41 个可运行脚本，由文档自动生成）、CI 自检 workflow、`tools/` 检查脚本、`CONTRIBUTING.md`、Issue/PR 模板；修复第8–13章环境变量三套写法导致的运行失败，全仓库统一为 `API_KEY`/`BASE_URL`/`MODEL` |

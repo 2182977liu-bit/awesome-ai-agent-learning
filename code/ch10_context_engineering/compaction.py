@@ -7,7 +7,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o-mini")
+MODEL = os.getenv("MODEL", "gpt-6.2-sol")
 
 # 压缩提示词：注意它是"替换"默认总结逻辑，不是补充
 COMPACT_PROMPT = """请把下面这段 Agent 工作轨迹压缩成一份交接摘要。

@@ -7,7 +7,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o-mini")
+MODEL = os.getenv("MODEL", "gpt-6.2-sol")
 
 # 子代理的系统提示：最重要的是"输出形状"的硬约束
 WORKER_SYSTEM = """你是一个只读研究助手。工作到能回答问题为止，然后停下。

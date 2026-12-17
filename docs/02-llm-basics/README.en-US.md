@@ -35,16 +35,19 @@ Breaking the name down:
 
 ### Common LLMs
 
-| Model | Developer | Strengths |
+| Model (as of Dec 2026) | Developer | Strengths |
 |---------|--------|------|
-| GPT-4o / GPT-4o-mini | OpenAI | Strong all-round capability, mature ecosystem |
-| Claude 3.5 | Anthropic | Excellent long-text understanding, good safety |
-| DeepSeek-V3 | DeepSeek | Open-source Chinese model, extremely cost-effective |
-| Qwen (通义千问) | Alibaba Cloud | Chinese model, strong Chinese-language ability |
-| GLM-4 | Zhipu AI | Open-source Chinese model, strong multimodal ability |
-| Llama 3 | Meta | Open-source benchmark, active community |
+| GPT-6.3 Astra / GPT-6.2 Sol | OpenAI | Flagship reasoning and coding (Astra); the everyday value pick (Sol); mature ecosystem |
+| Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 | Anthropic | Excellent long-text and agentic work; 1M-token context across the lineup |
+| DeepSeek-V4.1-Flash / V4-Pro | DeepSeek | Chinese provider, 1M-token context, extremely cost-effective (API model names `deepseek-flash` / `deepseek-v4-pro`) |
+| Qwen4-Max / Qwen3.8-Flash | Alibaba Cloud | Chinese provider, strong Chinese-language ability; Max for complex reasoning and coding, Flash for speed at low cost |
+| GLM-5.4 / GLM-4.7-Flash | Zhipu AI | Chinese provider; flagship GLM-5.4 adds vision understanding; GLM-4.7-Flash is a free text model |
+| Gemini 4 Argon / Gemini 3.8 Flash | Google | Natively multimodal with huge context; Argon is the flagship reasoning model |
+| Llama 4 (Scout / Maverick) | Meta | Open-weight representative, natively multimodal |
 
-> **Good news**: most of these models provide OpenAI-compatible APIs. Once you learn to call one, the rest follow the same pattern.
+> **Note**: models move fast. The table reflects each vendor's official documentation as of 2026-12-17 (sources in [SOURCES.en-US.md](../../SOURCES.en-US.md)); for the exact available model names, context lengths, and prices, always check the official docs.
+>
+> **Good news**: most of these vendors offer OpenAI-compatible APIs (OpenAI, DeepSeek, Qwen, Zhipu AI), so once you learn to call one, the rest follow the same pattern; Anthropic and Google provide their own SDKs or compatibility layers.
 
 ---
 
@@ -155,7 +158,7 @@ messages = [
 # Step 3: call the LLM
 # ============================================================
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),  # model name
+    model=os.getenv("MODEL", "gpt-6.2-sol"),  # model name
     messages=messages,                          # the list of conversation messages
     temperature=0.7,                            # creativity (0-2, higher = more creative)
 )
@@ -174,8 +177,8 @@ print(answer)
 ```bash
 # Option 1: use environment variables (recommended)
 export API_KEY="sk-your-actual-api-key"
-export BASE_URL="https://api.deepseek.com/v1"    # DeepSeek users
-export MODEL="deepseek-chat"                      # DeepSeek model name
+export BASE_URL="https://api.deepseek.com"    # DeepSeek users
+export MODEL="deepseek-flash"                  # DeepSeek model name (as of Dec 2026 this serves DeepSeek-V4.1-Flash-1214)
 python chat.py
 
 # Option 2: edit the default values in the code
@@ -193,14 +196,20 @@ An AI Agent is an intelligent system that can autonomously perceive its environm
 
 ### 2.4.5 Configuration Reference for Different Platforms
 
-| Platform | BASE_URL | MODEL | Get an API Key |
+| Platform | BASE_URL | MODEL (Dec 2026) | Get an API Key |
 |------|----------|-------|-------------|
-| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` | [platform.openai.com](https://platform.openai.com) |
-| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` | [platform.deepseek.com](https://platform.deepseek.com) |
-| Qwen | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-turbo` | [dashscope.console.aliyun.com](https://dashscope.console.aliyun.com) |
-| Zhipu AI | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` | [open.bigmodel.cn](https://open.bigmodel.cn) |
+| OpenAI | `https://api.openai.com/v1` | `gpt-6.2-sol` | [platform.openai.com](https://platform.openai.com) |
+| DeepSeek | `https://api.deepseek.com` | `deepseek-flash` | [platform.deepseek.com](https://platform.deepseek.com) |
+| Qwen | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen3.8-flash` | [dashscope.console.aliyun.com](https://dashscope.console.aliyun.com) |
+| Zhipu AI | `https://open.bigmodel.cn/api/paas/v4` | `glm-4.7-flash` | [open.bigmodel.cn](https://open.bigmodel.cn) |
 
-> **Money-saving tip**: if you are just learning, DeepSeek or Qwen are recommended — they are very cheap, and new users usually get a free quota.
+> **Notes**:
+> - Model names were compiled from each vendor's official documentation on 2026-12-17 (sources in [SOURCES.en-US.md](../../SOURCES.en-US.md)). For a stronger model, set `MODEL` to `gpt-6.3-astra`, `deepseek-v4-pro`, `qwen4-max`, or `glm-5.4`; to spend less, OpenAI also offers `gpt-6-luna`, and Zhipu's `glm-4.7-flash` is a free text model.
+> - DeepSeek's official OpenAI-compatible BASE_URL is `https://api.deepseek.com` (the older `/v1` form also works). The old model names `deepseek-chat` and `deepseek-reasoner` were retired on 2026-07-24 — use `deepseek-flash` or `deepseek-v4-pro` instead.
+> - Qwen's legacy `dashscope.aliyuncs.com` domain still works, but the docs now recommend the workspace-specific domain `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`.
+> - On OpenAI's Chat Completions API, `gpt-6.1-terra` does not support tool calling (it requires the Responses API), and `gpt-6-luna` needs reasoning effort set to `none` when calling tools. The tool-calling chapters later in this tutorial default to `gpt-6.2-sol` to avoid this pitfall.
+
+> **Money-saving tip**: if you are just learning, DeepSeek `deepseek-flash` (cheaper off-peak), Zhipu `glm-4.7-flash` (free), or Qwen `qwen3.8-flash` are recommended; new users usually get a free quota as well.
 
 ---
 
@@ -228,7 +237,7 @@ client = OpenAI(
 
 # An answer with no role setting
 response_normal = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {"role": "user", "content": "What is the difference between Python and JavaScript?"},
     ],
@@ -239,7 +248,7 @@ print()
 
 # An answer with a role setting — a senior backend engineer
 response_expert = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {
             "role": "system",
@@ -273,7 +282,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {
             "role": "system",
@@ -322,7 +331,7 @@ question = (
 
 # Without chain of thought — answer directly
 response_direct = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {"role": "user", "content": question + "\nPlease give the answer directly."},
     ],
@@ -333,7 +342,7 @@ print()
 
 # With chain of thought — reason step by step
 response_cot = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {
             "role": "user",
@@ -387,7 +396,7 @@ messages = [
 # First turn
 messages.append({"role": "user", "content": "What is a function?"})
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=messages,
 )
 assistant_reply = response.choices[0].message.content
@@ -399,7 +408,7 @@ messages.append({"role": "assistant", "content": assistant_reply})
 # Second turn — the AI can remember what was discussed before
 messages.append({"role": "user", "content": "Can you give me an everyday-life example?"})
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=messages,
 )
 print(f"AI: {response.choices[0].message.content}")
@@ -456,13 +465,13 @@ Error: AuthenticationError: Incorrect API key provided
 ### Pitfall 2: Wrong Model Name
 
 ```
-Error: ModelNotFound: The model 'gpt-4' does not exist
+Error (example): ModelNotFound: The model 'xxx' does not exist
 ```
 
-**Cause**: the model name is misspelled or the model is unavailable.
+**Cause**: the model name is misspelled, or the model has been retired or is unavailable. For example, DeepSeek's old model names `deepseek-chat` and `deepseek-reasoner` were retired on 2026-07-24 — switch to `deepseek-flash` or `deepseek-v4-pro`.
 
 **Fix**:
-1. Check the platform's documentation for the list of available models
+1. Check the platform's documentation for the list of available models (the table in section 2.4.5 of this tutorial was compiled on 2026-12-17 and is for reference only)
 2. Note that model names are case-sensitive
 3. Confirm your account has permission to use that model
 
@@ -504,7 +513,7 @@ Symptom: response.choices[0].message.content is None
 **Cause**: LLM APIs are billed by "token", and both input and output count.
 
 **Money-saving tips**:
-1. Use a cheap, small model while developing and debugging (e.g. `gpt-4o-mini`, `deepseek-chat`)
+1. Use a cheap, small model while developing and debugging (e.g. `gpt-6-luna`, `deepseek-flash`, `qwen3.8-flash`, `glm-4.7-flash`)
 2. Control the `max_tokens` parameter to avoid overly long replies
 3. Use caching to avoid repeated calls
 

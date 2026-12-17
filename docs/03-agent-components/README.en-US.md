@@ -169,7 +169,7 @@ user_question = "What's the weather like in Beijing?"
 
 # Step 3: the LLM decides whether to call a tool
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {"role": "system", "content": "You are an assistant that can look up the weather."},
         {"role": "user", "content": user_question},
@@ -194,7 +194,7 @@ if message.tool_calls:
 
     # Step 6: return the result to the LLM
     final_response = client.chat.completions.create(
-        model=os.getenv("MODEL", "gpt-4o-mini"),
+        model=os.getenv("MODEL", "gpt-6.2-sol"),
         messages=[
             {"role": "system", "content": "You are an assistant."},
             {"role": "user", "content": user_question},

@@ -333,7 +333,7 @@ tools = [get_weather]
 model = ChatOpenAI(
     api_key=os.environ.get("API_KEY", "your-api-key"),
     base_url=os.environ.get("BASE_URL", "https://api.openai.com/v1"),
-    model=os.environ.get("MODEL", "gpt-4o-mini"),
+    model=os.environ.get("MODEL", "gpt-6.2-sol"),
     temperature=0,
 ).bind_tools(tools)
 

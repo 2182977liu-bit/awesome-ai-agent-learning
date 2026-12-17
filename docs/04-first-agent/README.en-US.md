@@ -38,7 +38,7 @@ Create a `.env` file:
 # contents of the .env file
 API_KEY=your-api-key-here
 BASE_URL=https://api.openai.com/v1
-MODEL=gpt-4o-mini
+MODEL=gpt-6.2-sol
 ```
 
 > **Note**: `BASE_URL` and `MODEL` work with any OpenAI-compatible API — DeepSeek, Zhipu, Qwen, and so on. Just fill in the corresponding endpoint and model name.
@@ -808,8 +808,8 @@ Goodbye!
 **Error**: `tool_calls` from the model is always None
 
 **Fix**:
-1. Confirm the model supports Function Calling (GPT-4, GPT-3.5-turbo, DeepSeek-V3, and others do)
-2. Some small or old models do not; try another model
+1. Confirm the model supports Function Calling (`gpt-6.2-sol`, `deepseek-flash`, `qwen3.8-flash`, `glm-4.7-flash` and other mainstream models do); also confirm the API style supports tool calling — for example, `gpt-6.1-terra` does not support tool calling on Chat Completions and requires the Responses API
+2. Some small or old models do not; try another model (and do not use the retired `deepseek-chat`)
 3. Check that the `tools` parameter is formatted correctly
 
 ### Pitfall 4: The Agent Loops Forever

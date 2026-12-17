@@ -11,7 +11,7 @@ client = OpenAI(
 
 # 没有角色设定的回答
 response_normal = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {"role": "user", "content": "Python 和 JavaScript 有什么区别？"},
     ],
@@ -22,7 +22,7 @@ print()
 
 # 有角色设定的回答 —— 设定为资深后端工程师
 response_expert = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {
             "role": "system",

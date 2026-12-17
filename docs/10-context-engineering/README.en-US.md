@@ -168,7 +168,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o-mini")
+MODEL = os.getenv("MODEL", "gpt-6.2-sol")
 
 # The compaction prompt: note that it REPLACES the default summarization logic, it does not supplement it
 COMPACT_PROMPT = """Please compact the following Agent work trajectory into a handoff summary.
@@ -414,7 +414,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o-mini")
+MODEL = os.getenv("MODEL", "gpt-6.2-sol")
 
 # The subagent's system prompt: the hard constraint on "output shape" matters most
 WORKER_SYSTEM = """You are a read-only research assistant. Work until you can answer the question, then stop.

@@ -16,7 +16,7 @@ question = (
 
 # 不使用思维链 —— 直接回答
 response_direct = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {"role": "user", "content": question + "\n请直接给出答案。"},
     ],
@@ -27,7 +27,7 @@ print()
 
 # 使用思维链 —— 一步一步推理
 response_cot = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {
             "role": "user",

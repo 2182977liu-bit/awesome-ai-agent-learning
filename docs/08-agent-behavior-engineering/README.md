@@ -131,7 +131,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")  # 本章默认用更强的模型，见下方说明
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")  # 本章默认用更强的模型，见下方说明
 
 def run_agent_with_discipline(task: str) -> str:
     """
@@ -402,7 +402,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")
 
 
 class GatedAgentWorkflow:
@@ -563,7 +563,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")
 
 
 def dispatch_subagent(
@@ -858,7 +858,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")
 
 
 # ============================================================
@@ -1110,7 +1110,7 @@ if __name__ == "__main__":
 ```bash
 export API_KEY="your-api-key"
 export BASE_URL="https://api.openai.com/v1"  # 或其他兼容端点
-export MODEL="gpt-4o"  # 本章默认 gpt-4o；其余章节默认 gpt-4o-mini，都可用 MODEL 覆盖
+export MODEL="gpt-6.3-astra"  # 本章默认 gpt-6.3-astra；其余章节默认 gpt-6.2-sol，都可用 MODEL 覆盖
 ```
 
 2. 运行：

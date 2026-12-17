@@ -131,7 +131,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")  # this chapter defaults to a stronger model, see the note below
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")  # this chapter defaults to a stronger model, see the note below
 
 def run_agent_with_discipline(task: str) -> str:
     """
@@ -402,7 +402,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")
 
 
 class GatedAgentWorkflow:
@@ -564,7 +564,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")
 
 
 def dispatch_subagent(
@@ -860,7 +860,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")
 
 
 # ============================================================
@@ -1112,7 +1112,7 @@ if __name__ == "__main__":
 ```bash
 export API_KEY="your-api-key"
 export BASE_URL="https://api.openai.com/v1"  # or another compatible endpoint
-export MODEL="gpt-4o"  # this chapter defaults to gpt-4o; other chapters default to gpt-4o-mini; override with MODEL
+export MODEL="gpt-6.3-astra"  # this chapter defaults to gpt-6.3-astra; other chapters default to gpt-6.2-sol; override with MODEL
 ```
 
 2. Run:

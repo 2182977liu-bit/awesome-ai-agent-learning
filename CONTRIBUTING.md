@@ -48,7 +48,7 @@ python tools/check_repo.py
 - ❌ 不要写无参的 `OpenAI()` —— 它读不到本项目约定的变量
 - ✅ 模型名用 `model=MODEL`，不要硬编码字符串
 
-唯一的模型默认值例外是第8章（默认 `gpt-4o`），原因写在该章和 code/README.md 里。
+唯一的模型默认值例外是第8章（默认 `gpt-6.3-astra`），原因写在该章和 code/README.md 里。
 
 ### 2. 文档是代码的唯一真源
 

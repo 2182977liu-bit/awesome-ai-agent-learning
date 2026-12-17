@@ -35,16 +35,19 @@
 
 ### 常见的 LLM
 
-| 模型名称 | 开发者 | 特点 |
+| 模型名称（截至 2026-12） | 开发者 | 特点 |
 |---------|--------|------|
-| GPT-4o / GPT-4o-mini | OpenAI | 综合能力强，生态完善 |
-| Claude 3.5 | Anthropic | 长文本理解优秀，安全性好 |
-| DeepSeek-V3 | DeepSeek | 国产开源，性价比极高 |
-| 通义千问 | 阿里云 | 国产，中文能力强 |
-| GLM-4 | 智谱 AI | 国产开源，多模态能力强 |
-| Llama 3 | Meta | 开源标杆，社区活跃 |
+| GPT-6.3 Astra / GPT-6.2 Sol | OpenAI | 旗舰推理与编程（Astra）；日常性价比之选（Sol），生态完善 |
+| Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 | Anthropic | 长文本与 Agent 任务优秀，全系 1M token 上下文 |
+| DeepSeek-V4.1-Flash / V4-Pro | DeepSeek | 国产，1M token 上下文，性价比极高（API 模型名 `deepseek-flash` / `deepseek-v4-pro`） |
+| Qwen4-Max / Qwen3.8-Flash | 阿里云 | 国产，中文能力强；Max 擅长复杂推理与编程，Flash 快速且低成本 |
+| GLM-5.4 / GLM-4.7-Flash | 智谱 AI | 国产；旗舰 GLM-5.4 支持视觉理解，GLM-4.7-Flash 是免费文本模型 |
+| Gemini 4 Argon / Gemini 3.8 Flash | Google | 原生多模态、超长上下文；Argon 为旗舰推理模型 |
+| Llama 4（Scout / Maverick）| Meta | 开源权重代表，原生多模态 |
 
-> **好消息**：这些模型大多提供了兼容 OpenAI 格式的 API，学会调用一个，其他的触类旁通。
+> **说明**：模型迭代很快，上表是 2026-12-17 按各厂商官方文档整理的版本（来源见 [SOURCES.md](../../SOURCES.md)），具体可用的模型名、上下文长度与价格请以官方文档为准。
+>
+> **好消息**：这些厂商大多提供了兼容 OpenAI 格式的 API（如 OpenAI、DeepSeek、通义千问、智谱），学会调用一个，其他的触类旁通；Anthropic 与 Google 则提供各自的 SDK 或兼容层。
 
 ---
 
@@ -153,7 +156,7 @@ messages = [
 # 第三步：调用 LLM
 # ============================================================
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),  # 模型名称
+    model=os.getenv("MODEL", "gpt-6.2-sol"),  # 模型名称
     messages=messages,                          # 对话消息列表
     temperature=0.7,                            # 创造性程度（0-2，越高越有创意）
 )
@@ -172,8 +175,8 @@ print(answer)
 ```bash
 # 方式1：使用环境变量（推荐）
 export API_KEY="sk-your-actual-api-key"
-export BASE_URL="https://api.deepseek.com/v1"    # DeepSeek 用户
-export MODEL="deepseek-chat"                      # DeepSeek 模型名
+export BASE_URL="https://api.deepseek.com"    # DeepSeek 用户
+export MODEL="deepseek-flash"                  # DeepSeek 模型名（2026-12 对应 DeepSeek-V4.1-Flash-1214）
 python chat.py
 
 # 方式2：直接修改代码中的默认值
@@ -191,14 +194,20 @@ AI Agent是一种能够自主感知环境、制定决策并使用工具来执行
 
 ### 2.4.5 不同平台的配置参考
 
-| 平台 | BASE_URL | MODEL | 获取 API Key |
+| 平台 | BASE_URL | MODEL（2026-12） | 获取 API Key |
 |------|----------|-------|-------------|
-| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` | [platform.openai.com](https://platform.openai.com) |
-| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` | [platform.deepseek.com](https://platform.deepseek.com) |
-| 通义千问 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-turbo` | [dashscope.console.aliyun.com](https://dashscope.console.aliyun.com) |
-| 智谱 AI | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` | [open.bigmodel.cn](https://open.bigmodel.cn) |
+| OpenAI | `https://api.openai.com/v1` | `gpt-6.2-sol` | [platform.openai.com](https://platform.openai.com) |
+| DeepSeek | `https://api.deepseek.com` | `deepseek-flash` | [platform.deepseek.com](https://platform.deepseek.com) |
+| 通义千问 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen3.8-flash` | [dashscope.console.aliyun.com](https://dashscope.console.aliyun.com) |
+| 智谱 AI | `https://open.bigmodel.cn/api/paas/v4` | `glm-4.7-flash` | [open.bigmodel.cn](https://open.bigmodel.cn) |
 
-> **省钱小贴士**：如果你只是学习，推荐使用 DeepSeek 或通义千问，价格非常便宜，新用户通常还有免费额度。
+> **几点说明**：
+> - 表中模型名为 2026-12-17 依据各厂商官方文档整理（来源见 [SOURCES.md](../../SOURCES.md)）。想用更强的模型，把 `MODEL` 换成 `gpt-6.3-astra`、`deepseek-v4-pro`、`qwen4-max`、`glm-5.4` 即可；想更省钱，OpenAI 侧还有 `gpt-6-luna`，智谱 `glm-4.7-flash` 是免费文本模型。
+> - DeepSeek 官方文档给出的 OpenAI 兼容 BASE_URL 是 `https://api.deepseek.com`（旧写法 `/v1` 也能用）；旧模型名 `deepseek-chat`、`deepseek-reasoner` 已于 2026-07-24 停用，请改用 `deepseek-flash` 或 `deepseek-v4-pro`。
+> - 通义千问的 `dashscope.aliyuncs.com` 旧域名仍可正常使用，官方现推荐带业务空间 ID 的专属域名 `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`。
+> - 在 OpenAI 的 Chat Completions 接口里，`gpt-6.1-terra` 不支持工具调用（需改用 Responses API），`gpt-6-luna` 调用工具时需把 reasoning effort 设为 `none`；本教程后面的工具调用章节默认用 `gpt-6.2-sol`，以避免踩坑。
+
+> **省钱小贴士**：如果你只是学习，推荐使用 DeepSeek `deepseek-flash`（空闲时段更便宜）、智谱 `glm-4.7-flash`（免费）或通义千问 `qwen3.8-flash`，新用户通常还有免费额度。
 
 ---
 
@@ -226,7 +235,7 @@ client = OpenAI(
 
 # 没有角色设定的回答
 response_normal = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {"role": "user", "content": "Python 和 JavaScript 有什么区别？"},
     ],
@@ -237,7 +246,7 @@ print()
 
 # 有角色设定的回答 —— 设定为资深后端工程师
 response_expert = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {
             "role": "system",
@@ -271,7 +280,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {
             "role": "system",
@@ -319,7 +328,7 @@ question = (
 
 # 不使用思维链 —— 直接回答
 response_direct = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {"role": "user", "content": question + "\n请直接给出答案。"},
     ],
@@ -330,7 +339,7 @@ print()
 
 # 使用思维链 —— 一步一步推理
 response_cot = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {
             "role": "user",
@@ -384,7 +393,7 @@ messages = [
 # 第一轮对话
 messages.append({"role": "user", "content": "什么是函数？"})
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=messages,
 )
 assistant_reply = response.choices[0].message.content
@@ -396,7 +405,7 @@ messages.append({"role": "assistant", "content": assistant_reply})
 # 第二轮对话 —— AI 能记住之前讨论的内容
 messages.append({"role": "user", "content": "能给我举一个生活中的例子吗？"})
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=messages,
 )
 print(f"AI: {response.choices[0].message.content}")
@@ -453,13 +462,13 @@ print(f"AI: {response.choices[0].message.content}")
 ### 坑2：模型名称错误
 
 ```
-错误信息：ModelNotFound: The model 'gpt-4' does not exist
+错误信息（示例）：ModelNotFound: The model 'xxx' does not exist
 ```
 
-**原因**：模型名称拼写错误或该模型不可用。
+**原因**：模型名称拼写错误，或者该模型已经下线/不可用。例如 DeepSeek 的旧模型名 `deepseek-chat`、`deepseek-reasoner` 已于 2026-07-24 停用，需要改用 `deepseek-flash` 或 `deepseek-v4-pro`。
 
 **解决方法**：
-1. 去对应平台的文档查看可用的模型列表
+1. 去对应平台的文档查看可用的模型列表（本教程 2.4.5 节的表格整理于 2026-12-17，仅供参考）
 2. 注意模型名称区分大小写
 3. 确认你的账号是否有权限使用该模型
 
@@ -501,7 +510,7 @@ client = OpenAI(
 **原因**：LLM API 是按"token"计费的，输入和输出都算 token。
 
 **省钱技巧**：
-1. 开发调试时使用便宜的小模型（如 `gpt-4o-mini`、`deepseek-chat`）
+1. 开发调试时使用便宜的小模型（如 `gpt-6-luna`、`deepseek-flash`、`qwen3.8-flash`、`glm-4.7-flash`）
 2. 控制 `max_tokens` 参数，避免生成过长的回复
 3. 使用缓存机制，避免重复调用
 

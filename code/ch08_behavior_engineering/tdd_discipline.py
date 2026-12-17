@@ -44,7 +44,7 @@ client = OpenAI(
     api_key=os.getenv("API_KEY", "your-api-key"),
     base_url=os.getenv("BASE_URL", "https://api.openai.com/v1"),
 )
-MODEL = os.getenv("MODEL", "gpt-4o")  # 本章默认用更强的模型，见下方说明
+MODEL = os.getenv("MODEL", "gpt-6.3-astra")  # 本章默认用更强的模型，见下方说明
 
 def run_agent_with_discipline(task: str) -> str:
     """

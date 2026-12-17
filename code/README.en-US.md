@@ -23,15 +23,17 @@ The whole project uses only **three environment variables**, identical across ev
 |------|------|--------|
 | `API_KEY` | The key of your LLM provider | `your-api-key` (be sure to replace it) |
 | `BASE_URL` | The OpenAI-compatible endpoint | `https://api.openai.com/v1` |
-| `MODEL` | Model name | `gpt-4o-mini` |
+| `MODEL` | Model name | `gpt-6.2-sol` |
 
 ```bash
 export API_KEY="your-key"
 export BASE_URL="https://api.openai.com/v1"   # DeepSeek, Qwen and other compatible endpoints work too
-export MODEL="gpt-4o-mini"
+export MODEL="gpt-6.2-sol"
 ```
 
-**The only exception**: Chapter 8 (Agent Behavior Engineering) defaults to `MODEL=gpt-4o`, because that chapter studies instruction following and is more sensitive to model capability. It still reads only `MODEL`, so you can override it at any time.
+**The only exception**: Chapter 8 (Agent Behavior Engineering) defaults to `MODEL=gpt-6.3-astra`, because that chapter studies instruction following and is more sensitive to model capability. It still reads only `MODEL`, so you can override it at any time.
+
+> The default model `gpt-6.2-sol` and Chapter 8's `gpt-6.3-astra` are OpenAI models as of December 2026 (per the official documentation; see [SOURCES.en-US.md](../SOURCES.en-US.md)). To use another compatible platform, just override `BASE_URL` and `MODEL` (for example DeepSeek: `https://api.deepseek.com` + `deepseek-flash`; Qwen: `qwen3.8-flash`; Zhipu AI: `glm-4.7-flash`).
 
 > ⚠️ **Do not use `OPENAI_API_KEY` / `OPENAI_BASE_URL`**, and do not write a no-argument `OpenAI()`.
 > A no-argument constructor only reads the `OPENAI_*` family of variables, so authentication fails outright when the environment is configured per this project's README.

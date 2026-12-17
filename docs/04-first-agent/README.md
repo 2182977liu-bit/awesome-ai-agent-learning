@@ -38,7 +38,7 @@ pip install openai python-dotenv
 # .env 文件内容
 API_KEY=your-api-key-here
 BASE_URL=https://api.openai.com/v1
-MODEL=gpt-4o-mini
+MODEL=gpt-6.2-sol
 ```
 
 > **说明**：`BASE_URL` 和 `MODEL` 支持任何 OpenAI 兼容的 API，比如 DeepSeek、智谱、通义千问等，只需要把对应的地址和模型名填进去即可。
@@ -807,8 +807,8 @@ Agent：上海今天多云，温度28度，湿度65%。温度没有超过30度�
 **错误信息**：模型返回的 `tool_calls` 始终为 None
 
 **解决方法**：
-1. 确认模型支持 Function Calling（GPT-4、GPT-3.5-turbo、DeepSeek-V3 等都支持）
-2. 某些小模型或旧版本不支持，尝试换一个模型
+1. 确认模型支持 Function Calling（`gpt-6.2-sol`、`deepseek-flash`、`qwen3.8-flash`、`glm-4.7-flash` 等主流模型都支持）；同时确认接口形式支持工具调用，例如 `gpt-6.1-terra` 在 Chat Completions 下不支持工具调用，需要改用 Responses API
+2. 某些小模型或旧版本不支持，尝试换一个模型（如已停用的 `deepseek-chat` 就不要再用了）
 3. 检查 `tools` 参数的格式是否正确
 
 ### 坑4：Agent 死循环

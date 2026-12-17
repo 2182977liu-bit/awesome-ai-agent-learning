@@ -23,15 +23,17 @@ python tools/check_repo.py     # 自检
 |------|------|--------|
 | `API_KEY` | LLM 服务商的密钥 | `your-api-key`（请务必替换） |
 | `BASE_URL` | OpenAI 兼容接口地址 | `https://api.openai.com/v1` |
-| `MODEL` | 模型名 | `gpt-4o-mini` |
+| `MODEL` | 模型名 | `gpt-6.2-sol` |
 
 ```bash
 export API_KEY="你的密钥"
 export BASE_URL="https://api.openai.com/v1"   # DeepSeek、通义千问等兼容端点也可以
-export MODEL="gpt-4o-mini"
+export MODEL="gpt-6.2-sol"
 ```
 
-**唯一的例外**：第8章（Agent 行为工程）默认 `MODEL=gpt-4o`，因为该章研究的是指令遵循，对模型能力更敏感。它同样只读 `MODEL`，你可以随时覆盖。
+**唯一的例外**：第8章（Agent 行为工程）默认 `MODEL=gpt-6.3-astra`，因为该章研究的是指令遵循，对模型能力更敏感。它同样只读 `MODEL`，你可以随时覆盖。
+
+> 默认模型 `gpt-6.2-sol` 与第8章的 `gpt-6.3-astra` 是 2026-12 的 OpenAI 模型（依据官方文档，见 [SOURCES.md](../SOURCES.md)）。换用其他兼容平台时只需覆盖 `BASE_URL` 与 `MODEL`（例如 DeepSeek 填 `https://api.deepseek.com` + `deepseek-flash`，通义千问填 `qwen3.8-flash`，智谱填 `glm-4.7-flash`）。
 
 > ⚠️ **不要用 `OPENAI_API_KEY` / `OPENAI_BASE_URL`**，也不要写无参的 `OpenAI()`。
 > 无参构造只会读 `OPENAI_*` 那一套变量，按本项目 README 配置环境时会直接认证失败。

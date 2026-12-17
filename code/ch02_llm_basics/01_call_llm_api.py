@@ -34,7 +34,7 @@ messages = [
 # 第三步：调用 LLM
 # ============================================================
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),  # 模型名称
+    model=os.getenv("MODEL", "gpt-6.2-sol"),  # 模型名称
     messages=messages,                          # 对话消息列表
     temperature=0.7,                            # 创造性程度（0-2，越高越有创意）
 )

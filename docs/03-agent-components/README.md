@@ -165,7 +165,7 @@ user_question = "北京天气怎么样？"
 
 # 第3步：LLM 决定是否调用工具
 response = client.chat.completions.create(
-    model=os.getenv("MODEL", "gpt-4o-mini"),
+    model=os.getenv("MODEL", "gpt-6.2-sol"),
     messages=[
         {"role": "system", "content": "你是一个助手，可以查询天气。"},
         {"role": "user", "content": user_question},
@@ -190,7 +190,7 @@ if message.tool_calls:
 
     # 第6步：把结果返回给 LLM
     final_response = client.chat.completions.create(
-        model=os.getenv("MODEL", "gpt-4o-mini"),
+        model=os.getenv("MODEL", "gpt-6.2-sol"),
         messages=[
             {"role": "system", "content": "你是一个助手。"},
             {"role": "user", "content": user_question},

@@ -102,10 +102,12 @@ The amount of text an LLM can process is limited; this limit is called the **con
 
 | Model | Context window | Roughly how much text |
 |------|-----------|--------------|
-| GPT-4o-mini | 128K tokens | ~100k characters |
-| GPT-4o | 128K tokens | ~100k characters |
-| DeepSeek-V3 | 64K tokens | ~50k characters |
-| Claude 3.5 | 200K tokens | ~150k characters |
+| GPT-6.2 Sol | 1.05M tokens | ~800k characters |
+| Claude Sonnet 5.5 | 1M tokens | ~750k characters |
+| DeepSeek-V4.1-Flash | 1M tokens | ~750k characters |
+| GLM-5.4 | 1M tokens | ~750k characters |
+
+> Model names and context windows come from each vendor's official documentation (checked 2026-12-17; sources in [SOURCES.en-US.md](../../SOURCES.en-US.md)). Character counts are a rough estimate at about 0.75 characters per token, just to give a sense of scale.
 
 That looks large, but with long conversations or tools that return a lot of data, it runs out quickly. When the messages exceed the context window, the LLM either errors out or truncates the input.
 

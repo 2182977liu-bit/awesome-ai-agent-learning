@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![check](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml/badge.svg)](https://github.com/2182977liu-bit/awesome-ai-agent-learning/actions/workflows/check.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Updated](https://img.shields.io/badge/content-2026.11-brightgreen)
+![Updated](https://img.shields.io/badge/content-2026.12-brightgreen)
 
 **简体中文**：[README.md](README.md) | **English** (this page)
 
@@ -124,7 +124,7 @@ pip install -r requirements.txt
 #    any OpenAI-compatible endpoint works)
 export API_KEY="your-api-key"
 export BASE_URL="https://api.openai.com/v1"
-export MODEL="gpt-4o-mini"
+export MODEL="gpt-6.2-sol"
 
 # 4. Start learning! Beginners start at Chapter 1;
 #    experienced readers can jump straight to Chapter 9 for what's new in 2026.
@@ -272,6 +272,7 @@ python tools/check_repo.py
 
 | Date | Content |
 |------|------|
+| 2026-12-17 | **Added Chapter 1, section 1.6 "A Quick Reference to the Hot Agent Terms of 2026"** (Chinese + English; former sections 1.6–1.8 renumbered 1.7–1.9); **repository-wide model reference refresh**: Chapter 2's common-models table and platform configuration table, Chapter 5's context-window table, and Chapter 4's pitfall note updated to the December 2026 official vendor docs; the default `MODEL` in code examples changed from `gpt-4o-mini` to `gpt-6.2-sol` (Chapter 8 from `gpt-4o` to `gpt-6.3-astra`), and DeepSeek now uses `deepseek-flash` (the old `deepseek-chat` was retired on 2026-07-24); sources and check date recorded in SOURCES |
 | 2026-12-17 | **Added Chapter 14, LangGraph in Practice** (Chinese + English): State / Reducer / super-steps, checkpointer and `thread_id`, `interrupt()` + `Command(resume=...)` human-in-the-loop, a hand-built ReAct graph, and `version="v2"` streaming; 3 example scripts registered under `code/ch14_langgraph/` (two require no key and were actually run on langgraph 1.3.4; example 3 was verified with a scripted fake model); Chapter 14 marked ✅ on the roadmap; sources and verification notes registered in SOURCES |
 | 2026-12-14 | **Full English edition**: added `README.en-US.md` for Chapters 1–13 (the Chinese originals are kept, with a language switcher at the top of each page), plus `SOURCES.en-US.md`, `CONTRIBUTING.en-US.md`, `code/README.en-US.md`, and English Issue/PR templates; the English prose, code comments, and prompt strings are all translated, while the scripts under `code/` are still generated from the Chinese documents (Chinese comments kept) |
 | 2026-11-23 | **Engineering**: added `code/` (41 runnable scripts auto-generated from the docs), the CI self-check workflow, `tools/` check scripts, `CONTRIBUTING.md`, and Issue/PR templates; fixed run failures caused by three different environment-variable styles in Chapters 8–13, unified project-wide to `API_KEY`/`BASE_URL`/`MODEL` |
