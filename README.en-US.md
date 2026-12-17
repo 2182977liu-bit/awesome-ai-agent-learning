@@ -57,7 +57,7 @@ Ch 1-3          Ch 4-8          Ch 9-10                 Ch 11-12             Ch 
 
 | Chapter | Title | Core Content | Status |
 |------|------|----------|------|
-| Ch 1 | [What Is an AI Agent](docs/01-what-is-agent/README.en-US.md) | Definition, terminology vs RL agents, core capabilities, history (updated to 2026) | ✅ |
+| Ch 1 | [What Is an AI Agent](docs/01-what-is-agent/README.en-US.md) | Definition, terminology vs RL agents, core capabilities, history (updated to 2026), quick reference to 2026 hot terms (section 1.6) | ✅ |
 | Ch 2 | [LLM Basics](docs/02-llm-basics/README.en-US.md) | LLM principles, API calls, prompt engineering | ✅ |
 | Ch 3 | [Core Components of an Agent](docs/03-agent-components/README.en-US.md) | Brain (LLM), tools, memory, planning | ✅ |
 

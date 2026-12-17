@@ -68,7 +68,7 @@
 
 | 章节 | 标题 | 核心内容 | 状态 |
 |------|------|----------|------|
-| 第1章 | [什么是 AI Agent](docs/01-what-is-agent/README.md) | Agent 的定义、与 RL Agent 的术语辨析、核心能力、发展历程（含 2026 更新） | ✅ |
+| 第1章 | [什么是 AI Agent](docs/01-what-is-agent/README.md) | Agent 的定义、与 RL Agent 的术语辨析、核心能力、发展历程（含 2026 更新）、2026 热门术语速查表（1.6 节） | ✅ |
 | 第2章 | [LLM 基础入门](docs/02-llm-basics/README.md) | LLM 原理、API 调用、Prompt Engineering | ✅ |
 | 第3章 | [Agent 的核心组件](docs/03-agent-components/README.md) | 大脑（LLM）、工具（Tools）、记忆（Memory）、规划（Planning） | ✅ |
 

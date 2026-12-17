@@ -169,6 +169,16 @@
 
 ---
 
+### 第1章 1.6 节：2026 热门 Agent 术语速查表（新增）
+
+- **路径**：`docs/01-what-is-agent/README.md`
+- **性质**：原创整理（术语清单与一句话讲解），不引入新的转译内容或数据
+- **内容**：按“协议与标准 / 架构与范式 / 上下文与记忆 / 工具与执行 / 评测与可观测 / 框架 / 易混词”七组，为 MCP、A2A、Agent Skills、AGENTS.md、A2UI / AG-UI、Workflow vs Agent、ReAct、Plan-and-Execute / Reflection、Multi-Agent、Agent Harness、Deep Research Agent、Context Rot、Vibe Coding / Spec-driven Development、上下文工程、Prompt Caching、Agentic RAG / GraphRAG、Memory 框架、Function Calling、Computer Use / Browser Use、Code Interpreter / Sandbox、HITL、pass@k 与 pass^k、轨迹评估、LLM-as-Judge、Trace / Span 与 OpenTelemetry GenAI 语义约定、Guardrails、评测基准、LangGraph、Dify 及常见框架、AI Agent / Agentic AI / Autonomous Agent / Agentic Commerce 各给一句话解释，并指向本教程展开讲解的章节。
+- **依据**：各术语解释与本仓库对应章节（第4–14章）的既有定稿表述保持一致，展开细节及一手来源见上文各章条目；第15、16章尚未成稿，文中只标“计划中”而不给链接。
+- **改动说明**：原 1.6 应用场景、1.7 动手练习、1.8 小结顺延为 1.7、1.8、1.9；中英文第1章同步新增本节并在小结中补一条；根 README 中英文第1章“核心内容”列补“2026 热门术语速查表”；未新增代码块，`code/` 与脚本数量不变。
+
+---
+
 ### README（整体更新）
 
 - **性质**：原创重写 + 实测数据

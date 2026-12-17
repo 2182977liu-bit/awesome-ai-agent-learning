@@ -218,7 +218,69 @@ This history gives you two judgments:
 
 ---
 
-## 1.6 Where Agents Are Used
+## 1.6 A Quick Reference to the Hot Agent Terms of 2026
+
+> Added in December 2026. When you are just starting out, you will run into these words again and again in articles, launch events, and job descriptions. Each term gets one sentence here, plus a pointer to the chapter that covers it in depth; just get familiar with them — no memorizing needed. Details of each term follow the official sources and hands-on checks in the later chapters.
+
+**Protocols and standards**
+
+- **MCP (Model Context Protocol)**: a common interface for how an Agent connects to tools and data; the 2026-07-28 specification turned the protocol core stateless. → [Chapter 9](../09-mcp/README.en-US.md)
+- **A2A (Agent2Agent)**: lets Agents from different vendors, opaque to each other, delegate tasks; each publishes an **Agent Card** describing its capabilities and endpoint. → [Chapter 12](../12-multi-agent-a2a/README.en-US.md)
+- **Agent Skills**: a folder containing `SKILL.md` is one skill, loaded only when the Agent needs it. → [Chapter 8](../08-agent-behavior-engineering/README.en-US.md), [Chapter 11](../11-frameworks-2026/README.en-US.md)
+- **AGENTS.md**: an instructions file kept in a code repository for coding Agents, covering build commands, coding conventions, and the like.
+- **A2UI / AG-UI**: the former has the Agent emit declarative UI component descriptions (instead of executing arbitrary code); the latter streams Agent events to the frontend. → Chapter 12, section 12.10
+
+**Architecture and paradigms**
+
+- **Workflow vs Agent**: if the path is fixed in advance it is a workflow; if the model decides the next step itself it is an Agent. → Section 1.3
+- **ReAct**: the classic loop that alternates reasoning (Reason) and acting (Act). → [Chapter 4](../04-first-agent/README.en-US.md)
+- **Plan-and-Execute / Reflection**: make a plan first and then execute it; and check and correct your own work afterwards. → [Chapter 7](../07-agent-planning/README.en-US.md)
+- **Multi-Agent**: several Agents dividing work and collaborating, in four common patterns — supervisor–worker, pipeline, debate, and peer delegation. → [Chapter 12](../12-multi-agent-a2a/README.en-US.md)
+- **Agent Harness**: the ready-made "execution shell" around the model, with planning, context management, and subagent orchestration built in. → [Chapter 11](../11-frameworks-2026/README.en-US.md)
+- **Deep Research Agent**: searches, reads, and synthesizes over many rounds into a long report with citations.
+- **Context Rot**: the longer the context gets, the more likely the model is to miss or confuse information in it — exactly the problem context engineering addresses. → [Chapter 10](../10-context-engineering/README.en-US.md)
+- **Vibe Coding / Spec-driven Development**: the former means describing intent in natural language and letting AI write and revise the code; the latter means writing the specification clearly first and having AI implement it.
+
+**Context and memory**
+
+- **Context Engineering**: managing "what the model can see at each step", including clearing old tool results, compaction, structured note-taking, subagent isolation, and relaying across context windows. → [Chapter 10](../10-context-engineering/README.en-US.md)
+- **Prompt Caching**: model providers reuse computation for repeated input prefixes, cutting latency and cost.
+- **Short-term / long-term memory**: context within a conversation vs. experience and preferences kept across sessions. → [Chapter 5](../05-agent-memory/README.en-US.md)
+- **Agentic RAG / GraphRAG**: RAG where the Agent decides what to search and retrieves over multiple rounds; and RAG that organizes retrieval with a knowledge graph. → Chapter 16 (planned)
+- **Memory frameworks**: open-source projects focused on storing and retrieving long-term memory, such as Mem0 and Letta. → [Chapter 11](../11-frameworks-2026/README.en-US.md)
+
+**Tools and execution**
+
+- **Function Calling / Tool Use**: the model "names" a function or tool and calls it in an agreed format. → [Chapter 6](../06-agent-tools/README.en-US.md)
+- **Computer Use / Browser Use**: letting an Agent look at the screen, move the mouse, and drive a browser like a person.
+- **Code Interpreter / Sandbox**: running Agent-generated code in an isolated environment.
+- **Human-in-the-loop (HITL)**: pausing at key steps to wait for human approval before continuing; in LangGraph this is implemented with `interrupt`. → [Chapter 14](../14-langgraph/README.en-US.md)
+
+**Evaluation and observability**
+
+- **pass@k and pass^k**: at least one success in k tries vs. all k succeeding — the first measures the capability ceiling, the second measures reliability. → [Chapter 13](../13-agent-evals/README.en-US.md)
+- **Trajectory evaluation**: checks not only the final answer but whether every step the Agent took was compliant.
+- **LLM-as-Judge**: having another large model grade results against a rubric.
+- **Trace / Span and OpenTelemetry GenAI semantic conventions**: recording the full call chain of a run and standardizing field names. → [Chapter 13](../13-agent-evals/README.en-US.md)
+- **Guardrails**: mechanisms that filter, restrict, and block inputs and outputs.
+- **Benchmarks**: public multi-turn tool-calling benchmarks such as τ²-bench. → [Chapter 13](../13-agent-evals/README.en-US.md)
+
+**Frameworks**
+
+- **LangGraph**: orchestrating Agent flows as a graph, with state persistence and human-in-the-loop support. → [Chapter 14](../14-langgraph/README.en-US.md)
+- **Dify**: a low-code Agent / workflow platform. → Chapter 15 (planned)
+- Other common frameworks include CrewAI, AutoGen (archived), OpenAI Agents SDK, Claude Agent SDK, Google ADK, Pydantic AI, smolagents, Strands, Mastra, and more; see the comparison in [Chapter 11](../11-frameworks-2026/README.en-US.md).
+
+**A few easily confused terms**
+
+- **AI Agent**: a system that decides its own next step toward a goal and can call tools.
+- **Agentic AI**: the umbrella term for this whole class of AI technology that can plan and act.
+- **Autonomous Agent**: an Agent dialed to higher autonomy, able to run for longer stretches without human approval.
+- **Agentic Commerce**: having Agents handle price comparison, ordering, and payment on behalf of users; related payment protocols (such as Google's AP2) are still evolving.
+
+---
+
+## 1.7 Where Agents Are Used
 
 After all this theory, what can an Agent actually do? Here are some real use cases:
 
@@ -248,7 +310,7 @@ Generates questions, grades homework, explains mistakes, and makes study plans b
 
 ---
 
-## 1.7 Hands-On Exercises
+## 1.8 Hands-On Exercises
 
 Before writing any code, think about a few questions:
 
@@ -260,7 +322,7 @@ Before writing any code, think about a few questions:
 
 ---
 
-## 1.8 Summary
+## 1.9 Summary
 
 In this chapter we learned:
 
@@ -269,6 +331,7 @@ In this chapter we learned:
 - **Agent vs chatbot**: a chatbot only "talks", an Agent "does"
 - **Four core capabilities**: perception, planning, action, memory
 - **Evolution**: from rule engines to LLMs, from working alone to multi-agent collaboration
+- **Hot terms of 2026**: one-sentence explanations and chapter pointers for MCP, A2A, Agent Skills, context engineering, ReAct, multi-agent, pass^k, and more (see the quick reference in section 1.6)
 - **Use cases**: customer service, development, analysis, research, productivity, creation, ops, education
 
 ---

@@ -214,7 +214,69 @@ MCP 发布 `2026-07-28` 规范，把协议内核改成**无状态**，这是它�
 
 ---
 
-## 1.6 Agent 的应用场景
+## 1.6 2026 热门 Agent 术语速查表
+
+> 本节为 2026-12 新增。刚入门时，你会在文章、发布会和招聘要求里反复撞见这些词。这里每个词只给一句话解释，并标出本教程哪一章会展开讲；先混个脸熟，不必背。术语的具体细节以后续章节的官方来源与实测为准。
+
+**协议与标准**
+
+- **MCP（Model Context Protocol）**：给"Agent 怎么连工具和数据"定的统一接口，2026-07-28 版规范把协议内核改成了无状态。→ [第9章](../09-mcp/README.md)
+- **A2A（Agent2Agent）**：让不同厂商、互不透明的 Agent 互相委派任务，靠 **Agent Card** 自我介绍能力与地址。→ [第12章](../12-multi-agent-a2a/README.md)
+- **Agent Skills**：一个装着 `SKILL.md` 的文件夹就是一项技能，Agent 需要时才加载。→ [第8章](../08-agent-behavior-engineering/README.md)、[第11章](../11-frameworks-2026/README.md)
+- **AGENTS.md**：放在代码仓库里给编码 Agent 读的说明文件，写清构建命令、代码规范等。
+- **A2UI / AG-UI**：前者让 Agent 输出声明式的界面组件描述（而不是直接执行任意代码），后者负责把 Agent 事件流式送到前端。→ 第12章 12.10 节
+
+**架构与范式**
+
+- **Workflow（工作流）vs Agent**：路径提前写死的是 workflow，由模型自己决定下一步的是 Agent。→ 1.3 节
+- **ReAct**：推理（Reason）与行动（Act）交替进行的经典循环。→ [第4章](../04-first-agent/README.md)
+- **Plan-and-Execute / Reflection**：先列计划再执行，以及做完后自我检查、纠错。→ [第7章](../07-agent-planning/README.md)
+- **Multi-Agent（多智能体）**：多个 Agent 分工协作，常见四种模式——主管—工人、流水线、辩论、对等委派。→ [第12章](../12-multi-agent-a2a/README.md)
+- **Agent Harness**：包在模型外面的"整套执行外壳"，自带规划、上下文管理、子代理编排。→ [第11章](../11-frameworks-2026/README.md)
+- **Deep Research Agent**：能自己多轮搜索、读材料、汇总成一份带引用的长报告。
+- **Context Rot（上下文劣化）**：上下文塞得越长，模型越容易漏看或混淆里面的信息——这正是上下文工程要解决的问题。→ [第10章](../10-context-engineering/README.md)
+- **Vibe Coding / Spec-driven Development**：前者指用自然语言描述意图、让 AI 写并改代码；后者强调先把规格写清楚，再让 AI 照着实现。
+
+**上下文与记忆**
+
+- **Context Engineering（上下文工程）**：管理"模型每一步能看到什么"，包括清理旧工具结果、压缩、结构化记事、子代理隔离、跨窗口接力。→ [第10章](../10-context-engineering/README.md)
+- **Prompt Caching（提示缓存）**：模型厂商对重复的输入前缀复用计算结果，降低延迟和费用。
+- **短期记忆 / 长期记忆**：对话内的上下文 vs 跨会话保存的经验与偏好。→ [第5章](../05-agent-memory/README.md)
+- **Agentic RAG / GraphRAG**：让 Agent 自己决定搜什么、多轮检索的 RAG，以及用知识图谱组织检索的 RAG。→ 第16章（计划中）
+- **Memory 框架**：专门做长期记忆存取的开源项目，如 Mem0、Letta。→ [第11章](../11-frameworks-2026/README.md)
+
+**工具与执行**
+
+- **Function Calling / Tool Use**：模型按约定格式"点名"调用某个函数或工具。→ [第6章](../06-agent-tools/README.md)
+- **Computer Use / Browser Use**：让 Agent 像人一样看屏幕、点鼠标、操作浏览器。
+- **Code Interpreter / Sandbox**：在隔离环境里运行 Agent 生成的代码。
+- **Human-in-the-loop（HITL，人在回路）**：在关键步骤暂停、等人批准再继续；LangGraph 里用 `interrupt` 实现。→ [第14章](../14-langgraph/README.md)
+
+**评测与可观测**
+
+- **pass@k 与 pass^k**：k 次里至少成功一次 vs k 次全部成功——前者看能力上限，后者看稳不稳定。→ [第13章](../13-agent-evals/README.md)
+- **轨迹（Trajectory）评估**：不只看最终答案，还检查 Agent 走过的每一步合不合规。
+- **LLM-as-Judge（LLM 裁判）**：让另一个大模型按评分标准给结果打分。
+- **Trace / Span 与 OpenTelemetry GenAI 语义约定**：记录一次运行的完整调用链，并统一字段命名。→ [第13章](../13-agent-evals/README.md)
+- **Guardrails（护栏）**：对输入输出做过滤、限权与拦截的机制。
+- **评测基准**：如 τ²-bench 这类测多轮工具调用能力的公开基准。→ [第13章](../13-agent-evals/README.md)
+
+**框架**
+
+- **LangGraph**：用图结构编排 Agent 流程，支持状态持久化与人机协作。→ [第14章](../14-langgraph/README.md)
+- **Dify**：低代码 Agent / 工作流平台。→ 第15章（计划中）
+- 其他常见框架还有 CrewAI、AutoGen（已归档）、OpenAI Agents SDK、Claude Agent SDK、Google ADK、Pydantic AI、smolagents、Strands、Mastra 等，对照见 [第11章](../11-frameworks-2026/README.md)。
+
+**几个容易混的词**
+
+- **AI Agent**：能围绕目标自己决定下一步、会调用工具的系统。
+- **Agentic AI**：这一整类"能规划、会行动"的 AI 技术的统称。
+- **Autonomous Agent（自主 Agent）**：自主性调得更高、可以较长时间不需要人工审批的 Agent。
+- **Agentic Commerce（智能体电商）**：让 Agent 代表用户完成比价、下单、支付等交易的方向，相关支付协议（如 Google 提出的 AP2）仍在演进中。
+
+---
+
+## 1.7 Agent 的应用场景
 
 说了这么多理论，Agent 到底能做什么？下面是一些真实的应用场景：
 
@@ -244,7 +306,7 @@ MCP 发布 `2026-07-28` 规范，把协议内核改成**无状态**，这是它�
 
 ---
 
-## 1.7 动手练习
+## 1.8 动手练习
 
 在开始写代码之前，先思考几个问题：
 
@@ -256,7 +318,7 @@ MCP 发布 `2026-07-28` 规范，把协议内核改成**无状态**，这是它�
 
 ---
 
-## 1.8 小结
+## 1.9 小结
 
 本章我们学习了：
 
@@ -265,6 +327,7 @@ MCP 发布 `2026-07-28` 规范，把协议内核改成**无状态**，这是它�
 - **Agent vs 聊天机器人**：聊天机器人只会"说"，Agent 会"做"
 - **四大核心能力**：感知、规划、行动、记忆
 - **发展历程**：从规则引擎到 LLM，从单打独斗到多 Agent 协作
+- **2026 热门术语**：MCP、A2A、Agent Skills、上下文工程、ReAct、多智能体、pass^k 等词的一句话解释与对应章节（见 1.6 节速查表）
 - **应用场景**：客服、开发、分析、研究、效率、创作、运维、教育
 
 ---

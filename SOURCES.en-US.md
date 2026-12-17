@@ -169,6 +169,16 @@ This file explains, chapter by chapter: **which chapter is translated/integrated
 
 ---
 
+### Chapter 1, Section 1.6: A Quick Reference to the Hot Agent Terms of 2026 (new)
+
+- **Path**: `docs/01-what-is-agent/README.en-US.md` (mirrored in `docs/01-what-is-agent/README.md`)
+- **Nature**: original compilation (a term list with one-sentence explanations); introduces no new translated content or data
+- **Content**: seven groups — protocols and standards / architecture and paradigms / context and memory / tools and execution / evaluation and observability / frameworks / easily confused terms — giving one-sentence explanations and chapter pointers for MCP, A2A, Agent Skills, AGENTS.md, A2UI / AG-UI, Workflow vs Agent, ReAct, Plan-and-Execute / Reflection, Multi-Agent, Agent Harness, Deep Research Agent, Context Rot, Vibe Coding / Spec-driven Development, context engineering, Prompt Caching, Agentic RAG / GraphRAG, memory frameworks, Function Calling, Computer Use / Browser Use, Code Interpreter / Sandbox, HITL, pass@k and pass^k, trajectory evaluation, LLM-as-Judge, Trace / Span and OpenTelemetry GenAI semantic conventions, Guardrails, benchmarks, LangGraph, Dify and common frameworks, and AI Agent / Agentic AI / Autonomous Agent / Agentic Commerce.
+- **Basis**: every explanation follows the finalized wording of the corresponding chapter in this repository (Chapters 4–14); details and primary sources are in the chapter entries above. Chapters 15 and 16 are not yet written, so they are marked "planned" without links.
+- **Changes**: the former sections 1.6 (use cases), 1.7 (hands-on exercises), and 1.8 (summary) are renumbered 1.7, 1.8, and 1.9; the Chinese and English Chapter 1 both gain this section and one new summary bullet; the "Core content" column for Chapter 1 in both root READMEs mentions the quick reference; no code blocks were added, so `code/` and the script count are unchanged.
+
+---
+
 ### README (overall update)
 
 - **Nature**: original rewrite + measured data
