@@ -238,7 +238,7 @@ def draft(state: State) -> dict:
 
 
 def review(state: State) -> dict:
-    # ⚠️ interrupt() 之前的所有代码，在图恢复时都会重新执行一遍（官方文档称为 "re-runs from the beginning"）
+    # ⚠️ interrupt() 之前的所有代码，在图恢复时都会重新执行一遍（官方文档："the node re-runs from the beginning on every resume"）
     #    所以这里不要放"发邮件""扣款"这类不能重复的副作用
     print("  [review] 进入节点（首次执行 + 每次恢复都会打印这一行）")
     decision = interrupt({"question": "是否批准这份草稿？", "draft": state["messages"][-1].content})
@@ -289,7 +289,7 @@ if __name__ == "__main__":
 恢复后状态是否还在中断： False
 ```
 
-注意 `[review] 进入节点` 这行**打印了两次**：第一次是真进入节点，第二次是恢复时节点**从头重跑**。这是 `interrupt()` 的官方规则（官方文档原话："The graph resumes from the start of the node, re-executing all logic"），也是它和"线程挂起"最大的区别。由此有四条纪律：
+注意 `[review] 进入节点` 这行**打印了两次**：第一次是真进入节点，第二次是恢复时节点**从头重跑**。这是 `interrupt()` 的官方规则（官方文档原话："the runtime restarts the entire node from the beginning—it does not resume from the exact line where interrupt was called"），也是它和"线程挂起"最大的区别。由此有四条纪律：
 
 1. **必须带 checkpointer**。不带时第一次 `invoke` 也能停下并返回 `__interrupt__`，但恢复时会直接报错（1.3.4 实测：`RuntimeError: Cannot use Command(resume=...) without checkpointer`）。
 2. **`interrupt()` 之前的代码会重跑**。打印了一次、发了一封邮件、扣了一笔钱——恢复时都会再来一遍。要么把副作用挪到 `interrupt()` 之后，要么保证它幂等。
@@ -384,7 +384,7 @@ if __name__ == "__main__":
 **为什么不用 `langgraph.prebuilt.create_react_agent`？** 因为在 langgraph 1.3.4 的源码里它挂着 `@deprecated` 装饰器，一调用就会发出 `LangGraphDeprecatedSinceV10` 警告（实测）：
 
 ```text
-create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0
+create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.
 ```
 
 官方[迁移指南](https://docs.langchain.com/oss/python/migrate/langgraph-v1)也指向 `langchain.agents.create_agent`。而 `ToolNode` 和 `tools_condition` 这两个零件没有被弃用，本章手搭一遍正是为了让你看得见图里到底发生了什么；以后要用高层封装，按官方文档用 `create_agent` 即可。
@@ -415,7 +415,7 @@ create_react_agent has been moved to `langchain.agents`. Please update your impo
 4. **忘了 checkpointer**。第一次 `invoke` 照样能停在中断点，但恢复时直接 `RuntimeError: Cannot use Command(resume=...) without checkpointer`（实测）。别等到"恢复不了"才发现。
 5. **不同会话共用 `thread_id`**。状态会串到别人身上；一个用户/一个任务一个 `thread_id`。
 6. **照旧文档写了 `from langgraph.prebuilt import create_react_agent`**。1.3.4 会发 `LangGraphDeprecatedSinceV10` 警告，新代码请按官方迁移指南改用 `langchain.agents.create_agent`，或者像示例 3 那样用 `StateGraph` 手搭。
-7. **同步的 `invoke()` / `stream()` 传了 `step_timeout`**。1.3.4 起发 `LangGraphDeprecatedSinceV13` 警告，官方要求改用 `ainvoke()` / `astream()`，1.4 起同步路径直接报错（PR #10205）。
+7. **在图上设置了 `step_timeout` 后又调用同步的 `invoke()` / `stream()`**。1.3.4 起发 `LangGraphDeprecatedSinceV13` 警告，官方要求改用 `ainvoke()` / `astream()`，1.4 起同步路径直接报错（PR #10205）。注意 `step_timeout` 不是 `invoke()` 的参数（1.3.4 实测：直接写 `graph.invoke(..., step_timeout=5)` 既不生效也不告警），它是 `Pregel` 的构造参数、在 `StateGraph` 路线下对应编译后图对象的 `step_timeout` 属性。
 
 ---
 

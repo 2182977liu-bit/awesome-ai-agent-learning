@@ -238,7 +238,7 @@ def draft(state: State) -> dict:
 
 
 def review(state: State) -> dict:
-    # WARNING: every line before interrupt() is re-executed when the graph resumes (official docs: "re-runs from the beginning")
+    # WARNING: every line before interrupt() is re-executed when the graph resumes (official docs: "the node re-runs from the beginning on every resume")
     #          so do not put non-repeatable side effects (send an email, charge a card) here
     print("  [review] entering node (printed on the first run and on every resume)")
     decision = interrupt({"question": "Approve this draft?", "draft": state["messages"][-1].content})
@@ -289,7 +289,7 @@ Log after resume: ['draft ran once', 'review received: approved for release']
 Still interrupted after resume: False
 ```
 
-Notice that `[review] entering node` was **printed twice**: once when really entering the node, and once when the node **re-runs from the start** on resume. This is the official rule for `interrupt()` (official docs: "The graph resumes from the start of the node, re-executing all logic"), and it is the biggest difference from "suspending a thread". Four rules follow:
+Notice that `[review] entering node` was **printed twice**: once when really entering the node, and once when the node **re-runs from the start** on resume. This is the official rule for `interrupt()` (official docs: "the runtime restarts the entire node from the beginning—it does not resume from the exact line where interrupt was called"), and it is the biggest difference from "suspending a thread". Four rules follow:
 
 1. **A checkpointer is mandatory.** Without one, the first `invoke` still stops and returns `__interrupt__`, but resuming raises an error (measured on 1.3.4: `RuntimeError: Cannot use Command(resume=...) without checkpointer`).
 2. **Code before `interrupt()` re-runs.** A line printed, an email sent, a card charged — all happen again on resume. Move side effects after `interrupt()`, or make them idempotent.
@@ -384,7 +384,7 @@ Check three things before running: `langgraph` and `langchain-openai` are instal
 **Why not `langgraph.prebuilt.create_react_agent`?** Because in the langgraph 1.3.4 source it is decorated with `@deprecated`, so calling it emits a `LangGraphDeprecatedSinceV10` warning (measured):
 
 ```text
-create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0
+create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.
 ```
 
 The official [migration guide](https://docs.langchain.com/oss/python/migrate/langgraph-v1) also points to `langchain.agents.create_agent`. The building blocks `ToolNode` and `tools_condition` are not deprecated, and hand-building once here is exactly so you can see what happens inside the graph; later, when you want the high-level wrapper, use `create_agent` per the official docs.
@@ -415,7 +415,7 @@ As for the older **v3 event stream** (`stream_events(version="v3")`): since 1.3.
 4. **Forgetting the checkpointer.** The first `invoke` still stops at the interrupt, but resuming raises `RuntimeError: Cannot use Command(resume=...) without checkpointer` (measured). Do not wait until "it cannot resume" to find out.
 5. **Sharing one `thread_id` across sessions.** State leaks from one user to another; one `thread_id` per user/task.
 6. **Following old docs and writing `from langgraph.prebuilt import create_react_agent`.** In 1.3.4 it emits a `LangGraphDeprecatedSinceV10` warning; for new code, follow the official migration guide to `langchain.agents.create_agent`, or hand-build the graph as in Example 3.
-7. **Passing `step_timeout` to synchronous `invoke()` / `stream()`.** Since 1.3.4 it emits a `LangGraphDeprecatedSinceV13` warning; the official guidance is to use `ainvoke()` / `astream()`, and from 1.4 the sync path will raise (PR #10205).
+7. **Setting `step_timeout` on the graph and then calling synchronous `invoke()` / `stream()`.** Since 1.3.4 it emits a `LangGraphDeprecatedSinceV13` warning; the official guidance is to use `ainvoke()` / `astream()`, and from 1.4 the sync path will raise (PR #10205). Note that `step_timeout` is not an argument of `invoke()` (measured on 1.3.4: writing `graph.invoke(..., step_timeout=5)` directly has no effect and emits no warning); it is a `Pregel` constructor argument, which on the `StateGraph` path corresponds to the compiled graph object's `step_timeout` attribute.
 
 ---
 

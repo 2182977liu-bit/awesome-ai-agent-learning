@@ -21,7 +21,7 @@ def draft(state: State) -> dict:
 
 
 def review(state: State) -> dict:
-    # ⚠️ interrupt() 之前的所有代码，在图恢复时都会重新执行一遍（官方文档称为 "re-runs from the beginning"）
+    # ⚠️ interrupt() 之前的所有代码，在图恢复时都会重新执行一遍（官方文档："the node re-runs from the beginning on every resume"）
     #    所以这里不要放"发邮件""扣款"这类不能重复的副作用
     print("  [review] 进入节点（首次执行 + 每次恢复都会打印这一行）")
     decision = interrupt({"question": "是否批准这份草稿？", "draft": state["messages"][-1].content})

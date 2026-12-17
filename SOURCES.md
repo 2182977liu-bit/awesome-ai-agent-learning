@@ -153,6 +153,11 @@
   - 示例 3 把 `ChatOpenAI` 替换为脚本化假模型后跑通同一张图的 `agent → tools → agent` 流程（得到"历史消息条数：4"）；**未用真实模型联网调用**，正文已如实标注；
   - 其余经实测确认并写入正文的 API 行为：`invoke()` / `stream()` 的 `version` 默认值为 `"v1"`；`version="v2"` 下 `invoke` 返回 `GraphOutput`（含 `.value` / `.interrupts`），`stream(stream_mode="updates")` 的块为 `{"type", "ns", "data"}`；同一超步两个节点写同一个无 reducer 的 key 抛 `InvalidUpdateError`；无 checkpointer 时 `Command(resume=...)` 抛 `RuntimeError: Cannot use Command(resume=...) without checkpointer`；`MemorySaver is InMemorySaver` 为 `True`；调用 `create_react_agent` 发出 `LangGraphDeprecatedSinceV10` 警告；`add_messages` 之后消息是对象而非字典（`TypeError: 'AIMessage' object is not subscriptable`）。
 - **改动说明**：本章为路线图中标记 ⏳ 的第14章首次成稿；同步把 `tools/check_repo.py` 的 `PLANNED_DIRS` 移除 `14-langgraph`、根 README 中英文第14章状态改为 ✅、`tools/code_manifest.json` 登记 3 个代码块并重新生成 `code/ch14_langgraph/`、`requirements.txt` 与 `code/README*.md` 增加第14章依赖与运行说明、根 README 统计数字更新为 14 章 / 44 个脚本 / 160 个代码块。
+- **2026-12-17 纠错审查修正**（依据官方 Interrupts 页面原文、langgraph 1.3.4 源码 `langgraph/pregel/main.py` 及在 Python 3.12.11 + langgraph 1.3.4 上的复跑）：
+  1. 原文把一句"官方文档原话"写作 "The graph resumes from the start of the node, re-executing all logic"，官方 Interrupts 页面并无此句；改为原文实际措辞 "the runtime restarts the entire node from the beginning—it does not resume from the exact line where interrupt was called"，示例 2 注释里的 "re-runs from the beginning" 也按原文补全为 "the node re-runs from the beginning on every resume"。
+  2. `create_react_agent` 弃用警告代码块此前截断了末尾，按实测补全为 "…Deprecated in LangGraph V1.0 to be removed in V2.0."。
+  3. 踩坑第 7 条原写"同步的 `invoke()` / `stream()` 传了 `step_timeout`"；实测 1.3.4 中 `invoke(..., step_timeout=5)` 会被忽略且不告警，`step_timeout` 是 `Pregel` 构造参数、`StateGraph` 路线下是编译后图对象的属性（设置该属性后调用同步 `invoke()` / `stream()` 才发出 `LangGraphDeprecatedSinceV13` 警告），中英正文已改正。
+  - 其余复核通过：第14章外链全部 HTTP 200；PyPI 1.3.4 / `requires_python >=3.11` / 依赖版本、Releases 发布时间、PR #10205 原文、Persistence 与 Graph API 引文均与一手来源一致；在全新 venv 复跑示例 1、示例 2 输出与正文逐行一致，示例 3 假模型流程与正文其余 API 行为断言均复现。
 
 ---
 
