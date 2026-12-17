@@ -52,6 +52,10 @@
     { "doc": "docs/13-agent-evals/README.md", "block": 1, "out": "code/ch13_evals/trajectory_checks.py" },
     { "doc": "docs/13-agent-evals/README.md", "block": 2, "out": "code/ch13_evals/llm_judge.py" },
     { "doc": "docs/13-agent-evals/README.md", "block": 3, "out": "code/ch13_evals/sanity_check.py" },
-    { "doc": "docs/13-agent-evals/README.md", "block": 4, "out": "code/ch13_evals/tracing_min.py" }
+    { "doc": "docs/13-agent-evals/README.md", "block": 4, "out": "code/ch13_evals/tracing_min.py" },
+
+    { "doc": "docs/14-langgraph/README.md", "block": 1, "out": "code/ch14_langgraph/01_min_graph.py" },
+    { "doc": "docs/14-langgraph/README.md", "block": 2, "out": "code/ch14_langgraph/02_checkpoint_interrupt.py" },
+    { "doc": "docs/14-langgraph/README.md", "block": 3, "out": "code/ch14_langgraph/03_react_graph.py" }
   ]
 }

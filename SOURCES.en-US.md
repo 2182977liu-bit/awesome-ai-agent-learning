@@ -131,6 +131,31 @@ This file explains, chapter by chapter: **which chapter is translated/integrated
 
 ---
 
+### Chapter 14: LangGraph in Practice (added 2026-12-17)
+
+- **Path**: `docs/14-langgraph/README.md` (English edition: `docs/14-langgraph/README.en-US.md`)
+- **Nature**: original writing + first-hand source verification + actual runtime verification (not a translation)
+- **Sources**:
+
+| Source | License / Nature | Used for |
+|------|----------|---------------|
+| [LangGraph docs: Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) | Official docs | Definitions of State / Node / Edge / Reducer; super-steps and Pregel-style message passing; parallel nodes share one super-step |
+| [LangGraph docs: Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | Official docs | Checkpointer, `thread_id`; `MemorySaver` / `InMemorySaver` are RAM-only and lost on restart; `PostgresSaver` / `SqliteSaver` in production |
+| [LangGraph docs: Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | Official docs | `interrupt()` / `Command(resume=...)`; node re-runs from the start on resume; `GraphOutput`, stream parts with `type`/`ns`/`data`, and the `interrupts` field on values parts under `version="v2"` |
+| [LangGraph Releases](https://github.com/langchain-ai/langgraph/releases) · [PyPI: langgraph](https://pypi.org/project/langgraph/) | Official release records + package metadata (measured 2026-12-17) | 1.3.4 (2026-12-16) is the latest; `requires_python >=3.11`; depends on `langchain-core>=1.4.7`, `langgraph-checkpoint>=4.4.1`, `langgraph-prebuilt>=1.1.3`, `langgraph-sdk>=0.4.16` |
+| [LangGraph PR #10205](https://github.com/langchain-ai/langgraph/pull/10205) | Official PR text | 1.3.4 deprecates `step_timeout` on synchronous `invoke()` / `stream()` (emits a `LangGraphDeprecatedSinceV13` warning pointing to `ainvoke()` / `astream()`; the sync path will raise from 1.4) |
+| [LangGraph migration guide: Migrating from LangGraph v0](https://docs.langchain.com/oss/python/migrate/langgraph-v1) | Official docs | `prebuilt.create_react_agent` is deprecated; officially points to `langchain.agents.create_agent` |
+| [PyPI: langgraph-checkpoint-sqlite](https://pypi.org/project/langgraph-checkpoint-sqlite/) · [langgraph-checkpoint-postgres](https://pypi.org/project/langgraph-checkpoint-postgres/) | Package metadata (measured 2026-12-17) | Names and versions of the standalone persistent checkpointer packages (3.2.0 / 3.3.0, both `requires_python >=3.11`) |
+
+- **Original parts**: all explanations and tables (the "when to use LangGraph" comparison table, super-steps and parallel conflicts, the four-concept breakdown); the three example scripts (`01_min_graph.py`, `02_checkpoint_interrupt.py`, `03_react_graph.py`); the "expected output" in each section; the 7 pitfall notes; the three exercises; the summary table.
+- **Runtime verification log (2026-12-17, Python 3.12.11 + langgraph 1.3.4 + langchain-openai 1.8.10)**:
+  - Examples 1 and 2 were actually run in a temporary virtual environment with langgraph 1.3.4 installed; the "expected output" in the text matches the real output line by line (in Example 2, the `[review] entering node` line prints twice — the evidence that the node re-runs from the start on resume);
+  - Example 3 ran the same graph's `agent → tools → agent` flow with `ChatOpenAI` replaced by a scripted fake model (ending with "Number of messages in history: 4"); **no real network call to a model was made**, as stated in the text;
+  - Other API behaviors measured and written into the text: `invoke()` / `stream()` default `version` to `"v1"`; under `version="v2"`, `invoke` returns a `GraphOutput` (with `.value` / `.interrupts`) and `stream(stream_mode="updates")` chunks are `{"type", "ns", "data"}`; two parallel nodes in the same super-step writing the same key without a reducer raise `InvalidUpdateError`; without a checkpointer, `Command(resume=...)` raises `RuntimeError: Cannot use Command(resume=...) without checkpointer`; `MemorySaver is InMemorySaver` is `True`; calling `create_react_agent` emits a `LangGraphDeprecatedSinceV10` warning; after `add_messages`, messages are objects rather than dicts (`TypeError: 'AIMessage' object is not subscriptable`).
+- **Changes**: this is the first full draft of Chapter 14, previously marked ⏳ on the roadmap; `14-langgraph` was removed from `PLANNED_DIRS` in `tools/check_repo.py`; the Chapter 14 status in the Chinese and English root READMEs was changed to ✅; 3 code blocks were registered in `tools/code_manifest.json` and `code/ch14_langgraph/` was regenerated; `requirements.txt` and `code/README*.md` gained Chapter 14 dependencies and run notes; the root README counts were updated to 14 chapters / 44 scripts / 160 code blocks.
+
+---
+
 ### Chapter 1, Section 1.5: The History of Agents (partial update)
 
 - **Path**: `docs/01-what-is-agent/README.md`
@@ -160,6 +185,8 @@ The following chapters are **entirely original**; this update did not change the
 - Chapter 7: Teaching Agents to Plan
 - Chapter 8: Agent Behavior Engineering
 
+Chapter 14 (added 2026-12-17) is an original chapter, not a translation; its sources and verification log are above.
+
 ---
 
 ## 4. License and Attribution
@@ -173,5 +200,6 @@ The following chapters are **entirely original**; this update did not change the
 ## 5. Timeliness Statement
 
 - Verification date for this update: **2026-11-23**.
+- Verification and runtime date for Chapter 14 (LangGraph in Practice): **2026-12-17**.
 - Protocol versions, repository status, and product retirement plans may all change. For version numbers and status in the text, refer to the corresponding official pages.
 - We recommend that readers use [the script in Chapter 11, section 11.5](docs/11-frameworks-2026/README.en-US.md) to check repository activity themselves, rather than relying on snapshot numbers in any tutorial (including this project).

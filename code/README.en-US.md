@@ -55,6 +55,7 @@ If you are studying only one chapter, install just its dependencies:
 | Chapter 11 | None (standard library only; optionally `GITHUB_TOKEN` to raise the API rate limit) |
 | Chapter 12 | `requests` |
 | Chapter 13 | `openai`, `opentelemetry-api`, `opentelemetry-sdk` |
+| Chapter 14 | `langgraph` (examples 1 and 2 need only this; example 3 also needs `langchain-openai`) |
 
 ## Directory to Chapter Mapping
 
@@ -72,12 +73,19 @@ If you are studying only one chapter, install just its dependencies:
 | `ch11_frameworks/` | [Chapter 11](../docs/11-frameworks-2026/README.en-US.md) | The framework activity check script |
 | `ch12_a2a/` | [Chapter 12](../docs/12-multi-agent-a2a/README.en-US.md) | A minimal A2A client |
 | `ch13_evals/` | [Chapter 13](../docs/13-agent-evals/README.en-US.md) | Stability metrics, trajectory checks, judge, self-check, instrumentation |
+| `ch14_langgraph/` | [Chapter 14](../docs/14-langgraph/README.en-US.md) | A minimal graph, persistence and interrupt, a hand-built ReAct graph |
 
 > Note: the scripts in this directory are generated from the **Chinese** documents, so the comments and prompt strings inside them are in Chinese. The English documents carry the same code with comments and prompts translated to English.
 
 ## A Few Examples That Run Without a Key
 
 ```bash
+# Minimal LangGraph graph (pure computation, no network)
+python code/ch14_langgraph/01_min_graph.py
+
+# Persistence and interrupt human-in-the-loop (no network, no API key needed)
+python code/ch14_langgraph/02_checkpoint_interrupt.py
+
 # Stability metrics: pass@k and pass^k (pure computation, no network)
 python code/ch13_evals/pass_metrics.py
 

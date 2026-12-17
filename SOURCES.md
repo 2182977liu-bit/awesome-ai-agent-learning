@@ -131,6 +131,31 @@
 
 ---
 
+### 第14章：LangGraph 实战（2026-12-17 新增）
+
+- **路径**：`docs/14-langgraph/README.md`（英文版 `docs/14-langgraph/README.en-US.md`）
+- **性质**：原创写作 + 一手来源核对 + 实际运行验证（不是转译）
+- **来源**：
+
+| 来源 | 许可/性质 | 本章用到的内容 |
+|------|----------|---------------|
+| [LangGraph 文档：Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) | 官方文档 | State / Node / Edge / Reducer 定义；超步（super-step）与 Pregel 风格消息传递；并行节点共享一个超步 |
+| [LangGraph 文档：Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | 官方文档 | checkpointer、`thread_id`；`MemorySaver` / `InMemorySaver` 只存内存、重启即丢；生产用 `PostgresSaver` / `SqliteSaver` |
+| [LangGraph 文档：Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | 官方文档 | `interrupt()` / `Command(resume=...)`；恢复时节点从头重跑；`version="v2"` 下的 `GraphOutput`、流式块的 `type`/`ns`/`data` 与 values 块的 `interrupts` 字段 |
+| [LangGraph Releases](https://github.com/langchain-ai/langgraph/releases) · [PyPI：langgraph](https://pypi.org/project/langgraph/) | 官方发布记录 + 包元数据（2026-12-17 实测） | 1.3.4（2026-12-16）为当前最新；`requires_python >=3.11`；依赖 `langchain-core>=1.4.7`、`langgraph-checkpoint>=4.4.1`、`langgraph-prebuilt>=1.1.3`、`langgraph-sdk>=0.4.16` |
+| [LangGraph PR #10205](https://github.com/langchain-ai/langgraph/pull/10205) | 官方 PR 原文 | 1.3.4 弃用同步路径 `invoke()` / `stream()` 的 `step_timeout`（发 `LangGraphDeprecatedSinceV13` 警告、指向 `ainvoke()` / `astream()`，1.4 起同步路径直接报错） |
+| [LangGraph 迁移指南：Migrating from LangGraph v0](https://docs.langchain.com/oss/python/migrate/langgraph-v1) | 官方文档 | `prebuilt.create_react_agent` 已弃用，官方指向 `langchain.agents.create_agent` |
+| [PyPI：langgraph-checkpoint-sqlite](https://pypi.org/project/langgraph-checkpoint-sqlite/) · [langgraph-checkpoint-postgres](https://pypi.org/project/langgraph-checkpoint-postgres/) | 包元数据（2026-12-17 实测） | 持久化 checkpointer 的独立包名与版本（3.2.0 / 3.3.0，均 `requires_python >=3.11`） |
+
+- **原创部分**：全部讲解与表格（"什么时候该用 LangGraph"对照表、超步与并行冲突、四个概念拆解）；三个示例脚本（`01_min_graph.py`、`02_checkpoint_interrupt.py`、`03_react_graph.py`）；各节"预期输出"；7 条踩坑记录；三道练习；小结表。
+- **运行时验证记录（2026-12-17，Python 3.12.11 + langgraph 1.3.4 + langchain-openai 1.8.10）**：
+  - 示例 1、示例 2 在安装了 langgraph 1.3.4 的临时虚拟环境中实际运行，正文"预期输出"与真实输出逐行一致（示例 2 中 `[review] 进入节点` 打印两次，正是"恢复时节点从头重跑"的证据）；
+  - 示例 3 把 `ChatOpenAI` 替换为脚本化假模型后跑通同一张图的 `agent → tools → agent` 流程（得到"历史消息条数：4"）；**未用真实模型联网调用**，正文已如实标注；
+  - 其余经实测确认并写入正文的 API 行为：`invoke()` / `stream()` 的 `version` 默认值为 `"v1"`；`version="v2"` 下 `invoke` 返回 `GraphOutput`（含 `.value` / `.interrupts`），`stream(stream_mode="updates")` 的块为 `{"type", "ns", "data"}`；同一超步两个节点写同一个无 reducer 的 key 抛 `InvalidUpdateError`；无 checkpointer 时 `Command(resume=...)` 抛 `RuntimeError: Cannot use Command(resume=...) without checkpointer`；`MemorySaver is InMemorySaver` 为 `True`；调用 `create_react_agent` 发出 `LangGraphDeprecatedSinceV10` 警告；`add_messages` 之后消息是对象而非字典（`TypeError: 'AIMessage' object is not subscriptable`）。
+- **改动说明**：本章为路线图中标记 ⏳ 的第14章首次成稿；同步把 `tools/check_repo.py` 的 `PLANNED_DIRS` 移除 `14-langgraph`、根 README 中英文第14章状态改为 ✅、`tools/code_manifest.json` 登记 3 个代码块并重新生成 `code/ch14_langgraph/`、`requirements.txt` 与 `code/README*.md` 增加第14章依赖与运行说明、根 README 统计数字更新为 14 章 / 44 个脚本 / 160 个代码块。
+
+---
+
 ### 第1章 1.5 节：Agent 发展历程（局部更新）
 
 - **路径**：`docs/01-what-is-agent/README.md`
@@ -160,6 +185,8 @@
 - 第7章 让 Agent 学会规划
 - 第8章 Agent 行为工程
 
+第14章（2026-12-17 新增）为原创章节，不属于转译；其来源与验证记录见上文。
+
 ---
 
 ## 四、许可与署名
@@ -173,5 +200,6 @@
 ## 五、时效性声明
 
 - 本次更新的核查日期：**2026-11-23**。
+- 第14章（LangGraph 实战）的核查与实测日期：**2026-12-17**。
 - 协议版本、仓库状态、产品退役计划均可能变化。正文中的版本号与状态请以对应官方页面为准。
 - 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。

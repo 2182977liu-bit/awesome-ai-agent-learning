@@ -55,6 +55,7 @@ pip install -r requirements.txt
 | 第11章 | 无（只用标准库；可选 `GITHUB_TOKEN` 提高 API 限额） |
 | 第12章 | `requests` |
 | 第13章 | `openai`、`opentelemetry-api`、`opentelemetry-sdk` |
+| 第14章 | `langgraph`（示例 1、2 只需它；示例 3 另需 `langchain-openai`） |
 
 ## 目录与章节对照
 
@@ -72,10 +73,17 @@ pip install -r requirements.txt
 | `ch11_frameworks/` | [第11章](../docs/11-frameworks-2026/README.md) | 框架活跃度核查脚本 |
 | `ch12_a2a/` | [第12章](../docs/12-multi-agent-a2a/README.md) | 最小 A2A 客户端 |
 | `ch13_evals/` | [第13章](../docs/13-agent-evals/README.md) | 稳定性指标、轨迹检查、裁判、自检、埋点 |
+| `ch14_langgraph/` | [第14章](../docs/14-langgraph/README.md) | 最小图、持久化与 interrupt、手搭 ReAct 图 |
 
 ## 几个可以直接跑、不需要密钥的例子
 
 ```bash
+# 最小 LangGraph 图（纯计算，无需联网）
+python code/ch14_langgraph/01_min_graph.py
+
+# 持久化与 interrupt 人机协作（无需联网，也不需要 API Key）
+python code/ch14_langgraph/02_checkpoint_interrupt.py
+
 # 稳定性指标：pass@k 与 pass^k（纯计算，无需联网）
 python code/ch13_evals/pass_metrics.py
 
