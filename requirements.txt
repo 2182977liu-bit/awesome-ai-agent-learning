@@ -29,7 +29,7 @@ langchain-openai>=1.8.0
 
 # ---------- 第13章：评估与可观测性 ----------
 opentelemetry-api>=1.27.0
-opentelemetry-sdk>=1.27.0
+opentelemetry-sdk>=1.46.1
 # 精确计算 token 时可选安装（教程内为减少依赖使用了估算函数）
 # tiktoken
 
