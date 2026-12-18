@@ -443,6 +443,16 @@ Use chain-of-thought prompting to have the LLM solve a complex word problem. Com
 > **Tip**: the more complex the problem, the clearer the advantage of chain of thought. Try this one:
 > "Hua has 15 apples. He gives Ming one third of the total, then gives Hong half of what is left, and finally buys 4 more. How many apples does Hua have now?"
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Change only the system message and keep the user question identical, so the three personas are comparable.
+- **Ex2**: Keep the example label set identical to the target categories; end with "output only the category name" so the result is parseable.
+- **Ex3**: Run once without chain-of-thought as a control; then check whether the intermediate quantities (1/3, half of the remainder) are computed correctly.
+
+</details>
+
+
 ---
 
 ## 2.8 Pitfall Records

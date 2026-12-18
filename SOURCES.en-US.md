@@ -332,6 +332,19 @@ This file explains, chapter by chapter: **which chapter is translated/integrated
 
 ---
 
+### Five deep optimizations (2026-12-18)
+
+- **Nature**: engineering and pedagogical-structure improvements; no new knowledge introduced. All new statements are grounded in this repository's own code tests or official-rendering calibration.
+- **Changes and verification**:
+  1. **CI actually runs key-free offline examples**: added `tools/offline_examples.json` (17 whitelist entries) and `tools/run_offline_examples.py` (standard library only: isolated temp directories, explicit removal of `API_KEY`/`BASE_URL`/`MODEL`, 90-second timeout); `check.yml` gained a run step. All 17 examples were actually run on local Python 3.12.11; `ch13_evals/tracing_min.py` was excluded because it depends on opentelemetry, and `ch19_skills/01_skill_check.py` runs with a minimal compliant skill fixture passed as an argument.
+  2. **Pitfall records completed**: Chapters 1, 3, 6, 7, 8, 17 gained pitfall records (both languages); summary section numbers shifted accordingly (1.9→1.10, 3.8→3.9, 6.10→6.11, 7.5→7.6, 8.10→8.11, 17.10→17.11); no cross-references to those numbers exist anywhere in the repo. The docstring of Chapter 6's `execute_python_code` previously claimed "safely execute" while the implementation is `subprocess.run` + a 30-second timeout with no isolation; corrected to an honest description in the code, body text, and pitfall record; `code/` regenerated from the documents.
+  3. **In-page TOCs and anchor checking**: collapsible TOCs added to the tops of Chapters 4–8 in both languages (98 entries total); `doc_utils.py` gained `heading_slug` / `heading_anchors` and `check_repo.py` gained `check_anchors`. Slug rules were calibrated heading-by-heading against the official GitHub `/markdown` rendering API across all 1,191 headings in the repo (the initial 8 mismatches were all circled digits ①–④; after the fix, everything matches).
+  4. **Exercise approach hints**: collapsible hints added at the end of the exercise sections in all 19 chapters (56 per language), giving direction without full solutions; written against each chapter's own text and code.
+  5. **Repository metadata**: added `.github/dependabot.yml` (weekly pip and github-actions checks); GitHub topics expanded from 12 to 20 (added mcp, model-context-protocol, a2a, agent-skills, context-engineering, langgraph, dify, python); description refreshed to mention "19 bilingual chapters, CI actually runs examples"; discussions were already enabled and unchanged.
+- **Verification**: `python3 tools/check_repo.py` passed all checks (517 internal links, 105 in-page anchors, 186 code blocks, 57 scripts); `python3 tools/run_offline_examples.py` passed 17/17; `compileall` passed.
+
+---
+
 ## 3. Parts Not Translated
 
 The following chapters are **entirely original**; this update did not change their technical content (only navigation links were fixed):

@@ -433,6 +433,16 @@ python3 01_skill_check.py ./meeting-notes-cleaner
 2. 按 19.5 节步骤实际克隆并校验女娲.skill，记录三次 `skills-ref validate` 的退出码与输出；再比较 `SKILL.md` 与 `README.md` 里关于示例数量的说法。
 3. 把第17章的“研究助手”流程写成一个 `research-brief` Skill：要求先检索证据、没证据就说不知道、每个关键句带 `[chunk_id]`、引用不合格就重写一次；写完后先在 3 个问题和 1 个无答案问题上测试。
 
+<details>
+<summary>💡 卡住了？点开看思路提示（不含完整答案）</summary>
+
+- **练习1**：正则检查三张表的表头与“负责人：xxx”格式；在 SKILL.md 里写明“输出前运行 scripts/check_output.py，失败就重写”。
+- **练习2**：记录退出码：nuwa-skill 目录名不匹配 → 1，改名后 → 0；README 写 13+1，examples/ 实际 15 个子目录。
+- **练习3**：把四条要求写成 SKILL.md 的显式步骤；用 3 个可答 + 1 个无答案问题测试，后者应当说“不知道”。
+
+</details>
+
+
 ---
 
 ## 19.10 小结

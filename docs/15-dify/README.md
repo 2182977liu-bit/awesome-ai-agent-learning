@@ -474,6 +474,16 @@ GitHub API 把 Dify 的许可证识别为 `Other` / `NOASSERTION`，不是没写
 2. 两边用什么接口连接：Dify Service API、MCP Server，还是 A2A External Agent？各自需要什么凭据？
 3. 如果要对外做多租户 SaaS，许可证上需要做什么准备？
 
+<details>
+<summary>💡 卡住了？点开看思路提示（不含完整答案）</summary>
+
+- **练习1**：记得点“发布”，否则 API 调到的是草稿；API Key 在应用“访问 API”页创建，不是全局设置。
+- **练习2**：SSE 事件以 data: 行分隔；业务失败时 HTTP 仍可能是 200，要看 status 字段而不是状态码。
+- **练习3**：检索/分类放 Dify，鉴权/重试/测试写代码；用 Service API 或 MCP 连接；多租户 SaaS 先核对修改版 Apache 2.0 的附加条件（15.8）。
+
+</details>
+
+
 ---
 
 ## 15.11 小结

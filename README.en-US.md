@@ -113,7 +113,7 @@ Every chapter follows a consistent teaching structure:
 - **Concept explanation**: core concepts in plain language with diagrams, no jargon overload
 - **Complete code**: runnable Python code for every step, with detailed Chinese comments
 - **Execution demo**: the run process and expected output
-- **Hands-on exercises**: graded exercises at the end of each chapter
+- **Hands-on exercises**: graded exercises at the end of each chapter, with collapsible approach hints (no full solutions)
 - **Pitfall records**: common errors and how to troubleshoot them
 - **Source statement** (translated chapters): primary sources and their usage listed at the top
 
@@ -169,6 +169,7 @@ python code/ch17_capstone/01_research_core.py # capstone offline baseline, stand
 
 # Self-check after editing docs (no dependencies required)
 python tools/check_repo.py
+python tools/run_offline_examples.py   # actually run the key-free offline examples (also dependency-free)
 ```
 
 ## Five Things You Must Know in 2026
@@ -261,7 +262,7 @@ No. Chapters 1–8 cover principles and hand-written implementations, which have
 
 Two layers, stated plainly:
 
-- **What is mechanically guaranteed**: CI compiles every documentation code block (186 in total across Chinese and English) and all 57 scripts under `code/`, and verifies doc-code sync, internal links, and configuration conventions. It runs on every push and PR.
+- **What is mechanically guaranteed**: CI compiles every documentation code block (186 in total across Chinese and English) and all 57 scripts under `code/`, verifies doc-code sync, internal links and in-page anchors, and configuration conventions, and **actually runs the 17 key-free offline examples in the whitelist** (isolated temp directories, no keys, no network). It runs on every push and PR.
 - **What is not mechanically guaranteed**: CI does **not** actually call LLM APIs or start services to execute these scripts (that would require keys and external services). So "runs on your machine on the first try" still needs your own verification.
 
 If something fails to run, please open an Issue with the chapter, the error, and your environment — we will never claim "verified" for something unverified. Configuration conventions are in [code/README.en-US.md](code/README.en-US.md).
@@ -302,6 +303,7 @@ python tools/check_repo.py
 
 | Date | Content |
 |------|------|
+| 2026-12-18 | **Five deep optimizations**: (1) CI now actually runs key-free offline examples (`tools/offline_examples.json` whitelist of 17, isolated temp dirs, no keys, no network, all verified locally); (2) pitfall records added to Chapters 1, 3, 6, 7, 8, 17 (both languages), and the overstated "safely execute" wording of the Chapter 6 code executor corrected (subprocess + timeout is not a sandbox); (3) collapsible in-page TOCs added to Chapters 4–8 (both languages) and in-page anchor checking added to `check_repo` (slug rules calibrated against the official GitHub rendering API on 1,191 headings); (4) collapsible approach hints added to exercises in all 19 chapters (both languages, 56 hints per language, no full solutions); (5) weekly dependabot added, repo topics expanded to 20, description refreshed |
 | 2026-12-18 | **Repository-wide review and structural cleanup**: moved the early draft `.docx` into `archive/` with an archive note; added a bilingual `docs/` chapter index and a "Repository Layout" section in the root README; made the "简体中文" switcher clickable on 17 English pages (Chapters 1–14 plus SOURCES/CONTRIBUTING/code) and unified the root English switcher style; Chapter 13's "What to Learn Next" now points to the finished Chapters 14–17 with next-chapter navigation; re-checked 130 external links (excluding placeholders and dynamic badges) with no dead links found |
 | 2026-12-18 | **Completed all remaining roadmap chapters and added MCP and Agent Skills practice** (Chinese + English): Chapter 16, RAG Knowledge-Base Agents (chunker, standard-library BM25, citation-audited Q&A; Examples 1–2 actually run, Example 3 mock-tested only); Chapter 17, Capstone: Intelligent Research Assistant (offline extractive baseline, citation-audit retry loop, Hit@3/MRR evaluation; Examples 1 and 3 actually run, Example 2 mock-tested only); Chapter 18, MCP in Practice (notes server on mcp 2.3.0, stdio/Streamable HTTP clients, Function Calling loop; Examples 1–3 run with the real SDK, Example 4 with the real SDK plus a mock LLM); Chapter 19, Agent Skills in Practice (six design ideas dissected from Nuwa Skill, real `skills-ref validate` and Nuwa `quality_check.py` runs, standard-library checker); `code/` grew to 57 scripts (new `ch16_rag/`, `ch17_capstone/`, `ch18_mcp/`, `ch19_skills/`); `PLANNED_DIRS` is empty, Chapters 1–19 are all ✅; sources and verification boundaries registered in SOURCES |
 | 2026-12-18 | **Added Chapter 15, Dify and Low-Code Platforms** (Chinese + English): Workflow / Chatflow, Dify DSL and `.ifpkg` app packages, Docker Compose self-hosting, blocking and streaming calls to the Service API (2 standard-library example scripts verified with a local mock server, not against a real Dify instance), 1.21.0 features and breaking changes, the modified Apache 2.0 license boundaries, and low-code vs code-first trade-offs; new scripts under `code/ch15_dify/`; Chapter 15 marked ✅ on the roadmap; sources registered in SOURCES |

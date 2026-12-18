@@ -9,6 +9,7 @@ To change code, edit the corresponding chapter's Markdown and then run:
 ```bash
 python tools/extract_code.py   # regenerate this directory
 python tools/check_repo.py     # self-check
+python tools/run_offline_examples.py   # actually run the key-free offline examples
 ```
 
 > [简体中文](README.md) | **English** (this page)
@@ -116,6 +117,6 @@ The other examples need a valid `API_KEY`, or need dependencies/a local service 
 
 ## An Honest Note About "Runnable"
 
-- CI performs syntax compilation checks on **all documentation code blocks and every file in this directory**, and verifies that documents and code are in sync and that internal links are valid.
-- CI does **not** actually call the LLM API or start services to run these scripts — that would require keys and external dependencies.
-- So "syntactically correct, links valid, docs and code consistent" is guaranteed by a mechanism; **"runs end to end in your environment on the first try" still needs your own verification**. Please open an Issue if you find a discrepancy.
+- CI performs syntax compilation checks on **all documentation code blocks and every file in this directory**, verifies doc-code sync and internal links plus in-page anchors, and **actually runs the 17 key-free offline examples registered in `tools/offline_examples.json`** (isolated temp dirs, no keys, no network).
+- CI does **not** call LLM APIs or start external services to run the remaining scripts — that would require keys and external dependencies.
+- So "syntactically correct, links valid, docs and code consistent, offline examples runnable" is guaranteed by a mechanism; **examples needing keys/dependencies still need your own verification to run end to end in your environment**. Please open an Issue if you find a discrepancy.

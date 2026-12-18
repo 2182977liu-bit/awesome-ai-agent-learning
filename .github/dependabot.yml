@@ -1,0 +1,27 @@
+# Dependabot：每周检查一次依赖与 CI Action 的版本更新，自动提 PR。
+# 只提 PR、不自动合并；合并前 CI（check.yml）会照常跑全套自检。
+version: 2
+updates:
+  # Python 依赖（requirements.txt）
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+
+  # GitHub Actions 工作流里用到的 action 版本（checkout / setup-python 等）
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dependencies"

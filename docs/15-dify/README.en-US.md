@@ -475,6 +475,16 @@ Suppose your company wants a "customer-support ticket analysis agent" that reads
 2. Which interface connects the two sides: Dify Service API, MCP Server, or A2A External Agent? What credentials does each need?
 3. If you plan an external multi-tenant SaaS, what license preparations are needed?
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Remember to click Publish, otherwise the API hits the draft; the App API Key is created on the app's "Access API" page, not in global settings.
+- **Ex2**: SSE events are separated by data: lines; on business failure HTTP may still be 200 — read the status field, not the status code.
+- **Ex3**: Retrieval/classification in Dify; auth/retry/testing in code; connect via Service API or MCP; for multi-tenant SaaS check the additional conditions of the modified Apache 2.0 (15.8).
+
+</details>
+
+
 ---
 
 ## 15.11 Summary

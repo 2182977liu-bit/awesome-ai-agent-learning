@@ -536,6 +536,16 @@ Card 是可以被篡改的 JSON。有签名就验签，没有签名就当普通�
 
 验收标准：12.9 的客户端能完整走通"发现 → 发任务 → 补输入 → 拿产出"。
 
+<details>
+<summary>💡 卡住了？点开看思路提示（不含完整答案）</summary>
+
+- **练习1**：Card 在 /.well-known/agent-card.json；看 preferredTransport / additionalInterfaces、capabilities.streaming、skills 数组、securitySchemes。
+- **练习2**：先发一个缺必填字段的请求触发 INPUT_REQUIRED；用同一 taskId 续接；换新 taskId 等于新任务，服务端没有旧上下文。
+- **练习3**：把计划步骤映射到 Task 状态：缺参 → INPUT_REQUIRED，完成 → COMPLETED + Artifact；先跑通最小闭环再加流式。
+
+</details>
+
+
 ---
 
 ## 12.13 小结

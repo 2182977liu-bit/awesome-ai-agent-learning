@@ -9,7 +9,7 @@ import json
 
 def execute_python_code(code: str) -> str:
     """
-    安全执行 Python 代码
+    执行 Python 代码（子进程 + 30 秒超时；注意：这不是安全沙箱，见 6.10 踩坑记录）
 
     参数：
         code: Python 代码字符串

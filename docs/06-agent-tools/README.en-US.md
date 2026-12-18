@@ -7,6 +7,24 @@
 
 ---
 
+<details>
+<summary>📑 Table of contents (click to expand)</summary>
+
+- [6.1 The Essence of Tools: Function Calling Explained](#61-the-essence-of-tools-function-calling-explained)
+- [6.2 Defining Tools: JSON Schema Explained](#62-defining-tools-json-schema-explained)
+- [6.3 Built-In Tools: a Code Executor and File Operations](#63-built-in-tools-a-code-executor-and-file-operations)
+- [6.4 Custom Tools: Search and Database Queries](#64-custom-tools-search-and-database-queries)
+- [6.5 The Art of Writing Tool Descriptions](#65-the-art-of-writing-tool-descriptions)
+- [6.6 Tool Chains: Combining Several Tools](#66-tool-chains-combining-several-tools)
+- [6.7 Complete Code: the Multi-Purpose Agent](#67-complete-code-the-multi-purpose-agent)
+- [6.8 Running Demo](#68-running-demo)
+- [6.9 Hands-On Exercises](#69-hands-on-exercises)
+- [6.10 Pitfalls](#610-pitfalls)
+- [6.11 Summary](#611-summary)
+- [Next Chapter Preview](#next-chapter-preview)
+
+</details>
+
 ## 6.1 The Essence of Tools: Function Calling Explained
 
 In Chapter 4 we already used Function Calling, but the underlying principle may still be unclear. In this chapter we start from the principle and build a feature-rich "multi-purpose Agent" step by step.
@@ -190,7 +208,7 @@ JSON Schema supports these common types:
 
 ### Code Executor
 
-Letting the Agent execute Python code is a very powerful capability:
+Letting the Agent execute Python code is a very powerful — and very dangerous — capability (the implementation below only has a timeout, not a sandbox; see the pitfalls in 6.10):
 
 ```python
 # tool_code_executor.py
@@ -204,7 +222,7 @@ import json
 
 def execute_python_code(code: str) -> str:
     """
-    Safely execute Python code
+    Execute Python code (subprocess + 30s timeout; NOT a security sandbox — see the pitfalls in 6.10)
 
     Arguments:
         code: the Python code as a string
@@ -1085,9 +1103,37 @@ Add a safety sandbox to the code executor:
 
 Tip: you can use the `preexec_fn` parameter of `subprocess` to restrict the child process's permissions.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: datetime.now().isoformat(); even with no parameters, write a clear description.
+- **Ex2**: Parameters text + target_lang; without a real translation API, mock with a dictionary first — the point is schema and dispatch.
+- **Ex3**: preexec_fn can set resource limits (resource.setrlimit), but an import blacklist is not a real sandbox — see the pitfalls in 6.10; use container-level isolation in production.
+
+</details>
+
+
 ---
 
-## 6.10 Summary
+## 6.10 Pitfalls
+
+**Trap 1: Vague tool descriptions make the model pick the wrong tool or pass wrong arguments**
+
+The `description` and parameter docs are the model's only basis for deciding. Spell out "when to use it, when not to, and the argument format" — that beats adding more tools.
+
+**Trap 2: Feeding raw tool results straight back into the context**
+
+One search can return thousands of words; a few rounds eat the whole attention budget. Truncate or summarize before appending — see tool-result clearing in Chapter 10.
+
+**Trap 3: Treating "subprocess + timeout" as a security sandbox**
+
+This chapter's `execute_python_code` runs code via `subprocess.run` with only a 30-second timeout; the code still runs with the current user's permissions and can read/write files and access the network. Untrusted code needs process/container-level isolation and least privilege — see the security checklist in Chapter 18.
+
+**Trap 4: Forgetting to return results with `role="tool"`**
+
+The OpenAI-compatible format requires a paired tool message for every `tool_call_id`; omitting or deleting it errors out (same pitfall as in Chapter 10).
+
+## 6.11 Summary
 
 In this chapter we studied the Agent's tool system in depth:
 

@@ -332,6 +332,19 @@
 
 ---
 
+### 五项深度优化（2026-12-18）
+
+- **性质**：工程化与教学结构优化，不引入新知识点；所有新增表述均基于本仓库代码实测或官方渲染校准
+- **改动与验证**：
+  1. **CI 真跑免密钥离线示例**：新增 `tools/offline_examples.json`（17 个白名单条目）与 `tools/run_offline_examples.py`（标准库实现：独立临时目录、显式移除 `API_KEY`/`BASE_URL`/`MODEL`、90 秒超时），`check.yml` 新增运行步骤。17 个示例在本机 Python 3.12.11 全部实测通过；`ch13_evals/tracing_min.py` 因依赖 opentelemetry 未入选，`ch19_skills/01_skill_check.py` 用最小合规技能夹具传参运行。
+  2. **补齐踩坑记录**：第1、3、6、7、8、17章新增踩坑记录（中英），原小结节号顺延（1.9→1.10、3.8→3.9、6.10→6.11、7.5→7.6、8.10→8.11、17.10→17.11），全仓库无对这些节号的交叉引用。第6章 `execute_python_code` 的 docstring 原写“安全执行”，实际实现是 `subprocess.run` + 30 秒超时、无隔离，已改为如实表述并在正文与踩坑记录中说明；`code/` 由文档重新生成。
+  3. **页内目录与锚点校验**：第4–8章中英页首新增折叠式目录（共 98 条目录项）；`doc_utils.py` 新增 `heading_slug` / `heading_anchors`，`check_repo.py` 新增 `check_anchors`。slug 规则用 GitHub 官方 `/markdown` 渲染 API 对全仓库 1191 个标题逐一校准（初版 8 处不一致均为带圈数字①–④，修正后全部一致）。
+  4. **练习思路提示**：全部 19 章练习节末尾新增折叠式提示（中英各 56 条），只给方向不给完整答案；提示内容对照各章正文与代码写成。
+  5. **仓库元数据**：新增 `.github/dependabot.yml`（pip 与 github-actions 每周巡检）；GitHub topics 由 12 个扩至 20 个（新增 mcp、model-context-protocol、a2a、agent-skills、context-engineering、langgraph、dify、python），简介更新为含“19 章中英双语、CI 真跑示例”的表述；discussions 原已开启，未改动。
+- **验证**：`python3 tools/check_repo.py` 全部检查通过（内部链接 517、页内锚点 105、代码块 186、脚本 57）；`python3 tools/run_offline_examples.py` 17/17 通过；`compileall` 通过。
+
+---
+
 ## 三、未采用转译的部分
 
 以下章节为**完全原创**，本次更新未改动其技术内容（仅修正导航链接）：

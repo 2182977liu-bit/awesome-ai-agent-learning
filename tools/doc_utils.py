@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,3 +44,40 @@ def block_for_entry(entry: dict) -> str:
 def normalized(code: str) -> str:
     """统一成文件落盘的形式：去掉行尾空白，末尾保留一个换行。"""
     return "\n".join(line.rstrip() for line in code.strip("\n").splitlines()) + "\n"
+
+
+def heading_slug(text: str) -> str:
+    """GitHub 标题锚点规则的近似实现。
+
+    2026-12-18 用 GitHub 官方 /markdown 渲染 API 对全仓库 1191 个标题逐一校准过：
+    小写；保留字母、数字（Nd/Nl）、组合标记、下划线、连字符与空格；
+    移除其余标点与符号（含中文标点、①②等带圈数字、² 等上标、emoji）；
+    空格转连字符（连续空格会产生连续连字符，不合并）。
+    重复标题的 -1/-2 后缀由调用方按出现顺序追加。
+    """
+    text = text.strip().lower()
+    out = []
+    for ch in text:
+        if ch in ("-", " ", "_"):
+            out.append(ch)
+            continue
+        cat = unicodedata.category(ch)
+        if cat[0] in ("L", "M") or cat in ("Nd", "Nl", "Pc"):
+            out.append(ch)
+    return "".join(out).replace(" ", "-")
+
+
+def heading_anchors(prose: str) -> list[tuple[int, str, str]]:
+    """按出现顺序返回 (标题级别, 标题文本, 锚点)；重复标题自动加 -1/-2 后缀。
+
+    传入的应是 prose_only() 去掉代码块后的文本，避免把代码里的 # 注释当标题。
+    """
+    seen: dict[str, int] = {}
+    result: list[tuple[int, str, str]] = []
+    for m in re.finditer(r"^(#{1,6})\s+(.+?)\s*$", prose, re.M):
+        level, text = len(m.group(1)), m.group(2)
+        slug = heading_slug(text)
+        n = seen.get(slug, 0)
+        seen[slug] = n + 1
+        result.append((level, text, slug + (f"-{n}" if n else "")))
+    return result

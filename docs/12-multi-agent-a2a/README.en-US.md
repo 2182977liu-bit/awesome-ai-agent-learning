@@ -536,6 +536,16 @@ Add an A2A layer to the Plan-and-Solve Agent you wrote in Chapter 7:
 
 Acceptance criteria: the client from 12.9 can run the whole flow "discover → send task → supply input → get output".
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: The Card lives at /.well-known/agent-card.json; inspect preferredTransport / additionalInterfaces, capabilities.streaming, the skills array, and securitySchemes.
+- **Ex2**: Send a request missing a required field to trigger INPUT_REQUIRED; resume with the same taskId; a new taskId is a new task with no old context on the server.
+- **Ex3**: Map plan steps to Task states: missing input → INPUT_REQUIRED, done → COMPLETED + Artifact; get the minimal loop working before adding streaming.
+
+</details>
+
+
 ---
 
 ## 12.13 Summary

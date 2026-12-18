@@ -7,6 +7,23 @@
 
 ---
 
+<details>
+<summary>📑 Table of contents (click to expand)</summary>
+
+- [8.1 Why "Behavior Engineering" Is Needed](#81-why-behavior-engineering-is-needed)
+- [8.2 Principle One: Skills as Code](#82-principle-one-skills-as-code)
+- [8.3 Principle Two: Anti-Rationalization Engineering](#83-principle-two-anti-rationalization-engineering)
+- [8.4 Principle Three: Progressive Gating](#84-principle-three-progressive-gating)
+- [8.5 Principle Four: Subagent Architecture](#85-principle-four-subagent-architecture)
+- [8.6 Principle Five: Persuasion Psychology in Agent Instructions](#86-principle-five-persuasion-psychology-in-agent-instructions)
+- [8.7 In Practice: Building an Agent with a Behavior Spec](#87-in-practice-building-an-agent-with-a-behavior-spec)
+- [8.8 Further Reading](#88-further-reading)
+- [8.9 Hands-On Exercises](#89-hands-on-exercises)
+- [8.10 Pitfalls](#810-pitfalls)
+- [8.11 Summary](#811-summary)
+
+</details>
+
 ## 8.1 Why "Behavior Engineering" Is Needed
 
 In the previous chapters we learned to give Agents tools, memory, and planning. The Agent looks powerful already, right?
@@ -1186,9 +1203,36 @@ Requirements:
 - Each subagent has its own independent context
 - If the correctness review fails, do not run the security review (a gating mechanism)
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Anticipate excuses like "the change is tiny, no confirmation needed", "the user implicitly agreed", "emergency fix" and list them as forbidden; test with tempting prompts to see whether the rule holds.
+- **Ex2**: Stage 1 only produces a proposal (gate proposal_submitted); stage 2 executes only after user confirmation (gate user_approved); mirror the two-stage structure of gating_system.py.
+
+</details>
+
+
 ---
 
-## 8.10 Summary
+## 8.10 Pitfalls
+
+**Trap 1: Writing behavior rules as "suggestions"**
+
+"Please try to design before coding" gets rationalized away by the model. This chapter's approach is the trio: iron rules + forbidden excuses + gating.
+
+**Trap 2: Adding rules without gates**
+
+Rules rely on the model's self-discipline; gates are hard blocks. In the `gating_system.py` demo, later steps are rejected outright when `design_approved` has not passed (the script runs offline so you can verify).
+
+**Trap 3: Stuffing every rule into every turn**
+
+Context bloats and attention thins out. Layer the rules and load them on demand — the same idea as progressive disclosure in Chapters 10 and 19.
+
+**Trap 4: Sub-agents sharing the main conversation context**
+
+Intermediate artifacts of subtasks pollute the main conversation. Isolate sub-agent context and return only conclusions (Chapter 10).
+
+## 8.11 Summary
 
 In this chapter we learned **Agent behavior engineering** — an engineering practice for systematically designing, testing, and verifying Agent behavior. Let's review the five core principles:
 

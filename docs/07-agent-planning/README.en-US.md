@@ -7,6 +7,19 @@
 
 ---
 
+<details>
+<summary>📑 Table of contents (click to expand)</summary>
+
+- [7.1 Why Planning Is Needed](#71-why-planning-is-needed)
+- [7.2 The Plan-and-Solve Pattern](#72-the-plan-and-solve-pattern)
+- [7.3 Reflection](#73-reflection)
+- [7.4 Hands-On Exercises](#74-hands-on-exercises)
+- [7.5 Pitfalls](#75-pitfalls)
+- [7.6 Summary](#76-summary)
+- [Next Chapter Preview](#next-chapter-preview)
+
+</details>
+
 ## 7.1 Why Planning Is Needed
 
 > **First, pin down what "planning" means here**: this chapter is about **task decomposition and step generation** — splitting a complex goal into executable steps and deciding their order.
@@ -811,9 +824,37 @@ Tip: after each step, ask the LLM whether new steps should be added.
 
 Implement multi-round reflection: if the first reflection finds a problem and fixes it, run a second reflection to confirm the corrected answer. At most 3 rounds.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: After the plan finishes, feed "original question + final answer" to the reflection prompt; if it asks for fixes, rerun only the affected steps.
+- **Ex2**: After each step ask the LLM "are new steps needed" and insert them into the remaining plan; cap total steps to prevent unbounded growth.
+- **Ex3**: Wrap reflection in a for loop (max 3), exit early when a round finds nothing; log each round verdict for debugging.
+
+</details>
+
+
 ---
 
-## 7.5 Summary
+## 7.5 Pitfalls
+
+**Trap 1: Reflection loops without a cap**
+
+The model may keep "revising one more time" forever. This chapter's `reflection_agent` caps it with `max_rounds` / `max_reflections`; remove the cap and you get a token-burning infinite loop.
+
+**Trap 2: A fixed plan that is never replanned**
+
+Executing the old plan after intermediate results or the environment change drifts further and further. Exercise 2's dynamic replanning is the fix.
+
+**Trap 3: Treating "plan text" as "already executed"**
+
+The model saying "step 1 done" does not mean a tool was actually called. Verify the real call sequence with hard trajectory constraints (Chapter 13).
+
+**Trap 4: Reflection prompts that are too vague**
+
+"Please improve your answer" only buys rewording. Give concrete checks (are the numbers right, are constraints satisfied, do citations have sources) so reflection changes substance.
+
+## 7.6 Summary
 
 In this chapter we learned two advanced planning strategies:
 

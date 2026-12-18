@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""仓库自检：链接、代码语法、代码与文档同步、写作约定。
+"""仓库自检：链接（含页内锚点）、代码语法、代码与文档同步、写作约定。
 
 本地运行：
     python tools/check_repo.py
@@ -11,9 +11,10 @@ CI 里也跑这一个脚本。只依赖 Python 标准库，不需要安装任何
 from __future__ import annotations
 
 import ast
+import re
 import sys
 
-from doc_utils import ROOT, LINK_RE, load_manifest, prose_only, python_blocks
+from doc_utils import ROOT, LINK_RE, heading_anchors, load_manifest, prose_only, python_blocks
 from extract_code import main as extract_main
 
 # 这些章节尚未撰写，README 中的链接属于"计划"，不算断链。
@@ -48,6 +49,24 @@ def check_links(errors: list[str]) -> int:
             if any(p in target for p in PLANNED_DIRS):
                 continue
             errors.append(f"断链：{md.relative_to(ROOT)} -> {target}")
+    return checked
+
+
+def check_anchors(errors: list[str]) -> int:
+    """校验页内 #锚点 链接：标题改名后导航不会悄悄断掉。
+
+    锚点规则见 doc_utils.heading_slug（已用 GitHub 官方渲染 API 校准）。
+    """
+    checked = 0
+    for md in sorted(ROOT.rglob("*.md")):
+        if ".git" in md.parts:
+            continue
+        prose = prose_only(md.read_text(encoding="utf-8"))
+        anchors = {slug for _level, _text, slug in heading_anchors(prose)}
+        for target in re.findall(r"\]\(#([^)]+)\)", prose):
+            checked += 1
+            if target not in anchors:
+                errors.append(f"锚点断链：{md.relative_to(ROOT)} -> #{target}")
     return checked
 
 
@@ -113,6 +132,7 @@ def main() -> int:
     errors: list[str] = []
 
     links = check_links(errors)
+    anchors = check_anchors(errors)
     md_blocks = check_markdown_code(errors)
     code_files = check_code_files(errors)
     scanned = check_conventions(errors)
@@ -120,6 +140,7 @@ def main() -> int:
 
     print("-" * 60)
     print(f"内部链接：{links} 个")
+    print(f"页内锚点：{anchors} 个")
     print(f"Markdown Python 代码块：{md_blocks} 个")
     print(f"code/ 下 Python 文件：{code_files} 个")
     print(f"约定扫描文件：{scanned} 个")

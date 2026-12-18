@@ -484,9 +484,37 @@ An illustrative configuration that puts both together (**illustration only; not 
 2. **Use a real MCP server**: build one exposing `search_evidence` as in Chapter 18, change `02_research_agent.py` to call it via an MCP Client, and compare direct import vs MCP (processes, timeouts, schema, errors).
 3. **Turn it into a Skill and validate officially**: write the workflow as a `SKILL.md` per Chapter 19, make the directory name match `name`, pass `skills-ref validate`, and test whether the Agent stops when evidence is missing on three real tasks.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ext1**: Keep filename + start/end offsets when chunking so citations trace back to the source; re-annotate the golden questions instead of reusing old labels.
+- **Ext2**: The differences are mostly at the process boundary: schema comes from tools/list, errors are ToolError, timeouts are yours to set; compare with the four examples in Chapter 18.
+- **Ext3**: Directory name = name; pass skills-ref validate before testing behavior; the "unanswerable question" is the key acceptance item.
+
+</details>
+
+
 ---
 
-## 17.10 Summary and Course Wrap-Up
+## 17.10 Pitfalls
+
+**Trap 1: The model fabricates citation IDs**
+
+In our local mock test, the first answer cited `manual-99`, which does not exist in the corpus; the citation audit caught it, the failure reason was fed back for a retry, and only the second attempt produced a valid citation. Never assume the model "won't make things up".
+
+**Trap 2: Evaluating only the answer, not the retrieval**
+
+An answer that looks right may be the model guessing from parametric knowledge. Evaluate Hit@3 / MRR and answer quality in separate layers (17.6, Chapter 16).
+
+**Trap 3: Retries without a cap**
+
+Audit fails → retry → fails again… costs spiral. This project caps at 2 attempts and then honestly reports "cannot give an evidence-backed answer".
+
+**Trap 4: Treating the offline baseline as the final result**
+
+The extractive baseline is a regression floor — it guarantees "you notice when something breaks", not a capability ceiling; rerun the golden question set after wiring in a real model.
+
+## 17.11 Summary and Course Wrap-Up
 
 | Skill learned | Where |
 |---------------|-------|

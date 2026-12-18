@@ -320,9 +320,37 @@ Before writing any code, think about a few questions:
 
 > **Tip**: don't rush to write perfect answers. These thoughts will help you better understand Agent design in the chapters that follow.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Q1**: Start from tasks whose inputs/outputs are describable but whose middle needs judgment, e.g. weekly-report rollups or ticket triage; use the Workflow-vs-Agent test in 1.6 to decide whether an Agent is really needed.
+- **Q2**: Write capabilities as a tool list: which external systems to read, which to write, and where human confirmation is required (Chapters 6 and 8).
+- **Q3**: Think along three lines: stability (pass^k, Chapter 13), cost (attention budget, Chapter 10), and trustworthiness (citation audit, Chapter 17).
+
+</details>
+
+
 ---
 
-## 1.9 Summary
+## 1.9 Pitfalls: Common Conceptual Traps
+
+**Trap 1: Calling an "API-calling chatbot" an Agent**
+
+The test is not how many APIs it touches, but whether it runs an autonomous perceive → decide → act → observe loop. An LLM node embedded in a fixed pipeline is a Workflow (see the 1.6 quick reference), not an Agent.
+
+**Trap 2: Reading LLM-Agent articles with reinforcement-learning terminology**
+
+"Agent" and "planning" mean different things in RL (see the distinctions in 1.2 / 1.4). Check the context before importing RL conclusions such as "planning guarantees optimality".
+
+**Trap 3: Assuming more autonomy is always better**
+
+Production systems often deliberately reduce autonomy: gating (Chapter 8) and human confirmation (HITL in Chapter 13). Autonomy is a trade-off, not the goal itself.
+
+**Trap 4: Judging an Agent by a single demo**
+
+One success says nothing about stability. The probability of succeeding across repeated runs (pass^k) is what should gate a launch — see Chapter 13.
+
+## 1.10 Summary
 
 In this chapter we learned:
 

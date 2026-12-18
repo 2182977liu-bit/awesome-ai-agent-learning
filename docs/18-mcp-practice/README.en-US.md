@@ -488,6 +488,16 @@ In practice:
 2. Rewrite `03_http_client.py` to send a raw `tools/list` JSON-RPC request with `curl`, observing the roles of `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name`, and `Accept`.
 3. Using Chapter 17's research corpus, wrap `search()` as the MCP tool `search_evidence`, and update the system prompt in `04_agent_host.py` to require "cite only `chunk_id`s returned by the tool"; see whether the model invents IDs.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Listing is an operation (it can take filter params) so it is a Tool; reading full text by id is addressing so it can be a Resource; structured_content comes from the return type annotation.
+- **Ex2**: POST JSON-RPC {"method":"tools/list"} to /mcp with Accept: application/json, text/event-stream; the three Mcp-* headers serve routing and observability.
+- **Ex3**: Put "cite only chunk_ids returned by tools" in the system prompt and add a citation audit on the host side; do not rely on the model's self-discipline.
+
+</details>
+
+
 ---
 
 ## 18.12 Summary

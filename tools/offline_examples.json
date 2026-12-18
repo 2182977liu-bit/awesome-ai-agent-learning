@@ -1,0 +1,22 @@
+{
+  "说明": "CI 真跑的免密钥离线示例白名单。入选条件：只用 Python 标准库、不需要 API Key、不需要联网、可在空目录中独立运行。新增示例请先在干净临时目录实测，再登记到这里。fixture 字段用于需要输入文件的脚本：minimal_skill 会在临时目录生成一个符合 Agent Skills 规范的最小技能目录，并把路径作为第一个参数传入。",
+  "examples": [
+    { "script": "code/ch05_agent_memory/long_memory_file.py" },
+    { "script": "code/ch06_agent_tools/tool_code_executor.py" },
+    { "script": "code/ch06_agent_tools/tool_database.py" },
+    { "script": "code/ch06_agent_tools/tool_file_operations.py" },
+    { "script": "code/ch06_agent_tools/tool_search.py" },
+    { "script": "code/ch08_behavior_engineering/gating_system.py" },
+    { "script": "code/ch10_context_engineering/context_clearing.py" },
+    { "script": "code/ch10_context_engineering/progress_notes.py" },
+    { "script": "code/ch10_context_engineering/session_bootstrap.py" },
+    { "script": "code/ch13_evals/pass_metrics.py" },
+    { "script": "code/ch13_evals/sanity_check.py" },
+    { "script": "code/ch13_evals/trajectory_checks.py" },
+    { "script": "code/ch16_rag/01_chunker.py" },
+    { "script": "code/ch16_rag/02_bm25_retriever.py" },
+    { "script": "code/ch17_capstone/01_research_core.py" },
+    { "script": "code/ch17_capstone/03_eval_capstone.py" },
+    { "script": "code/ch19_skills/01_skill_check.py", "fixture": "minimal_skill" }
+  ]
+}

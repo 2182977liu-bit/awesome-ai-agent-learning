@@ -9,6 +9,22 @@
 
 ---
 
+<details>
+<summary>📑 Table of contents (click to expand)</summary>
+
+- [4.1 Goal of This Chapter](#41-goal-of-this-chapter)
+- [4.2 Setting Up the Environment](#42-setting-up-the-environment)
+- [4.3 Step 1: Get the LLM Running](#43-step-1-get-the-llm-running)
+- [4.4 Step 2: Give the Agent Tools](#44-step-2-give-the-agent-tools)
+- [4.5 Step 3: Implement the ReAct Loop (the Core!)](#45-step-3-implement-the-react-loop-the-core)
+- [4.6 The Complete Code](#46-the-complete-code)
+- [4.7 Running Demo](#47-running-demo)
+- [4.8 Pitfall Records](#48-pitfall-records)
+- [4.9 Hands-On Exercises](#49-hands-on-exercises)
+- [4.10 Summary](#410-summary)
+
+</details>
+
 ## 4.1 Goal of This Chapter
 
 After this chapter, you will:
@@ -873,6 +889,16 @@ Add logging to the Agent that records, for every round:
 1. The LLM's complete response
 2. The arguments and results of each tool call
 3. How long each round took
+
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Copy the shape of an existing tool: schema + implementation, then register it in the dispatch dict; write "when to use it" in the description.
+- **Ex2**: Turn the three requirements into explicit output-format clauses in SYSTEM_PROMPT, and compare before/after on the same question.
+- **Ex3**: Wrap the LLM call and tool execution: time.perf_counter() before/after, append JSON lines to a log file; do not touch the main loop logic.
+
+</details>
+
 
 ---
 

@@ -598,6 +598,16 @@ Use `ProgressNotes` + `BOOTSTRAP_PROMPT` to rework Chapter 7's Plan-and-Solve Ag
 
 Acceptance criteria: after the restart it neither repeats completed steps nor skips unfinished ones.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Call the clearing function before every LLM call; rough-estimate tokens with len(json.dumps(messages)) and compare before/after.
+- **Ex2**: Write the 5 numbers as an answer key first, then score both compactions item by item; iterate toward "enumerate what to keep + preserve quantitative facts verbatim".
+- **Ex3**: Persist ProgressNotes after each step; on restart read agent-progress.md and inject BOOTSTRAP_PROMPT; the acceptance focus is "no redoing completed steps".
+
+</details>
+
+
 ---
 
 ## 10.11 Summary

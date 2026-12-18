@@ -26,15 +26,17 @@ Thank you for wanting to improve this tutorial. This document explains **how to 
 python tools/check_repo.py
 ```
 
-This script checks five things:
+This script checks six things:
 
-1. Whether all **internal links** resolve
+1. Whether all **internal links** resolve (including in-page `#anchors` — renamed headings are caught)
 2. Whether the **Python code blocks in every Markdown file** are syntactically correct
 3. Whether **all scripts under `code/`** are syntactically correct and registered in the manifest
 4. Whether **`code/` is in sync with the documents**
 5. Whether any **writing convention** has regressed (see the next section)
 
 Before submitting, make sure it prints "all checks passed". CI runs the same script, so failing locally basically means the PR will fail too.
+
+In addition, CI **actually runs the key-free offline examples**: if you add an example that uses only the standard library, needs no network, and runs standalone in an empty directory, register it in `tools/offline_examples.json` and verify it first with `python3 tools/run_offline_examples.py`. Do not register examples that need keys or external services.
 
 ---
 

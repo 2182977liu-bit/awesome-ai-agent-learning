@@ -519,6 +519,16 @@ The pass@k / pass^k, trajectory checks, and judge calibration from Chapter 13 ap
 2. Add three questions from your own domain to `02_bm25_retriever.py`, label their expected `chunk_id`s, and compute Hit@3 and MRR.
 3. Add an older, contradictory document with a date to the corpus in `03_rag_answer.py`, tell the prompt to prefer newer evidence, and audit whether the answer still cites the old chunk.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Smaller chunks mean more chunks and a higher overlap ratio; heading-based splitting preserves semantic boundaries — compare Hit@3 on the same golden questions.
+- **Ex2**: Annotate "which chunks should be hit", not "is the answer right"; MRR uses the reciprocal rank of the first correct hit.
+- **Ex3**: Put dates into both evidence text and the prompt; the audit should check not only that the ID exists but that the cited chunk is the newest version.
+
+</details>
+
+
 ---
 
 ## 16.10 Summary

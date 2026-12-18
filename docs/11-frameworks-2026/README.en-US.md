@@ -268,6 +268,16 @@ Write a conclusion: is a framework worth it for this scenario?
 
 Design an Agent project structure such that swapping the orchestration framework requires **no change at all** to the tool layer or the business logic layer. Draw the directory structure and explain each layer's responsibility boundary.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Focus on pushed_at and archived, not stars; AutoGen is a ready-made "high stars but archived" example.
+- **Ex2**: Record the three metrics honestly; if the framework version saves little effort and its source is unreadable to you, this scenario does not justify a framework.
+- **Ex3**: Three layers: tools (pure functions + schema), domain (business rules), orchestration (framework glue); the orchestration layer only calls the interfaces of the two below.
+
+</details>
+
+
 ---
 
 ## 11.9 Summary

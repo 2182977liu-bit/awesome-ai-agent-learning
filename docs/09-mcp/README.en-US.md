@@ -420,6 +420,16 @@ Connect both the file Server from Exercise 1 and a calculator Server, and merge 
 
 Think about it: what if both Servers have a tool named `search`? (Hint: namespace prefixes)
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Read-only operations become Resources (addressable, cacheable); side-effecting writes become Tools — a semantic distinction in the spec, not a performance one.
+- **Ex2**: Keep connection_id → connection in a server-side dict; raise ToolError with a clear message for stale handles; the 2026-07-28 spec is stateless, so do not rely on protocol-level sessions.
+- **Ex3**: Prefix tool names with the server name (e.g. files__search) and map back to the real tool name at dispatch time.
+
+</details>
+
+
 ---
 
 ## 9.9 Summary

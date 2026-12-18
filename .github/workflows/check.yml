@@ -27,3 +27,6 @@ jobs:
 
       - name: 编译检查 tools/ 下的自检脚本
         run: python -m compileall -q tools
+
+      - name: 真跑免密钥离线示例（无依赖、无密钥、独立临时目录）
+        run: python tools/run_offline_examples.py

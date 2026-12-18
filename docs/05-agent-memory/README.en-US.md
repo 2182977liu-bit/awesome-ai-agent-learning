@@ -7,6 +7,21 @@
 
 ---
 
+<details>
+<summary>📑 Table of contents (click to expand)</summary>
+
+- [5.1 Why Memory Is Needed](#51-why-memory-is-needed)
+- [5.2 Short-Term Memory](#52-short-term-memory)
+- [5.3 Long-Term Memory](#53-long-term-memory)
+- [5.4 Complete Code: an Agent with Memory](#54-complete-code-an-agent-with-memory)
+- [5.5 Running Demo](#55-running-demo)
+- [5.6 Pitfall Records](#56-pitfall-records)
+- [5.7 Hands-On Exercises](#57-hands-on-exercises)
+- [5.8 Summary](#58-summary)
+- [Next Chapter Preview](#next-chapter-preview)
+
+</details>
+
 ## 5.1 Why Memory Is Needed
 
 In Chapter 4 we hand-wrote a ReAct Agent. It is cool, but it has a fatal flaw — **it has no memory**.
@@ -1062,6 +1077,16 @@ conn.execute("""
     )
 """)
 ```
+
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: The tool takes a key (or no args to return everything) and reads long-term memory; the description should say "use when the user asks what you know about me".
+- **Ex2**: The summary prompt must enumerate what to keep (names, numbers, commitments) — reuse the compaction prompt from Chapter 10; keep the summary as a system message.
+- **Ex3**: Schema messages(role, content, ts); range queries via WHERE ts BETWEEN; the standard-library sqlite3 is enough.
+
+</details>
+
 
 ---
 

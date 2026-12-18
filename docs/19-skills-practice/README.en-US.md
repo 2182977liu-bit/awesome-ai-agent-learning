@@ -430,6 +430,16 @@ python3 01_skill_check.py ./meeting-notes-cleaner
 2. Actually clone and validate Nuwa Skill per section 19.5; record exit codes and outputs of the three `skills-ref validate` runs, then compare the README example count with the real directories.
 3. Turn Chapter 17's research-assistant workflow into a `research-brief` Skill: retrieve evidence first, say "no evidence" when missing, cite `[chunk_id]` on every key sentence, rewrite once on failed citation audit; test on three questions plus one unanswerable question.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Use regex to check the three table headers and the "owner: xxx" format; state in SKILL.md "run scripts/check_output.py before output; rewrite on failure".
+- **Ex2**: Record exit codes: nuwa-skill directory-name mismatch → 1, after renaming → 0; the README says 13+1 while examples/ actually has 15 subdirectories.
+- **Ex3**: Write the four requirements as explicit steps in SKILL.md; test with 3 answerable + 1 unanswerable question — the latter should say "I don't know".
+
+</details>
+
+
 ---
 
 ## 19.10 Summary

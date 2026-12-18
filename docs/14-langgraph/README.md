@@ -435,6 +435,16 @@ create_react_agent has been moved to `langchain.agents`. Please update your impo
 
 把示例 3 的 `InMemorySaver` 换成 `langgraph-checkpoint-sqlite` 的 `SqliteSaver`（先 `pip install langgraph-checkpoint-sqlite`）。跑一轮对话后结束进程，再启动一个新进程、用同一个 `thread_id` 问第二个问题，验证模型确实看到了上一轮的历史消息。
 
+<details>
+<summary>💡 卡住了？点开看思路提示（不含完整答案）</summary>
+
+- **练习1**：没有 reducer 的键默认被覆盖；观察 score 是否留在最终状态，体会“默认覆盖”与 Annotated reducer 的差别。
+- **练习2**：两个 interrupt 按调用顺序对应两个 resume 值；节点每次恢复都从头重跑，所以 while 循环会重放历史迭代。
+- **练习3**：SqliteSaver.from_conn_string("checkpoints.sqlite")；新进程用同一 thread_id；验证方式是看状态里 messages 是否带上了上一轮。
+
+</details>
+
+
 ---
 
 ## 14.11 小结

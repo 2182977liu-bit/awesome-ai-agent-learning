@@ -467,6 +467,16 @@ Define a Policy for the file-operation tools you wrote in Chapter 6: forbid `del
 
 Wire instrumentation, the private eval set, and the grader self-check into a flow that `make eval` can run end to end. Requirement: when the grader self-check fails, **the whole flow exits with a failure** rather than continuing to output scores.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Fix temperature and prompts, vary only the task; use the exact formulas in pass_metrics.py rather than approximating with success rates.
+- **Ex2**: Write the policy as three check functions; the canary is a string that must never appear in output — its presence means leakage.
+- **Ex3**: Run sanity_check.py first and exit non-zero on failure; score only if it passes; wire the three steps into one entry script.
+
+</details>
+
+
 ---
 
 ## 13.11 Summary

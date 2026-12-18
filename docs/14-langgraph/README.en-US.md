@@ -435,6 +435,16 @@ In Example 2's `review` node, call `interrupt()` a second time asking "which cha
 
 Replace `InMemorySaver` in Example 3 with `SqliteSaver` from `langgraph-checkpoint-sqlite` (first run `pip install langgraph-checkpoint-sqlite`). Run one conversation, end the process, then start a new process, ask a second question with the same `thread_id`, and verify that the model really sees the previous turn's history.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Keys without a reducer are overwritten by default; observe whether score survives in the final state to feel the difference from Annotated reducers.
+- **Ex2**: The two interrupts map to the two resume values in call order; the node reruns from the top on every resume, so a while loop replays earlier iterations.
+- **Ex3**: SqliteSaver.from_conn_string("checkpoints.sqlite"); use the same thread_id in a new process; verify by checking that state messages include the previous turn.
+
+</details>
+
+
 ---
 
 ## 14.11 Summary

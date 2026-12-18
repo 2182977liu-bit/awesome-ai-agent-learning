@@ -489,6 +489,16 @@ MCP 2026-07-28 规范明确列出安全与信任原则：用户必须理解并�
 2. 把 `03_http_client.py` 改成不依赖 SDK，直接用 `curl` 发 `tools/list` JSON-RPC 请求，观察 `MCP-Protocol-Version`、`Mcp-Method`、`Mcp-Name` 头与 `Accept` 头的作用。
 3. 按第17章的研究助手语料，把 `search()` 包成 `search_evidence` MCP 工具，并在 `04_agent_host.py` 的 system 提示里要求“只能引用工具返回的 `chunk_id`”，观察模型会不会编造 ID。
 
+<details>
+<summary>💡 卡住了？点开看思路提示（不含完整答案）</summary>
+
+- **练习1**：列表是操作（可带过滤参数）所以做 Tool；按 id 读全文是寻址所以可做 Resource；structured_content 来自返回值的类型标注。
+- **练习2**：向 /mcp POST JSON-RPC {"method":"tools/list"}，Accept 带 application/json 与 text/event-stream；三个 Mcp-* 头用于路由与观测。
+- **练习3**：system 里写“只能引用工具返回的 chunk_id”，宿主侧再加引用审计；别指望模型自觉。
+
+</details>
+
+
 ---
 
 ## 18.12 小结

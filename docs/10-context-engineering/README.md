@@ -597,6 +597,16 @@ OpenAI 格式要求每个 `tool_call_id` 都有配对的工具消息。要**替�
 
 验收标准：重启后不重复已完成的步骤，也不跳过未完成的步骤。
 
+<details>
+<summary>💡 卡住了？点开看思路提示（不含完整答案）</summary>
+
+- **练习1**：在每次调 LLM 前调用清理函数；用 len(json.dumps(messages)) 粗估 token，对比清理前后。
+- **练习2**：先把 5 个数字写成答案键，再逐条核对两版压缩各保留几个；迭代方向是“逐项列保留清单 + 量化事实逐字保留”。
+- **练习3**：每步完成后落盘 ProgressNotes；重启先读 agent-progress.md 并注入 BOOTSTRAP_PROMPT；验收重点是“不重做已完成步骤”。
+
+</details>
+
+
 ---
 
 ## 10.11 小结

@@ -418,6 +418,16 @@ MCP Server 是**能在你机器上执行代码的进程**。装一个陌生 Serv
 
 思考题：两个 Server 都有叫 `search` 的工具怎么办？（提示：命名空间前缀）
 
+<details>
+<summary>💡 卡住了？点开看思路提示（不含完整答案）</summary>
+
+- **练习1**：只读操作做 Resource（可寻址、可缓存），有副作用的写操作做 Tool——这是规范语义划分，不是性能考虑。
+- **练习2**：Server 端用 dict 存 connection_id → 连接；句柄失效抛 ToolError 并给清晰提示；2026-07-28 规范无状态，别依赖协议层 session。
+- **练习3**：工具名加 server 前缀（如 files__search），分发时再映射回真实工具名。
+
+</details>
+
+
 ---
 
 ## 9.9 小结

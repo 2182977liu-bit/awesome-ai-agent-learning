@@ -435,9 +435,37 @@ List how you think the Agent should decompose this task, and write out its plann
 
 > **Tip**: no code needed — just describe the steps in natural language. Think about which steps need tools and which the LLM can do on its own.
 
+<details>
+<summary>💡 Stuck? Click for approach hints (no full solutions)</summary>
+
+- **Ex1**: Scenario 1 = brain + tools; 2 = memory; 3 = planning + tools; 4 = tools. Note the brain participates in every scenario.
+- **Ex2**: Required: to / subject / body; then consider cc, and whether the send action needs a "user confirmation" gate (Chapter 8).
+- **Ex3**: Decompose into gather info → draft itinerary → check budget → output; mark which steps need tools (search, math) and which the LLM can do alone.
+
+</details>
+
+
 ---
 
-## 3.8 Summary
+## 3.8 Pitfalls: Common Component-Design Misconceptions
+
+**Trap 1: Implementing "memory" as "stuff the entire history into the context"**
+
+The attention budget is finite; the longer the history, the easier key facts get drowned out. Memory needs layers and clearing — see Chapters 5 and 10.
+
+**Trap 2: The more tools, the better**
+
+Every tool definition consumes context; with too many tools the model is more likely to pick the wrong one or pass wrong arguments. Start small and precise, and write good descriptions (Chapter 6).
+
+**Trap 3: Treating planning as a one-shot step**
+
+Plans must be replanned from execution feedback; a fixed plan breaks as soon as the environment changes (Chapter 7).
+
+**Trap 4: Watching only the model, ignoring the harness**
+
+The same model behaves very differently under different harnesses (prompt structure, tool protocol, gating) — see Chapters 8 and 11.
+
+## 3.9 Summary
 
 Starting from the "person" analogy, this chapter covered the four core components of an Agent:
 
