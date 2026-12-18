@@ -4,7 +4,7 @@ The main body of this project is an **originally written Chinese** tutorial. In 
 
 This file explains, chapter by chapter: **which chapter is translated/integrated, what its sources are, what was changed, and which parts are original**.
 
-> **简体中文** | **English** (this page)
+> [简体中文](SOURCES.md) | **English** (this page)
 
 ---
 
@@ -316,6 +316,19 @@ This file explains, chapter by chapter: **which chapter is translated/integrated
 
 - **Original parts**: six Nuwa design ideas, standard-library minimal checker `01_skill_check.py`, sample `meeting-notes-cleaner` Skill and three tests, pitfalls and exercises.
 - **Changes and verification**: added `code/ch19_skills/01_skill_check.py` and registered it in the manifest. Actual runs: official `skills-ref validate` failed on a directory cloned as `nuwa-skill` (`Directory name 'nuwa-skill' must match skill name 'huashu-nuwa'`), passed with `Valid skill` after renaming to `huashu-nuwa`, and passed for the official `steve-jobs-perspective` example; Nuwa's `scripts/quality_check.py` on `examples/steve-jobs-perspective` printed 15 passing machine checks and reminded the reader to continue with three validation tests; this chapter's checker output for both directory names is included in the text. **The author did not run the `npx skills add` installer nor trigger Nuwa inside a specific host such as Claude Code** (noted in the text).
+
+---
+
+### Repository-wide review and structural cleanup (2026-12-18)
+
+- **Nature**: structural adjustment and error correction; introduces no new knowledge or translated content
+- **Changes**:
+  1. Moved the early draft `GitHub_AI_Agent_教学开源项目完全指南.docx` (dated 2026-04-25, resource-guide style) from the repository root into `archive/`, with a bilingual archive note (preserve only, not current teaching material). No document referenced the file, so the move breaks no links.
+  2. Added `docs/README.md` and `docs/README.en-US.md` chapter indexes (grouped by the six parts, cross-linked between languages, labels consistent with the root README); added a "Repository Layout" section and a roadmap pointer to the index in both root READMEs.
+  3. Fixed the non-clickable plain-text "简体中文" switcher on 17 English pages (Chapters 1–14, SOURCES, CONTRIBUTING, code/README) by turning it into a link to the corresponding Chinese page; unified the root English README switcher style.
+  4. Fixed the outdated wording in Chapter 13's "What to Learn Next": it pointed to "chapters marked 🚧 (LangGraph, Dify, RAG, capstone)", which are all finished now; replaced with direct links to Chapters 14–17 and added "Next: Chapter 14" footer navigation (both languages).
+- **External-link audit log**: on 2026-12-18, ran concurrent HTTP checks on 130 external links across all Markdown (excluding dynamic badges, example endpoints, and template placeholders). Five template placeholders such as `{domain}` and `{repo}` are intentional documentation; no dead links were found among the rest. Some domains return 000/403 locally due to network restrictions or anti-bot measures; ai.google.dev, ai.meta.com, py.sdk.modelcontextprotocol.io, docs.dify.ai (2 links), the agentic-commerce.dev PDF, and developers.openai.com were all confirmed accessible via web fetch. The whole `opensource.googleblog.com` domain is network-restricted locally and could not be verified directly; with no evidence of failure it was kept as is.
+- **Verification**: `python3 tools/check_repo.py` passed all checks; no code blocks were changed this round, so the 57 scripts under `code/` are unchanged.
 
 ---
 

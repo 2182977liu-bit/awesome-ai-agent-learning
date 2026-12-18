@@ -16,7 +16,7 @@
 >
 > Full sources and a description of the changes are in [SOURCES.md](../../SOURCES.en-US.md) at the repository root.
 
-> **简体中文** | **English** (this page)
+> [简体中文](README.md) | **English** (this page)
 
 ---
 

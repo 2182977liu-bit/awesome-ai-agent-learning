@@ -3,7 +3,7 @@
 > Authors: Qingsong & Sangye (青松与桑叶)
 > About this series: hand-holding step-by-step, easy to follow, runnable at every step, originally written in Chinese
 
-> **简体中文** | **English** (this page)
+> [简体中文](README.md) | **English** (this page)
 
 ---
 

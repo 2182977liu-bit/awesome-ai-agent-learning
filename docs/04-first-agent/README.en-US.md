@@ -5,7 +5,7 @@
 > **Prerequisites**: Python basics, a rough idea of what an LLM is
 > **Goal of this chapter**: build an Agent that can think and call tools from scratch in pure Python, with no framework
 
-> **简体中文** | **English** (this page)
+> [简体中文](README.md) | **English** (this page)
 
 ---
 

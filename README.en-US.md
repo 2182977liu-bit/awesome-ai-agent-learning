@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Updated](https://img.shields.io/badge/content-2026.12-brightgreen)
 
-**简体中文**：[README.md](README.md) | **English** (this page)
+[简体中文](README.md) | **English** (this page)
 
 > This is the English edition of the README. **Every chapter also has a full English edition** (`docs/*/README.en-US.md`), sitting side by side with the original Chinese chapter; each page carries a language switcher at the top. One exception: the 57 scripts under `code/` are generated from the Chinese documents, so their comments and prompt strings stay in Chinese.
 
@@ -45,6 +45,8 @@ The biggest difference between this tutorial and others: it is **hand-holding st
 - **Developers who read 2024–2025 tutorials and want to know what actually changed** (start directly from Chapter 9)
 
 ## Learning Roadmap
+
+> Just browsing the chapter files? See the [docs/ chapter index](docs/README.en-US.md).
 
 ```
 Part 1          Part 2          Part 3                  Part 4              Part 5                  Part 6
@@ -114,6 +116,27 @@ Every chapter follows a consistent teaching structure:
 - **Hands-on exercises**: graded exercises at the end of each chapter
 - **Pitfall records**: common errors and how to troubleshoot them
 - **Source statement** (translated chapters): primary sources and their usage listed at the top
+
+## Repository Layout
+
+```text
+awesome-ai-agent-learning/
+├── README.md / README.en-US.md        # Project home: roadmap, resource tables, FAQ (bilingual)
+├── docs/                              # 19 tutorial chapters, one directory each, numbered in learning order
+│   ├── README.md / README.en-US.md    # Chapter index (grouped by the six parts)
+│   └── 01-what-is-agent/ … 19-skills-practice/
+│       ├── README.md                  # Original Chinese text (code blocks with Chinese comments)
+│       └── README.en-US.md            # English edition (language switcher at the top)
+├── code/                              # 57 runnable scripts extracted from the Chinese docs — never edit by hand
+├── tools/                             # Self-check and code-extraction tooling (check_repo.py, extract_code.py, …)
+├── archive/                           # Historical materials (early drafts, not current teaching material)
+├── SOURCES.md / SOURCES.en-US.md      # Per-chapter sources, changes, and verification records
+├── CONTRIBUTING.md / CONTRIBUTING.en-US.md  # Contribution guide
+├── requirements.txt                   # Python dependencies
+└── .github/                           # CI workflow and Issue/PR templates
+```
+
+Two structural conventions: **edit content only in `docs/`; regenerate `code/` with `python3 tools/extract_code.py`**; chapter directories stay flat and numbered instead of nested by topic, keeping the learning order obvious and external links stable.
 
 ## Quick Start
 
@@ -279,6 +302,7 @@ python tools/check_repo.py
 
 | Date | Content |
 |------|------|
+| 2026-12-18 | **Repository-wide review and structural cleanup**: moved the early draft `.docx` into `archive/` with an archive note; added a bilingual `docs/` chapter index and a "Repository Layout" section in the root README; made the "简体中文" switcher clickable on 17 English pages (Chapters 1–14 plus SOURCES/CONTRIBUTING/code) and unified the root English switcher style; Chapter 13's "What to Learn Next" now points to the finished Chapters 14–17 with next-chapter navigation; re-checked 130 external links (excluding placeholders and dynamic badges) with no dead links found |
 | 2026-12-18 | **Completed all remaining roadmap chapters and added MCP and Agent Skills practice** (Chinese + English): Chapter 16, RAG Knowledge-Base Agents (chunker, standard-library BM25, citation-audited Q&A; Examples 1–2 actually run, Example 3 mock-tested only); Chapter 17, Capstone: Intelligent Research Assistant (offline extractive baseline, citation-audit retry loop, Hit@3/MRR evaluation; Examples 1 and 3 actually run, Example 2 mock-tested only); Chapter 18, MCP in Practice (notes server on mcp 2.3.0, stdio/Streamable HTTP clients, Function Calling loop; Examples 1–3 run with the real SDK, Example 4 with the real SDK plus a mock LLM); Chapter 19, Agent Skills in Practice (six design ideas dissected from Nuwa Skill, real `skills-ref validate` and Nuwa `quality_check.py` runs, standard-library checker); `code/` grew to 57 scripts (new `ch16_rag/`, `ch17_capstone/`, `ch18_mcp/`, `ch19_skills/`); `PLANNED_DIRS` is empty, Chapters 1–19 are all ✅; sources and verification boundaries registered in SOURCES |
 | 2026-12-18 | **Added Chapter 15, Dify and Low-Code Platforms** (Chinese + English): Workflow / Chatflow, Dify DSL and `.ifpkg` app packages, Docker Compose self-hosting, blocking and streaming calls to the Service API (2 standard-library example scripts verified with a local mock server, not against a real Dify instance), 1.21.0 features and breaking changes, the modified Apache 2.0 license boundaries, and low-code vs code-first trade-offs; new scripts under `code/ch15_dify/`; Chapter 15 marked ✅ on the roadmap; sources registered in SOURCES |
 | 2026-12-17 | **Added Chapter 1, section 1.6 "A Quick Reference to the Hot Agent Terms of 2026"** (Chinese + English; former sections 1.6–1.8 renumbered 1.7–1.9); **repository-wide model reference refresh**: Chapter 2's common-models table and platform configuration table, Chapter 5's context-window table, and Chapter 4's pitfall note updated to the December 2026 official vendor docs; the default `MODEL` in code examples changed from `gpt-4o-mini` to `gpt-6.2-sol` (Chapter 8 from `gpt-4o` to `gpt-6.3-astra`), and DeepSeek now uses `deepseek-flash` (the old `deepseek-chat` was retired on 2026-07-24); sources and check date recorded in SOURCES |

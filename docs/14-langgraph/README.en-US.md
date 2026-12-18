@@ -3,7 +3,7 @@
 > Authors: Qingsong & Sangye (青松与桑叶)
 > About this series: hand-holding step-by-step, easy to follow, runnable at every step, originally written in Chinese
 
-> **简体中文** | **English** (this page)
+> [简体中文](README.md) | **English** (this page)
 
 > **📌 Source statement for this chapter (original + first-hand verification)**
 > The explanations, code, pitfall notes, and exercises in this chapter are original. Statements about version numbers, API behavior, and official recommendations were checked against the official LangGraph documentation, GitHub Releases, and PyPI metadata, and the examples were actually run on **Python 3.12.11 + langgraph 1.3.4** (2026-12-17).

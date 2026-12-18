@@ -488,14 +488,16 @@ pass@k 是能力上限，不是稳定性。上线看 pass^k。
 
 ## 接下来学什么
 
-恭喜你走完了本教程当前的全部已完成章节。接下来可以：
+恭喜你完成了评估与可观测性这块“上线前后的功课”。接下来可以：
 
 - 回到[第11章](../11-frameworks-2026/README.md)挑一个框架，把你手写的 Agent 迁移过去，体会抽象层的取舍
-- 关注仓库路线图中标记 🚧 的章节：LangGraph 实战、Dify 低代码、RAG 知识库 Agent、毕业项目
+- 继续后面的实战章节（均已成稿）：[第14章 LangGraph 实战](../14-langgraph/README.md)、[第15章 Dify 与低代码平台](../15-dify/README.md)、[第16章 RAG 知识库 Agent](../16-rag-agent/README.md)、[第17章 毕业项目](../17-capstone/README.md)
 - 把你自己的评测集和踩坑记录提 PR 回来 —— 这是对本项目最有价值的贡献
 
 ---
 
 > 上一章：[第12章：多 Agent 协作与 A2A 协议](../12-multi-agent-a2a/README.md)
+>
+> 下一章：[第14章：LangGraph 实战](../14-langgraph/README.md)
 >
 > 返回：[项目首页](../../README.md)

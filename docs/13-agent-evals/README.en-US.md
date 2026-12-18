@@ -16,7 +16,7 @@
 >
 > Full sources and a description of the changes are in [SOURCES.md](../../SOURCES.en-US.md).
 
-> **简体中文** | **English** (this page)
+> [简体中文](README.md) | **English** (this page)
 
 ---
 
@@ -489,14 +489,16 @@ In one sentence:
 
 ## What to Learn Next
 
-Congratulations — you have finished all currently completed chapters of this tutorial. Next you can:
+Congratulations — you have finished the "homework before and after launch" on evaluation and observability. Next you can:
 
 - Go back to [Chapter 11](../11-frameworks-2026/README.en-US.md), pick a framework, and migrate your hand-written Agent to it to feel the trade-offs of an abstraction layer
-- Follow the chapters marked 🚧 in the repository roadmap: hands-on LangGraph, Dify low-code, RAG knowledge-base Agent, capstone project
+- Continue with the hands-on chapters (all completed): [Chapter 14: LangGraph in Practice](../14-langgraph/README.en-US.md), [Chapter 15: Dify and Low-Code Platforms](../15-dify/README.en-US.md), [Chapter 16: RAG Knowledge-Base Agents](../16-rag-agent/README.en-US.md), [Chapter 17: Capstone Project](../17-capstone/README.en-US.md)
 - Send a PR back with your own eval set and pitfall records — the most valuable contribution to this project
 
 ---
 
 > Previous: [Chapter 12: Multi-Agent Collaboration and the A2A Protocol](../12-multi-agent-a2a/README.en-US.md)
+>
+> Next: [Chapter 14: LangGraph in Practice](../14-langgraph/README.en-US.md)
 >
 > Back to: [Project home](../../README.en-US.md)

@@ -11,7 +11,7 @@ python tools/extract_code.py   # regenerate this directory
 python tools/check_repo.py     # self-check
 ```
 
-> **简体中文** | **English** (this page)
+> [简体中文](README.md) | **English** (this page)
 
 ---
 

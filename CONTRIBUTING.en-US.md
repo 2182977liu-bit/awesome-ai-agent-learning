@@ -2,7 +2,7 @@
 
 Thank you for wanting to improve this tutorial. This document explains **how to make changes and how to verify them**, plus a few hard conventions of this project.
 
-> **简体中文** | **English** (this page)
+> [简体中文](CONTRIBUTING.md) | **English** (this page)
 
 ---
 
