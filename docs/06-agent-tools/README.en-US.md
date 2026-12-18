@@ -50,7 +50,12 @@ The LLM did not actually look up the weather; it merely "told" your code: **"you
 
 ### The Complete Interaction Flow
 
-```
+![Function Calling sequence](../assets/fig-11-function-calling-sequence.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 ┌────────────┐     ┌──────────┐     ┌────────────┐     ┌──────────┐
 │  Your code │     │   LLM    │     │  Your code │     │   LLM    │
 └─────┬──────┘     └────┬─────┘     └─────┬──────┘     └────┬─────┘
@@ -73,6 +78,8 @@ The LLM did not actually look up the weather; it merely "told" your code: **"you
       │←──────────────────────────────────│                 │
       │                 │                 │                 │
 ```
+
+</details>
 
 Key points:
 - **Step 2**: what the LLM returns is not plain text but a `tool_calls` object

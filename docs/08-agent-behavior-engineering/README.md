@@ -299,10 +299,17 @@ RED_FLAG_SYSTEM_PROMPT = """
 
 ### 门控流程图
 
-```
+![门控流程](../assets/fig-13-gates.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
 需求 → [门控1: 设计审批] → 计划 → [门控2: 计划审批]
      → 实现 → [门控3: 规格审查] → [门控4: 质量审查] → 完成
 ```
+
+</details>
 
 每个门控都有明确的通过标准：
 

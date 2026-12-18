@@ -71,7 +71,12 @@ In this chapter we learn two advanced planning strategies:
 
 Plan-and-Solve is very intuitive — just like how we do projects:
 
-```
+![Plan-and-Solve flow](../assets/fig-12-plan-and-solve.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 How an ordinary person does a project:
   does whatever comes to mind → realizes halfway that the direction is wrong → starts over
 
@@ -83,6 +88,8 @@ A Plan-and-Solve Agent:
   Step 2: execute it step by step
   Step 3: after each step, check whether the plan needs adjusting
 ```
+
+</details>
 
 ### Flow Chart
 

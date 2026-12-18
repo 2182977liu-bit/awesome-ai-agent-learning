@@ -47,6 +47,11 @@ In Chapter 15, Dify's knowledge base packaged "upload → chunk → retrieve →
 
 A minimal usable RAG system has two pipelines:
 
+![Minimal RAG architecture](../assets/fig-19-rag-architecture.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
 ```text
 Offline (build index):
 documents → parse → chunk (keep doc_id / offsets / title) → index (BM25 / vectors / hybrid) → store
@@ -54,6 +59,8 @@ documents → parse → chunk (keep doc_id / offsets / title) → index (BM25 / 
 Online (answer):
 question → optional query rewrite → retrieve top-k → optional rerank → build context → generate → audit citations → log
 ```
+
+</details>
 
 Four things belong in the data model from day one:
 

@@ -117,7 +117,12 @@ Two more concepts:
 
 ### The Nine Task States (Enum Values Verbatim from the Specification)
 
-```
+![A2A Task state machine](../assets/fig-17-a2a-states.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
                     ┌──────────────────────┐
                     │ TASK_STATE_SUBMITTED │  submitted and acknowledged
                     └──────────┬───────────┘
@@ -134,6 +139,8 @@ Two more concepts:
 │ (interrupted)      │ │ (interrupted) │ │ CANCELED / REJECTED │
 └────────────────────┘ └───────────────┘ └─────────────────────┘
 ```
+
+</details>
 
 | Enum value | Meaning | Type |
 |--------|------|------|

@@ -39,6 +39,11 @@
 
 ## 17.2 架构：四个部件，两条回路
 
+![毕业项目架构](../assets/fig-20-capstone-architecture.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
 ```text
                 ┌──────────────────────────────────────────┐
 用户问题 ──────▶ │ 1. 检索器 search(question, top_k=3)       │
@@ -63,6 +68,8 @@
                                       标为“未通过审计”，不冒充可信
 ```
 
+</details>
+
 **两条回路**：
 
 1. **内环（检索-审计-重试）**：只针对引用错误做有限次重试，不做无上限自我反思。
@@ -76,6 +83,11 @@
 
 本章代码位于 [`code/ch17_capstone/`](../../code/ch17_capstone/)；在你的项目里可以保持同样的目录结构：
 
+![毕业项目目录](../assets/fig-21-capstone-tree.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
 ```text
 research-assistant/
 ├── 01_research_core.py     # 语料、BM25 检索、引用审计、离线抽取式基线
@@ -83,6 +95,8 @@ research-assistant/
 ├── 03_eval_capstone.py     # 5 条黄金问题的 Hit@3 / MRR 回归
 └── README.md               # 你的运行说明与已知限制
 ```
+
+</details>
 
 **环境变量**沿用全项目统一约定：
 

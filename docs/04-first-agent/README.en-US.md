@@ -542,7 +542,12 @@ if __name__ == "__main__":
 
 Here is a flow chart of the loop:
 
-```
+![ReAct loop in detail](../assets/fig-09-react-detail.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
                     ┌──────────────────┐
                     │   User asks      │
                     └────────┬─────────┘
@@ -567,6 +572,8 @@ Here is a flow chart of the loop:
                      │ add the result to history   │
                      └─────────────────────────────┘
 ```
+
+</details>
 
 ### How to Run It
 
@@ -916,7 +923,12 @@ Congratulations! You have hand-written a complete Agent from scratch. Let's revi
 
 ### The Essence of an Agent
 
-```
+![The essence of an Agent](../assets/fig-10-agent-essence.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 ┌───────────────────────────────────────────────┐
 │                                               │
 │   User ──→ LLM ──→ call tools ──→ LLM ──→ answer │
@@ -926,6 +938,8 @@ Congratulations! You have hand-written a complete Agent from scratch. Let's revi
 │                                               │
 └───────────────────────────────────────────────┘
 ```
+
+</details>
 
 Every fancy Agent framework (LangChain, CrewAI, AutoGen...) is built on this logic. Once you understand it, you have grasped the essence of Agents.
 

@@ -479,13 +479,20 @@ class LongTermMemory:
 2. 把向量存入数据库
 3. 查询时，把查询文本也转成向量，然后在数据库中找"距离最近"的向量
 
-```
+![文本如何变成向量](../assets/fig-23-embedding.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
 文本 → Embedding模型 → [0.12, -0.34, 0.56, ...]  ← 这就是向量
                               │
                               ▼
                         向量数据库
                         （存储和检索）
 ```
+
+</details>
 
 常见的向量数据库：
 - **Chroma**：轻量级，适合学习和小项目

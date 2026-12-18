@@ -391,7 +391,12 @@ def update_progress(done: str = "", next_step: str = "", fact: str = "") -> str:
 
 > **压缩是有损的，隔离不是。** 主代理的上下文**从来没装过**那些探索过程，所以不存在"丢失"。
 
-```
+![子代理隔离](../assets/fig-16-subagent-isolation.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
 主代理上下文（干净）
 ├── 计划：先摸清依赖，再改接口，最后补测试
 ├── 子代理A 返回：「12 个文件引用了旧函数，清单如下…」（800 token）
@@ -400,6 +405,8 @@ def update_progress(done: str = "", next_step: str = "", fact: str = "") -> str:
 子代理A 自己的上下文（用完即弃）
 └── 37 次 grep、19 次 read_file，共 42000 token —— 主代理一个都没看见
 ```
+
+</details>
 
 ### 完整代码
 

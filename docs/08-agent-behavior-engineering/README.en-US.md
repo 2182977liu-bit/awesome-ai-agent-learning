@@ -299,10 +299,17 @@ It is like exams: you cannot graduate without passing the final exam. An Agent c
 
 ### Gating Flow
 
-```
+![Gated workflow](../assets/fig-13-gates.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 Requirement → [Gate 1: design approval] → Plan → [Gate 2: plan approval]
             → Implementation → [Gate 3: spec review] → [Gate 4: quality review] → Done
 ```
+
+</details>
 
 Every gate has explicit pass criteria:
 

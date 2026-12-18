@@ -542,7 +542,12 @@ if __name__ == "__main__":
 
 让我们用一个流程图来理解这个循环：
 
-```
+![ReAct 循环详解](../assets/fig-09-react-detail.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
                     ┌─────────────────┐
                     │   用户提问       │
                     └────────┬────────┘
@@ -566,6 +571,8 @@ if __name__ == "__main__":
                     │ 把结果加入对话历史           │
                     └────────────────────────────┘
 ```
+
+</details>
 
 ### 运行方法
 
@@ -915,7 +922,12 @@ def search(query: str) -> str:
 
 ### Agent 的本质
 
-```
+![Agent 的本质](../assets/fig-10-agent-essence.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
 ┌──────────────────────────────────────────┐
 │                                          │
 │   用户 ──→ LLM ──→ 调用工具 ──→ LLM ──→ 回答   │
@@ -925,6 +937,8 @@ def search(query: str) -> str:
 │                                          │
 └──────────────────────────────────────────┘
 ```
+
+</details>
 
 所有花哨的 Agent 框架（LangChain、CrewAI、AutoGen...），底层都是这个逻辑。理解了这个，你就掌握了 Agent 的本质。
 

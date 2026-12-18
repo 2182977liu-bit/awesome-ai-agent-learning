@@ -83,7 +83,12 @@ In one sentence: **a chatbot is an "encyclopedia"; an Agent is a "personal assis
 
 A complete AI Agent usually has the following four core capabilities:
 
-```
+![Four core capabilities of an AI Agent](../assets/fig-01-agent-capabilities.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 ┌──────────────────────────────────────────────────────────┐
 │                        AI Agent                          │
 │                                                          │
@@ -96,6 +101,8 @@ A complete AI Agent usually has the following four core capabilities:
 │                                                          │
 └──────────────────────────────────────────────────────────┘
 ```
+
+</details>
 
 Let's take them one by one:
 
@@ -134,7 +141,12 @@ The framework of "an agent interacts with an environment, observes states, takes
 
 Below is the LLM-era timeline. It describes the evolution *after* "the decision core was swapped for a large model", not the birth of the agent concept:
 
-```
+![The evolution of Agents](../assets/fig-02-agent-timeline.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 Before 2022        Late 2022          Early 2023         Mid 2023
     │                  │                  │                  │
     ▼                  ▼                  ▼                  ▼
@@ -158,6 +170,8 @@ Before 2022        Late 2022          Early 2023         Mid 2023
                                                     │ production│
                                                     └───────────┘
 ```
+
+</details>
 
 ### Each Stage in Detail
 
@@ -185,7 +199,12 @@ Agents moved from experiments to real applications. More and more companies bega
 
 If the keyword of 2023–2025 was "capability", the keyword from late 2025 into 2026 is **"standards" and "reliability"**.
 
-```
+![From ad-hoc to standards](../assets/fig-03-standards-timeline.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 2024.11        2025.10-12          2026.04           2026.07-08        2026.11
     │               │                  │                  │                │
     ▼               ▼                  ▼                  ▼                ▼
@@ -195,6 +214,8 @@ If the keyword of 2023–2025 was "capability", the keyword from late 2025 into 
 │        │   │ MCP → AAIF  │   │             │   │ A2A → AAIF   │  │          │
 └────────┘   └─────────────┘   └─────────────┘   └──────────────┘  └──────────┘
 ```
+
+</details>
 
 **November 2024: MCP is released**
 Anthropic proposed the Model Context Protocol, trying to define one unified interface for "how an Agent connects to tools". Before that, every external system you connected required another round of glue code.

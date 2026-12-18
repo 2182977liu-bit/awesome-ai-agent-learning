@@ -396,12 +396,19 @@ with tool_span("search", {"q": "MCP"}) as span:
 
 ## 13.8 把它接成闭环
 
-```
+![评估与可观测性闭环](../assets/fig-18-eval-loop.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
 生产运行 ──► 遥测（OTel）──► 失败轨迹筛选
    ▲                              │
    │                              ▼
  改进 Agent ◄── 评测（私有集 + pass^k）◄── 每周把失败案例提升为评测题
 ```
+
+</details>
 
 这个循环的关键不是工具，是**纪律**：
 

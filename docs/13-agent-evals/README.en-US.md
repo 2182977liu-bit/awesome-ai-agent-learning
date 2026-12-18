@@ -397,12 +397,19 @@ with tool_span("search", {"q": "MCP"}) as span:
 
 ## 13.8 Closing the Loop
 
-```
+![The eval and observability loop](../assets/fig-18-eval-loop.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 Production runs ──► telemetry (OTel) ──► filter failed trajectories
    ▲                              │
    │                              ▼
  Improve the Agent ◄── evaluation (private set + pass^k) ◄── promote failures to eval cases weekly
 ```
+
+</details>
 
 The key to this loop is not tools but **discipline**:
 

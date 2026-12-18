@@ -39,6 +39,11 @@ Imagine you are the first person on your team building an Agent, and your manage
 
 ## 17.2 Architecture: Four Parts, Two Loops
 
+![Capstone architecture](../assets/fig-20-capstone-architecture.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
 ```text
                 ┌──────────────────────────────────────────┐
 Question ──────▶ │ 1. Retriever search(question, top_k=3)    │
@@ -63,6 +68,8 @@ Question ──────▶ │ 1. Retriever search(question, top_k=3)    │
                                       mark "audit failed", never claim success
 ```
 
+</details>
+
 **Two loops**:
 
 1. **Inner loop (retrieve-audit-retry)**: only for citation failures, with a strict attempt cap — no unbounded self-reflection.
@@ -76,6 +83,11 @@ Question ──────▶ │ 1. Retriever search(question, top_k=3)    │
 
 The code for this chapter lives in [`code/ch17_capstone/`](../../code/ch17_capstone/). Keep a similar layout in your own project:
 
+![Capstone project tree](../assets/fig-21-capstone-tree.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
 ```text
 research-assistant/
 ├── 01_research_core.py     # corpus, BM25 search, citation audit, offline extractive baseline
@@ -83,6 +95,8 @@ research-assistant/
 ├── 03_eval_capstone.py     # Hit@3 / MRR regression on 5 golden questions
 └── README.md               # how to run + known limitations
 ```
+
+</details>
 
 **Environment variables** follow the project-wide convention:
 

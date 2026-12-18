@@ -392,7 +392,12 @@ The key difference:
 
 > **Compaction is lossy; isolation is not.** The main agent's context **never contained** that exploration, so nothing is "lost".
 
-```
+![Sub-agent isolation](../assets/fig-16-subagent-isolation.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 Main agent context (clean)
 ├── Plan: map the dependencies, then change the interface, then add tests
 ├── Subagent A returns: "12 files reference the old function, list follows…" (800 tokens)
@@ -401,6 +406,8 @@ Main agent context (clean)
 Subagent A's own context (discarded after use)
 └── 37 greps, 19 read_file calls, 42000 tokens in total — the main agent saw none of it
 ```
+
+</details>
 
 ### Complete Code
 

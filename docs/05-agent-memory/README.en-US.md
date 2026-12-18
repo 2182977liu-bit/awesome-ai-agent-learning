@@ -480,13 +480,20 @@ The principle is simple:
 2. Store the vector in the database
 3. At query time, convert the query text into a vector too, then find the "closest" vectors in the database
 
-```
+![From text to vectors](../assets/fig-23-embedding.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 Text → embedding model → [0.12, -0.34, 0.56, ...]  ← this is the vector
                               │
                               ▼
                         Vector database
                         (storage and retrieval)
 ```
+
+</details>
 
 Common vector databases:
 - **Chroma**: lightweight, good for learning and small projects

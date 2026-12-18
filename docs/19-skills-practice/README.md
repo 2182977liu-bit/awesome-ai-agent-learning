@@ -345,12 +345,19 @@ SKILL.md：235 行（正文从第 16 行开始）
 
 ### 第一步：目录与 `SKILL.md`
 
+![Skill 目录结构](../assets/fig-22-skill-tree.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
 ```text
 meeting-notes-cleaner/
 ├── SKILL.md
 └── references/
     └── output-format.md
 ```
+
+</details>
 
 `SKILL.md`（注意目录名与 `name` 一致）：
 

@@ -342,12 +342,19 @@ Goal: build `meeting-notes-cleaner` — turn messy meeting notes into decisions,
 
 ### Step 1: directory and `SKILL.md`
 
+![Skill directory tree](../assets/fig-22-skill-tree.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
 ```text
 meeting-notes-cleaner/
 ├── SKILL.md
 └── references/
     └── output-format.md
 ```
+
+</details>
 
 `SKILL.md` (directory name must match `name`):
 

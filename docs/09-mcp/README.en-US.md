@@ -44,7 +44,12 @@ By 2026 MCP is the de facto standard: the official Tier 1 SDKs see nearly 500 mi
 
 Let's build the mental model first. There are three roles in MCP — don't mix them up:
 
-```
+![The three MCP roles](../assets/fig-14-mcp-roles.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 ┌─────────────────────────────────────────────┐
 │  Host                                        │
 │  The AI app you use: Claude Desktop / an IDE │
@@ -63,6 +68,8 @@ Let's build the mental model first. There are three roles in MCP — don't mix t
     │ system  │   │ base    │   │         │
     └─────────┘   └─────────┘   └─────────┘
 ```
+
+</details>
 
 | Role | What it is | Who writes it |
 |------|--------|--------|
@@ -278,7 +285,12 @@ This is the most important section of the chapter, and one you will never find i
 
 In the old version (`2025-11-25`), the client first had to do an `initialize` handshake to get an `Mcp-Session-Id` and send it with every later request. That is fine on a single machine, but painful in production:
 
-```
+![MCP stateless: old vs new](../assets/fig-15-mcp-stateless.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 [Old architecture]                    [New architecture]
 
   Client                               Client
@@ -292,6 +304,8 @@ In the old version (`2025-11-25`), the client first had to do an `initialize` ha
          │
     Shared session store                (no shared store needed)
 ```
+
+</details>
 
 Sticky sessions plus a shared session store is the classic "works but hard to operate". Once it is stateless, an MCP Server is just an ordinary HTTP service that you can scale up and down freely.
 

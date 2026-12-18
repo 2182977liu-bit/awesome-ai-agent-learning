@@ -37,7 +37,12 @@ The **LLM (Large Language Model)** is the Agent's "brain". It is responsible for
 
 You can think of the LLM as a "super smart expert who cannot lift a finger":
 
-```
+![The LLM brain: can and cannot](../assets/fig-04-llm-brain.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 ┌──────────────────────────────────────────┐
 │              LLM (the brain)             │
 │                                          │
@@ -56,6 +61,8 @@ You can think of the LLM as a "super smart expert who cannot lift a finger":
 │                                          │
 └──────────────────────────────────────────┘
 ```
+
+</details>
 
 The LLM itself is "locked" inside a server: it can only take text in and put text out. It cannot browse the web, run code, or manipulate files. But through the **Function Calling** mechanism, the LLM can "direct" external code to perform those operations.
 
@@ -83,7 +90,12 @@ For example:
 
 Agents can use many kinds of tools. Here are the common categories:
 
-```
+![The Agent toolbox](../assets/fig-05-toolbox.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 ┌───────────────────────────────────────────────────────────────┐
 │                     The Agent's toolbox                         │
 │                                                                │
@@ -107,6 +119,8 @@ Agents can use many kinds of tools. Here are the common categories:
 │                                                                │
 └───────────────────────────────────────────────────────────────┘
 ```
+
+</details>
 
 ### A Brief Introduction to Function Calling
 
@@ -246,7 +260,12 @@ Long-term memory lets the Agent remember information **across conversations**. I
 
 There are many ways to implement long-term memory:
 
-```
+![Ways to implement long-term memory](../assets/fig-06-long-term-memory.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 ┌──────────────────────────────────────────────────┐
 │         Ways to implement long-term memory        │
 │                                                   │
@@ -267,6 +286,8 @@ There are many ways to implement long-term memory:
 │                                                   │
 └──────────────────────────────────────────────────┘
 ```
+
+</details>
 
 > In **Chapter 5** we will specifically learn how to add a memory system to an Agent, including a complete implementation.
 
@@ -300,7 +321,12 @@ This is **task decomposition** — splitting one big task into several small ste
 
 **ReAct (Reasoning + Acting)** is currently the most popular Agent working pattern. Its core idea is to have the Agent **think while acting**:
 
-```
+![The ReAct loop](../assets/fig-07-react-intro.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 The ReAct loop:
 
          ┌──────────────────────────────────────┐
@@ -318,6 +344,8 @@ The ReAct loop:
     │         │
     └─────────┘
 ```
+
+</details>
 
 To understand it with a concrete example:
 
@@ -345,7 +373,12 @@ Round 3 - Answer: Shanghai is better! It is 28°C and cloudy, which is
 
 Put the four components together and you get a complete Agent architecture:
 
-```
+![Agent architecture overview](../assets/fig-08-agent-architecture.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
+```text
 ┌──────────────────────────────────────────────────────────────┐
 │                       AI Agent architecture                   │
 │                                                               │
@@ -386,6 +419,8 @@ Put the four components together and you get a complete Agent architecture:
 │                                                               │
 └──────────────────────────────────────────────────────────────┘
 ```
+
+</details>
 
 In one sentence:
 

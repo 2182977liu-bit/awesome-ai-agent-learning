@@ -44,7 +44,12 @@
 
 先建立心智模型。MCP 里有三个角色，别搞混：
 
-```
+![MCP 的三个角色](../assets/fig-14-mcp-roles.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
 ┌─────────────────────────────────────────────┐
 │  Host（宿主）                                │
 │  你用的那个 AI 应用：Claude Desktop / IDE /   │
@@ -62,6 +67,8 @@
     │ 文件系统 │   │ 数据库   │   │ GitHub  │
     └─────────┘   └─────────┘   └─────────┘
 ```
+
+</details>
 
 | 角色 | 是什么 | 谁来写 |
 |------|--------|--------|
@@ -276,7 +283,12 @@ print(asyncio.run(run("1234 加 5678 等于多少？")))
 
 老版本（`2025-11-25`）里，客户端要先 `initialize` 握手，拿到一个 `Mcp-Session-Id`，后续请求都带着它。这在单机上没问题，一上生产就麻烦：
 
-```
+![MCP 无状态化：旧 vs 新](../assets/fig-15-mcp-stateless.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
 【旧架构】                          【新架构】
                                   
   Client                            Client
@@ -290,6 +302,8 @@ print(asyncio.run(run("1234 加 5678 等于多少？")))
          │
     共享 Session 存储                （不需要共享存储）
 ```
+
+</details>
 
 粘性会话 + 共享 Session 存储，是典型的"能跑但难运维"。改成无状态之后，MCP Server 就是一个普通的 HTTP 服务，怎么扩缩容都行。
 

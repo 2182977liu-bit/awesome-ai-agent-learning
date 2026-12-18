@@ -85,7 +85,12 @@ Plan-and-Solve Agent：
 
 ### 流程图
 
-```
+![Plan-and-Solve 流程](../assets/fig-12-plan-and-solve.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
+```text
 ┌──────────────────────────────────────────────────┐
 │              Plan-and-Solve 流程                  │
 │                                                    │
@@ -113,6 +118,8 @@ Plan-and-Solve Agent：
 │                                                    │
 └──────────────────────────────────────────────────┘
 ```
+
+</details>
 
 ### 完整代码示例
 
