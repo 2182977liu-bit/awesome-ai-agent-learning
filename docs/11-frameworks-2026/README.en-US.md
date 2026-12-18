@@ -114,7 +114,7 @@ The facts in this section come from the LangGraph official repository's Releases
 
 > **Vendor announcement (not an industry standard)**: langgraph-cli 0.5.2 (2026-12-15) adds a deprecation warning to `langgraph up`, pointing to `langgraph dev` (requires `langgraph-api` >= 0.19.0) or `langgraph build` plus LangSmith / standalone deploys, and notes that `up` usage is billed as a self-hosted standalone Agent Server starting 2027-01-04 ([PR #10110](https://github.com/langchain-ai/langgraph/pull/10110)). This is LangChain adjusting its own product line and has nothing to do with other frameworks.
 
-**What this means for learners**: Chapter 14 of this tutorial (LangGraph in Practice, still planned) will target the 1.3.x API — that is, `stream(stream_mode=..., version="v2")` rather than v3 event streaming.
+**What this means for learners**: [Chapter 14](../14-langgraph/README.en-US.md) of this tutorial (LangGraph in Practice) targets the 1.3.x API — that is, `stream(stream_mode=..., version="v2")` rather than v3 event streaming.
 
 ---
 

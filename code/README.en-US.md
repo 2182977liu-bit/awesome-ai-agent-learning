@@ -58,6 +58,7 @@ If you are studying only one chapter, install just its dependencies:
 | Chapter 12 | `requests` |
 | Chapter 13 | `openai`, `opentelemetry-api`, `opentelemetry-sdk` |
 | Chapter 14 | `langgraph` (examples 1 and 2 need only this; example 3 also needs `langchain-openai`) |
+| Chapter 15 | None (standard library only; but needs a reachable Dify instance with a published Workflow app) |
 
 ## Directory to Chapter Mapping
 
@@ -76,6 +77,7 @@ If you are studying only one chapter, install just its dependencies:
 | `ch12_a2a/` | [Chapter 12](../docs/12-multi-agent-a2a/README.en-US.md) | A minimal A2A client |
 | `ch13_evals/` | [Chapter 13](../docs/13-agent-evals/README.en-US.md) | Stability metrics, trajectory checks, judge, self-check, instrumentation |
 | `ch14_langgraph/` | [Chapter 14](../docs/14-langgraph/README.en-US.md) | A minimal graph, persistence and interrupt, a hand-built ReAct graph |
+| `ch15_dify/` | [Chapter 15](../docs/15-dify/README.en-US.md) | Blocking and streaming SSE calls to a Dify Workflow (needs a Dify instance) |
 
 > Note: the scripts in this directory are generated from the **Chinese** documents, so the comments and prompt strings inside them are in Chinese. The English documents carry the same code with comments and prompts translated to English.
 

@@ -459,7 +459,7 @@ create_react_agent has been moved to `langchain.agents`. Please update your impo
 - 回到[第11章 11.3](../11-frameworks-2026/README.md)，看 LangGraph 1.3 的版本变化与"按场景选型"
 - 重读[第10章 上下文工程](../10-context-engineering/README.md)：图里的每个节点该看到多少上下文，由你决定
 - 用[第13章 评估](../13-agent-evals/README.md)的方法给这张图写几条硬约束测试（例如"没有人工批准就不能进入发布节点"）
-- 下一章（计划中）：第15章 Dify 与低代码平台 —— 代码优先的图 vs 拖拽式工作流，怎么取舍
+- 下一章：[第15章 Dify 与低代码平台](../15-dify/README.md) —— 代码优先的图 vs 拖拽式工作流，怎么取舍
 
 ---
 

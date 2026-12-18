@@ -58,6 +58,7 @@ pip install -r requirements.txt
 | 第12章 | `requests` |
 | 第13章 | `openai`、`opentelemetry-api`、`opentelemetry-sdk` |
 | 第14章 | `langgraph`（示例 1、2 只需它；示例 3 另需 `langchain-openai`） |
+| 第15章 | 无（只用标准库；但需要可访问的 Dify 实例与已发布的 Workflow 应用） |
 
 ## 目录与章节对照
 
@@ -76,6 +77,7 @@ pip install -r requirements.txt
 | `ch12_a2a/` | [第12章](../docs/12-multi-agent-a2a/README.md) | 最小 A2A 客户端 |
 | `ch13_evals/` | [第13章](../docs/13-agent-evals/README.md) | 稳定性指标、轨迹检查、裁判、自检、埋点 |
 | `ch14_langgraph/` | [第14章](../docs/14-langgraph/README.md) | 最小图、持久化与 interrupt、手搭 ReAct 图 |
+| `ch15_dify/` | [第15章](../docs/15-dify/README.md) | Dify Workflow 的阻塞调用与流式 SSE 调用（需 Dify 实例） |
 
 ## 几个可以直接跑、不需要密钥的例子
 

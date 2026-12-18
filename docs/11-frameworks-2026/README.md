@@ -114,7 +114,7 @@ MCP 在 2025 年 12 月被 Anthropic 捐给 Linux Foundation 旗下的 Agentic A
 
 > **厂商公告（不是行业标准）**：langgraph-cli 0.5.2（2026-12-15）为 `langgraph up` 加了弃用警告，指向 `langgraph dev`（需 `langgraph-api` ≥ 0.19.0）或 `langgraph build` + LangSmith / 独立部署，并提示自 2027-01-04 起 `up` 的使用按自托管独立 Agent Server 计费（[PR #10110](https://github.com/langchain-ai/langgraph/pull/10110)）。这是 LangChain 对自家产品线的调整，与其他框架无关。
 
-**对学习者的影响**：本教程第 14 章（LangGraph 实战，仍在计划中）将以 1.3.x 的 API 为准，也就是 `stream(stream_mode=..., version="v2")` 这一套，而不是 v3 事件流。
+**对学习者的影响**：本教程[第 14 章](../14-langgraph/README.md)（LangGraph 实战）以 1.3.x 的 API 为准，也就是 `stream(stream_mode=..., version="v2")` 这一套，而不是 v3 事件流。
 
 ---
 

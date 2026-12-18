@@ -459,7 +459,7 @@ One-sentence summary:
 - Go back to [Chapter 11, section 11.3](../11-frameworks-2026/README.en-US.md) for the LangGraph 1.3 version changes and "choosing by scenario"
 - Re-read [Chapter 10, Context Engineering](../10-context-engineering/README.en-US.md): how much context each node in the graph sees is up to you
 - Use the methods from [Chapter 13, Evaluation](../13-agent-evals/README.en-US.md) to write a few hard-constraint tests for this graph (e.g. "the publish node cannot run without human approval")
-- Next chapter (planned): Chapter 15, Dify & Low-Code Platforms — code-first graphs vs drag-and-drop workflows, and how to choose
+- Next chapter: [Chapter 15, Dify and Low-Code Platforms](../15-dify/README.en-US.md) — code-first graphs vs drag-and-drop workflows, and how to choose
 
 ---
 

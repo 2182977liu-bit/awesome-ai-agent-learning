@@ -264,7 +264,7 @@ MCP 发布 `2026-07-28` 规范，把协议内核改成**无状态**，这是它�
 **框架**
 
 - **LangGraph**：用图结构编排 Agent 流程，支持状态持久化与人机协作。→ [第14章](../14-langgraph/README.md)
-- **Dify**：低代码 Agent / 工作流平台。→ 第15章（计划中）
+- **Dify**：低代码 Agent / 工作流平台。→ [第15章](../15-dify/README.md)
 - 其他常见框架还有 CrewAI、AutoGen（已归档）、OpenAI Agents SDK、Claude Agent SDK、Google ADK、Pydantic AI、smolagents、Strands、Mastra 等，对照见 [第11章](../11-frameworks-2026/README.md)。
 
 **几个容易混的词**

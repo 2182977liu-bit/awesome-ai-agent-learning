@@ -16,7 +16,7 @@
 
 [🚀 快速开始](#快速开始) · [🗺️ 学习路线图](#学习路线图) · [💻 可运行代码](code/README.md) · [🔥 2026 必读](#2026-年这几件事你必须知道) · [❓ 常见问题](#常见问题) · [🤝 参与贡献](#贡献指南)
 
-**14 章已完成 · 44 个可运行脚本 · 160 个文档代码块 CI 校验 · 中英双语 · 每一步都有中文注释**
+**15 章已完成 · 46 个可运行脚本 · 164 个文档代码块 CI 校验 · 中英双语 · 每一步都有中文注释**
 
 </div>
 
@@ -34,7 +34,7 @@
 
 这个教程和其他教程最大的区别在于：它是**保姆级**的、**从零开始**的、**每一步都可运行**的中文内容。不会假设你已经懂了什么，不会跳过任何关键步骤，不会用一堆术语把你绕晕。每一行代码都有中文注释，每一个概念都有通俗的解释。
 
-> **关于内容来源**：本项目主体为中文原创。2026-11 新增的第 9–13 章采用**转译 + 多来源整合**方式写作 —— 以英文一手资料为事实依据，用中文重新组织重写，并补充原创的解释、代码与练习。2026-12 新增的第14章为原创章节，涉及版本与 API 行为的表述均对照官方文档与发布记录核对，并实际运行验证。每一章章首都标注了来源，逐篇的来源、改动与原创部分说明见 **[SOURCES.md](SOURCES.md)**。
+> **关于内容来源**：本项目主体为中文原创。2026-11 新增的第 9–13 章采用**转译 + 多来源整合**方式写作 —— 以英文一手资料为事实依据，用中文重新组织重写，并补充原创的解释、代码与练习。2026-12 新增的第14、15章为原创章节，涉及版本与 API 行为的表述均对照官方文档与发布记录核对：第14章示例做了实际运行验证；第15章示例仅用本地 mock 服务验证，未连接真实 Dify 实例（详见各章说明）。每一章章首都标注了来源，逐篇的来源、改动与原创部分说明见 **[SOURCES.md](SOURCES.md)**。
 
 ## 你将收获
 
@@ -102,7 +102,7 @@
 |------|------|----------|------|
 | 第13章 | [Agent 评估与可观测性](docs/13-agent-evals/README.md) | pass@k vs pass^k、轨迹硬约束、LLM 裁判、评测仪器误差、OTel GenAI | ✅ 整合 |
 | 第14章 | [LangGraph 实战](docs/14-langgraph/README.md) | StateGraph、Reducer、checkpointer 持久化、interrupt 人机协作、v2 流式 | ✅ 原创 |
-| 第15章 | [Dify 与低代码平台](docs/15-dify/README.md) | 低代码 Agent、工作流编排、与代码优先方案的取舍 | ⏳ 计划中 |
+| 第15章 | [Dify 与低代码平台](docs/15-dify/README.md) | Workflow/Chatflow、Docker Compose 自部署、Service API 阻塞与流式调用、DSL、许可证与取舍 | ✅ 原创 |
 | 第16章 | [RAG 知识库 Agent](docs/16-rag-agent/README.md) | 文档解析、向量检索、知识问答 | ⏳ 计划中 |
 | 毕业项目 | [智能研究助手](docs/17-capstone/README.md) | 综合运用所有技术，构建完整 Agent 应用 | ⏳ 计划中 |
 
@@ -139,7 +139,7 @@ export MODEL="gpt-6.2-sol"
 # 4. 开始学习！新手从第1章开始；有基础的可以直接跳到第9章看 2026 的新东西
 ```
 
-**文档之外，还有一份能直接运行的代码。** [`code/`](code/README.md) 目录收录了 44 个示例脚本，由工具从各章 Markdown 中抽取生成，CI 保证两者永远一致：
+**文档之外，还有一份能直接运行的代码。** [`code/`](code/README.md) 目录收录了 46 个示例脚本，由工具从各章 Markdown 中抽取生成，CI 保证两者永远一致：
 
 ```bash
 # 不需要密钥就能跑的两个例子
@@ -164,7 +164,7 @@ python tools/check_repo.py
 
 ## 推荐学习资源
 
-以下资源均于 **2026-12-16** 通过 GitHub API 核实过状态（Star / 归档 / 最近推送）。
+以下资源均于 **2026-12-16** 通过 GitHub API 核实过状态（Star / 归档 / 最近推送；Dify 行于 **2026-12-18** 复测）。
 
 ### 系统教程
 
@@ -202,7 +202,7 @@ python tools/check_repo.py
 | Pydantic AI | 类型安全 Python Agent | 21.7k | 2026-12-16 | [GitHub](https://github.com/pydantic/pydantic-ai) |
 | smolagents | 极简 code-agent，适合读源码学习 | 30.8k | 2026-12-15 | [GitHub](https://github.com/huggingface/smolagents) |
 | Mastra | TypeScript 全栈 Agent 框架 | 30.2k | 2026-12-16 | [GitHub](https://github.com/mastra-ai/mastra) |
-| Dify | 开源 LLM 应用开发平台 | 163.1k | 2026-12-16 | [GitHub](https://github.com/langgenius/dify) |
+| Dify | 开源 LLM 应用开发平台 | 163.3k | 2026-12-18 | [GitHub](https://github.com/langgenius/dify) |
 | ⚠️ Microsoft AutoGen | **已归档（只读）**，新项目请改用 Microsoft Agent Framework | 62.0k | 2026-11-12 | [GitHub](https://github.com/microsoft/autogen) |
 | MetaGPT | 多 Agent 元编程框架（更新已放缓） | 71.8k | 2026-01-21 | [GitHub](https://github.com/FoundationAgents/MetaGPT) |
 | Langchain-Chatchat | 中文知识库问答（近一年未更新，谨慎选用） | 38.7k | 2025-11-10 | [GitHub](https://github.com/chatchat-space/Langchain-Chatchat) |
@@ -240,7 +240,7 @@ python tools/check_repo.py
 
 分两层说，不含糊：
 
-- **有机制保障的部分**：CI 对全部 160 个文档代码块（中英合计）和 `code/` 下 44 个脚本做语法编译检查，并校验文档与代码同步、内部链接有效、配置约定统一。每次 push 和 PR 都会跑。
+- **有机制保障的部分**：CI 对全部 164 个文档代码块（中英合计）和 `code/` 下 46 个脚本做语法编译检查，并校验文档与代码同步、内部链接有效、配置约定统一。每次 push 和 PR 都会跑。
 - **没有机制保障的部分**：CI **不会**真的调用 LLM API 或启动服务去执行这些脚本（那需要密钥和外部服务）。所以"在你的环境上一次跑通"仍需自己验证。
 
 遇到跑不通的情况请提 Issue，附上章节、报错和你的环境 —— 我们不会把"未验证"说成"已验证"。配置约定见 [code/README.md](code/README.md)。
@@ -281,6 +281,7 @@ python tools/check_repo.py
 
 | 日期 | 内容 |
 |------|------|
+| 2026-12-18 | **新增第15章《Dify 与低代码平台》**（中英双语）：Workflow / Chatflow、Dify DSL 与 `.ifpkg` 应用包、Docker Compose 自部署、Service API 阻塞与流式两种调用（2 个只用标准库的示例脚本，已用本地 mock 服务验证请求与解析，未接真实 Dify 实例）、1.21.0 新特性与破坏性变更、修改版 Apache 2.0 许可证边界、低代码与代码优先的取舍；`code/ch15_dify/` 新增脚本；路线图第15章状态改为 ✅；来源登记进 SOURCES |
 | 2026-12-17 | **第1章新增 1.6 节“2026 热门 Agent 术语速查表”**（中英双语，原 1.6–1.8 顺延为 1.7–1.9）；**全仓库模型引用刷新**：第2章常见模型表与平台配置表、第5章上下文窗口表、第4章踩坑说明更新至 2026-12 各厂商官方文档版本，各章代码默认 `MODEL` 由 `gpt-4o-mini` 改为 `gpt-6.2-sol`（第8章由 `gpt-4o` 改为 `gpt-6.3-astra`），DeepSeek 改用 `deepseek-flash`（旧名 `deepseek-chat` 已于 2026-07-24 停用），来源与核对日期登记在 SOURCES |
 | 2026-12-17 | **新增第14章《LangGraph 实战》**（中英双语）：State / Reducer / 超步、checkpointer 与 `thread_id`、`interrupt()` + `Command(resume=...)` 人机协作、手搭 ReAct 图、`version="v2"` 流式；3 个示例脚本登记进 `code/ch14_langgraph/`（其中 2 个无需密钥、已在 langgraph 1.3.4 实测，3 号示例用脚本化假模型验证）；路线图第14章状态改为 ✅；来源与验证说明同步登记进 SOURCES |
 | 2026-12-14 | **全站英文版**：第 1–13 章新增 `README.en-US.md`（中文原文保留，页首加语言切换），新增 `SOURCES.en-US.md`、`CONTRIBUTING.en-US.md`、`code/README.en-US.md` 与英文 Issue/PR 模板；英文版正文、代码注释与提示词一并译为英文，`code/` 下脚本仍由中文文档生成（保留中文注释） |

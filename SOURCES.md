@@ -161,6 +161,32 @@
 
 ---
 
+### 第15章：Dify 与低代码平台（2026-12-18 新增）
+
+- **路径**：`docs/15-dify/README.md`（英文版 `docs/15-dify/README.en-US.md`）
+- **性质**：原创写作 + 一手来源核对（不是转译）；示例代码为原创
+- **来源**：
+
+| 来源 | 许可/性质 | 本章用到的内容 |
+|------|----------|---------------|
+| [Dify GitHub 仓库](https://github.com/langgenius/dify) · [Releases](https://github.com/langgenius/dify/releases) · [1.21.0 发布说明](https://github.com/langgenius/dify/releases/tag/1.21.0) | 官方仓库 + 发布记录（GitHub API 实测 2026-12-18） | 实测 163,251 Star / 25,873 Fork、未归档、`pushed_at=2026-12-18T02:37:01Z`、GitHub 识别许可证为 `Other`/`NOASSERTION`；最新 Release **1.21.0**（2026-12-11），此前 1.20.0（11-18）、1.19.0（11-04）、1.18.0（10-23）；1.21.0 的 Dify MCP server、External Agents（BYOA，发布说明原文写 A2A 1.0 agents，需 `worker_external_agents` 服务）、Chatflow Agent 节点与单工具调用上限、CSV 日志导出、Dify App Builder（Alpha，`DIFY_BUILDER_ENABLED=false` 默认关闭）；破坏性变更：`DIFY_AGENT_API_TOKEN` 为空时受保护 `dify-agent` 路由返回 HTTP 503、移除 `flask export-app-messages` 改为 `flask export-app-logs`、MySQL 固定 `READ COMMITTED` 且要求 `binlog_format` 为 `ROW`/`MIXED`、移除 `NEXT_PUBLIC_ENABLE_AGENT_V2_IN_CHATFLOW`、`dev/start-worker --env-file` 改按 dotenv 解析 |
+| [Dify LICENSE 原文](https://github.com/langgenius/dify/blob/main/LICENSE) | 官方许可证原文 | 修改版 Apache 2.0：允许商用；未经书面授权不得用 Dify 源码运营多租户环境（一个 workspace 视为一个 tenant）；使用前端（源码 `web/` 目录或 Docker `web` 镜像）不得移除/修改 LOGO 与版权信息；贡献者条款；其余遵循 Apache 2.0 |
+| [Dify 文档：核心概念](https://docs.dify.ai/zh/learn/key-concepts) · [Workflow 与 Chatflow](https://docs.dify.ai/zh/cloud/use-dify/build/workflow-chatflow) | 官方文档 | 应用类型（主推 Workflow / Chatflow，另有聊天机器人、Agent、文本生成器，共用工作流引擎）；Workflow 单轮执行、Chatflow 每轮触发；起始/结束节点差异；Dify DSL 为 YAML（不含日志与知识库），1.18.0 起导出 `.ifpkg` 应用包 |
+| [Dify 文档：Docker Compose 部署](https://docs.dify.ai/zh/self-host/quick-start/docker-compose) | 官方文档 | 最低 2 核 / 4 GiB、Docker Compose ≥ 2.35.0；克隆 release 标签、`cp .env.example .env`、`openssl rand -hex 32` 设置 `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN`、`docker compose up -d`、访问 `http://localhost/install`、`EXPOSE_NGINX_PORT` |
+| [Dify 文档：API 快速开始](https://docs.dify.ai/zh/api-reference/guides/get-started) · [执行工作流](https://docs.dify.ai/zh/api-reference/workflow-runs/run-workflow) · [处理流式响应](https://docs.dify.ai/zh/api-reference/guides/streaming) | 官方文档 + OpenAPI | 已发布应用即 REST API；App API Key 与 Bearer 认证；Cloud 基础地址 `https://api.dify.ai/v1`，自部署替换；`POST /workflows/run` 的 `inputs` / `response_mode`（`blocking`/`streaming`）/ `user`；阻塞响应字段 `workflow_run_id`、`data.status`/`outputs`/`elapsed_time`/`total_tokens`；SSE 第一帧为 `ping`、只解析 `data: ` 行、Workflow 输出取 `workflow_finished.data.outputs`、流内 `error` 事件时 HTTP 仍为 200、`task_id` 与 `workflow_run_id` 区别及恢复事件流接口 |
+| [Dify 文档：MCP 服务器](https://docs.dify.ai/zh/cloud/use-dify/publish/publish-mcp) · [连接外部 Agent](https://docs.dify.ai/zh/cloud/use-dify/build/new-agent/external-agents) | 官方文档 | 应用「访问入口」的 MCP 服务卡片默认禁用，开启后生成唯一 MCP 服务器地址；外部 Agent 通过 A2A 接入，由所有者/管理员管理，需 Agent Card URL 与可选 Bearer 令牌（其他认证不支持），测试最多等 10 分钟 |
+| [Dify 文档：知识库概览](https://docs.dify.ai/zh/use-dify/knowledge/overview) · [集成 OpenTelemetry](https://docs.dify.ai/zh/use-dify/monitor/integrations/integrate-opentelemetry) | 官方文档 | Agent 知识库与经典知识库两类及其适用应用；追踪通过 OpenTelemetry（OTLP over HTTP，非 gRPC）发送，每个应用独立配置且同一时间只能发往一个供应商 |
+
+- **原创部分**：全部讲解与整理（"三个问题"、代码优先 vs 低代码对照表与混合架构建议）；两个示例脚本（`01_run_workflow.py`、`02_stream_workflow.py`）；15.5 节示意输出；14 条踩坑记录；三道练习；小结表。
+- **验证记录（2026-12-18）**：
+  - 仓库数据通过 GitHub API 实测（163,251 Star / 25,873 Fork / `archived=false` / `pushed_at=2026-12-18T02:37:01Z` / 最新 release 1.21.0）；1.21.0 发布说明与 LICENSE 读取自 GitHub 原文；
+  - 本章新增外链逐一用 HTTP 请求检查可访问（全部返回 200，最终地址记录在正文链接中）；
+  - 两个脚本通过 ast 语法检查，仅用 Python 标准库；作者用本地 mock HTTP 服务模拟 `POST /workflows/run` 的阻塞响应与 SSE 事件流，验证请求路径、请求头、请求体与响应解析逻辑符合官方 OpenAPI 文档；
+  - **未实际运行验证的部分（如实标注）**：作者没有在当前环境自部署 Dify，也没有连接真实 Dify 实例或调用真实模型运行两个示例；15.4 节命令逐条来自官方自部署文档但未实际执行；1.21.0 新功能与破坏性变更归纳自厂商发布说明，未在真实实例上逐项复现；示意输出为按官方响应结构编写的示例，不是实跑输出。
+- **改动说明**：本章为路线图中标记 ⏳ 的第15章首次成稿；同步把 `tools/check_repo.py` 的 `PLANNED_DIRS` 移除 `15-dify`；根 README 中英文第15章状态改为 ✅ 并更新统计为 15 章 / 46 个脚本 / 164 个代码块（含中英代码块）与更新日志；`tools/code_manifest.json` 登记 2 个代码块并重新生成 `code/ch15_dify/`；`code/README*.md` 增加第15章依赖与目录说明（无新增第三方依赖，`requirements.txt` 不变）；根 README 资源表 Dify 行按 2026-12-18 实测更新为 163.3k / 2026-12-18 并注明复测日期；第1章 1.6 节 Dify 术语由“第15章（计划中）”改为链接到第15章；第14章末尾“下一章（计划中）”改为第15章链接；第11章 11.3 节此前仍写“第 14 章（仍在计划中）”的过时表述改为链接到已完成的第14章。
+
+---
+
 ### 第1章 1.5 节：Agent 发展历程（局部更新）
 
 - **路径**：`docs/01-what-is-agent/README.md`
@@ -227,7 +253,7 @@
 - 第7章 让 Agent 学会规划
 - 第8章 Agent 行为工程
 
-第14章（2026-12-17 新增）为原创章节，不属于转译；其来源与验证记录见上文。
+第14章（2026-12-17 新增）、第15章（2026-12-18 新增）为原创章节，不属于转译；其来源与验证记录见上文。
 
 ---
 
@@ -243,6 +269,7 @@
 
 - 本次更新的核查日期：**2026-11-23**。
 - 第14章（LangGraph 实战）的核查与实测日期：**2026-12-17**。
+- 第15章（Dify 与低代码平台）的核查日期：**2026-12-18**；仓库数据为当日 GitHub API 实测，接口与许可证对照官方文档与仓库原文核对；两个示例脚本仅用本地 mock 服务验证，**未连接真实 Dify 实例运行**。
 - 全仓库模型名称与默认模型（第2章、第5章及各章代码默认值）的核查日期：**2026-12-17**，仅依据各厂商官方文档，未用真实 API Key 调用新模型验证。
 - 协议版本、仓库状态、产品退役计划均可能变化。正文中的版本号与状态请以对应官方页面为准。
 - 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。

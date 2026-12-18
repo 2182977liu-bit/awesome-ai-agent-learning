@@ -9,7 +9,7 @@
 
 **简体中文**：[README.md](README.md) | **English** (this page)
 
-> This is the English edition of the README. **Every chapter also has a full English edition** (`docs/*/README.en-US.md`), sitting side by side with the original Chinese chapter; each page carries a language switcher at the top. One exception: the 44 scripts under `code/` are generated from the Chinese documents, so their comments and prompt strings stay in Chinese.
+> This is the English edition of the README. **Every chapter also has a full English edition** (`docs/*/README.en-US.md`), sitting side by side with the original Chinese chapter; each page carries a language switcher at the top. One exception: the 46 scripts under `code/` are generated from the Chinese documents, so their comments and prompt strings stay in Chinese.
 
 ## Foreword
 
@@ -23,7 +23,7 @@ One event in 2026 makes the value of this approach especially clear: **OpenAI an
 
 The biggest difference between this tutorial and others: it is **hand-holding step-by-step**, **starts from zero**, and **every step is runnable**. It will not assume you already know something, will not skip any critical step, and will not bury you in jargon. Every line of code has Chinese comments, and every concept has a plain-language explanation.
 
-> **About content sources**: the project is primarily original Chinese content. Chapters 9–13, added in 2026-11, were written by **translating and integrating multiple primary sources** — English first-party materials serve as the factual basis, reorganized and rewritten in Chinese, with original explanations, code, and exercises added. Chapter 14, added in 2026-12, is an original chapter: statements about versions and API behavior were checked against official documentation and release records, and its examples were actually run. Each chapter lists its sources at the top; per-chapter details of sources, changes, and original parts are recorded in **[SOURCES.en-US.md](SOURCES.en-US.md)**.
+> **About content sources**: the project is primarily original Chinese content. Chapters 9–13, added in 2026-11, were written by **translating and integrating multiple primary sources** — English first-party materials serve as the factual basis, reorganized and rewritten in Chinese, with original explanations, code, and exercises added. Chapter 14 and Chapter 15, added in 2026-12, are original chapters: statements about versions and API behavior were checked against official documentation and release records. Chapter 14's examples were actually run; Chapter 15's examples were verified only with a local mock server, not against a real Dify instance (see each chapter for details). Each chapter lists its sources at the top; per-chapter details of sources, changes, and original parts are recorded in **[SOURCES.en-US.md](SOURCES.en-US.md)**.
 
 ## What You Will Gain
 
@@ -91,7 +91,7 @@ Ch 1-3          Ch 4-8          Ch 9-10                 Ch 11-12             Ch 
 |------|------|----------|------|
 | Ch 13 | [Agent Evaluation & Observability](docs/13-agent-evals/README.en-US.md) | pass@k vs pass^k, hard trajectory constraints, LLM-as-judge, measurement error, OTel GenAI | ✅ integrated |
 | Ch 14 | [LangGraph in Practice](docs/14-langgraph/README.en-US.md) | StateGraph, reducers, checkpointer persistence, interrupt human-in-the-loop, v2 streaming | ✅ original |
-| Ch 15 | [Dify & Low-Code Platforms](docs/15-dify/README.md) | Low-code agents, workflow orchestration, trade-offs vs code-first | ⏳ planned |
+| Ch 15 | [Dify & Low-Code Platforms](docs/15-dify/README.en-US.md) | Workflow/Chatflow, Docker Compose self-hosting, Service API blocking and streaming, DSL, license, trade-offs | ✅ original |
 | Ch 16 | [RAG Knowledge-Base Agent](docs/16-rag-agent/README.md) | Document parsing, vector retrieval, knowledge Q&A | ⏳ planned |
 | Capstone | [Intelligent Research Assistant](docs/17-capstone/README.md) | Combine everything into a complete Agent application | ⏳ planned |
 
@@ -130,7 +130,7 @@ export MODEL="gpt-6.2-sol"
 #    experienced readers can jump straight to Chapter 9 for what's new in 2026.
 ```
 
-**Beyond the docs, there is a directly runnable code directory.** [`code/`](code/README.en-US.md) contains 44 example scripts extracted from the chapter Markdown by tooling; CI guarantees the two stay in sync:
+**Beyond the docs, there is a directly runnable code directory.** [`code/`](code/README.en-US.md) contains 46 example scripts extracted from the chapter Markdown by tooling; CI guarantees the two stay in sync:
 
 ```bash
 # Two examples that run without any API key
@@ -155,7 +155,7 @@ If you last studied Agents in 2024–2025, the following five changes will direc
 
 ## Recommended Learning Resources
 
-All entries below were verified via the GitHub API on **2026-12-16** (stars / archived status / last push).
+All entries below were verified via the GitHub API on **2026-12-16** (stars / archived status / last push; the Dify row was re-measured on **2026-12-18**).
 
 ### Systematic Tutorials
 
@@ -193,7 +193,7 @@ All entries below were verified via the GitHub API on **2026-12-16** (stars / ar
 | Pydantic AI | Type-safe Python agents | 21.7k | 2026-12-16 | [GitHub](https://github.com/pydantic/pydantic-ai) |
 | smolagents | A minimalist code-agent, great for reading the source | 30.8k | 2026-12-15 | [GitHub](https://github.com/huggingface/smolagents) |
 | Mastra | A full-stack TypeScript agent framework | 30.2k | 2026-12-16 | [GitHub](https://github.com/mastra-ai/mastra) |
-| Dify | Open-source LLM application development platform | 163.1k | 2026-12-16 | [GitHub](https://github.com/langgenius/dify) |
+| Dify | Open-source LLM application development platform | 163.3k | 2026-12-18 | [GitHub](https://github.com/langgenius/dify) |
 | ⚠️ Microsoft AutoGen | **Archived (read-only)**; use the Microsoft Agent Framework for new projects | 62.0k | 2026-11-12 | [GitHub](https://github.com/microsoft/autogen) |
 | MetaGPT | Multi-agent meta-programming framework (updates have slowed) | 71.8k | 2026-01-21 | [GitHub](https://github.com/FoundationAgents/MetaGPT) |
 | Langchain-Chatchat | Chinese knowledge-base Q&A (no updates for a year; choose with care) | 38.7k | 2025-11-10 | [GitHub](https://github.com/chatchat-space/Langchain-Chatchat) |
@@ -231,7 +231,7 @@ No. Chapters 1–8 cover principles and hand-written implementations, which have
 
 Two layers, stated plainly:
 
-- **What is mechanically guaranteed**: CI compiles every documentation code block and all 44 scripts under `code/`, and verifies doc-code sync, internal links, and configuration conventions. It runs on every push and PR.
+- **What is mechanically guaranteed**: CI compiles every documentation code block (164 in total across Chinese and English) and all 46 scripts under `code/`, and verifies doc-code sync, internal links, and configuration conventions. It runs on every push and PR.
 - **What is not mechanically guaranteed**: CI does **not** actually call LLM APIs or start services to execute these scripts (that would require keys and external services). So "runs on your machine on the first try" still needs your own verification.
 
 If something fails to run, please open an Issue with the chapter, the error, and your environment — we will never claim "verified" for something unverified. Configuration conventions are in [code/README.en-US.md](code/README.en-US.md).
@@ -272,6 +272,7 @@ python tools/check_repo.py
 
 | Date | Content |
 |------|------|
+| 2026-12-18 | **Added Chapter 15, Dify and Low-Code Platforms** (Chinese + English): Workflow / Chatflow, Dify DSL and `.ifpkg` app packages, Docker Compose self-hosting, blocking and streaming calls to the Service API (2 standard-library example scripts verified with a local mock server, not against a real Dify instance), 1.21.0 features and breaking changes, the modified Apache 2.0 license boundaries, and low-code vs code-first trade-offs; new scripts under `code/ch15_dify/`; Chapter 15 marked ✅ on the roadmap; sources registered in SOURCES |
 | 2026-12-17 | **Added Chapter 1, section 1.6 "A Quick Reference to the Hot Agent Terms of 2026"** (Chinese + English; former sections 1.6–1.8 renumbered 1.7–1.9); **repository-wide model reference refresh**: Chapter 2's common-models table and platform configuration table, Chapter 5's context-window table, and Chapter 4's pitfall note updated to the December 2026 official vendor docs; the default `MODEL` in code examples changed from `gpt-4o-mini` to `gpt-6.2-sol` (Chapter 8 from `gpt-4o` to `gpt-6.3-astra`), and DeepSeek now uses `deepseek-flash` (the old `deepseek-chat` was retired on 2026-07-24); sources and check date recorded in SOURCES |
 | 2026-12-17 | **Added Chapter 14, LangGraph in Practice** (Chinese + English): State / Reducer / super-steps, checkpointer and `thread_id`, `interrupt()` + `Command(resume=...)` human-in-the-loop, a hand-built ReAct graph, and `version="v2"` streaming; 3 example scripts registered under `code/ch14_langgraph/` (two require no key and were actually run on langgraph 1.3.4; example 3 was verified with a scripted fake model); Chapter 14 marked ✅ on the roadmap; sources and verification notes registered in SOURCES |
 | 2026-12-14 | **Full English edition**: added `README.en-US.md` for Chapters 1–13 (the Chinese originals are kept, with a language switcher at the top of each page), plus `SOURCES.en-US.md`, `CONTRIBUTING.en-US.md`, `code/README.en-US.md`, and English Issue/PR templates; the English prose, code comments, and prompt strings are all translated, while the scripts under `code/` are still generated from the Chinese documents (Chinese comments kept) |

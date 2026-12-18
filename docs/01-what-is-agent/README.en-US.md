@@ -268,7 +268,7 @@ This history gives you two judgments:
 **Frameworks**
 
 - **LangGraph**: orchestrating Agent flows as a graph, with state persistence and human-in-the-loop support. → [Chapter 14](../14-langgraph/README.en-US.md)
-- **Dify**: a low-code Agent / workflow platform. → Chapter 15 (planned)
+- **Dify**: a low-code Agent / workflow platform. → [Chapter 15](../15-dify/README.en-US.md)
 - Other common frameworks include CrewAI, AutoGen (archived), OpenAI Agents SDK, Claude Agent SDK, Google ADK, Pydantic AI, smolagents, Strands, Mastra, and more; see the comparison in [Chapter 11](../11-frameworks-2026/README.en-US.md).
 
 **A few easily confused terms**

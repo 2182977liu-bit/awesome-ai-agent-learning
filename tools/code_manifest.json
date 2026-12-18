@@ -56,6 +56,9 @@
 
     { "doc": "docs/14-langgraph/README.md", "block": 1, "out": "code/ch14_langgraph/01_min_graph.py" },
     { "doc": "docs/14-langgraph/README.md", "block": 2, "out": "code/ch14_langgraph/02_checkpoint_interrupt.py" },
-    { "doc": "docs/14-langgraph/README.md", "block": 3, "out": "code/ch14_langgraph/03_react_graph.py" }
+    { "doc": "docs/14-langgraph/README.md", "block": 3, "out": "code/ch14_langgraph/03_react_graph.py" },
+
+    { "doc": "docs/15-dify/README.md", "block": 0, "out": "code/ch15_dify/01_run_workflow.py" },
+    { "doc": "docs/15-dify/README.md", "block": 1, "out": "code/ch15_dify/02_stream_workflow.py" }
   ]
 }

@@ -161,6 +161,32 @@ This file explains, chapter by chapter: **which chapter is translated/integrated
 
 ---
 
+### Chapter 15: Dify and Low-Code Platforms (added 2026-12-18)
+
+- **Path**: `docs/15-dify/README.md` (English edition: `docs/15-dify/README.en-US.md`)
+- **Nature**: original writing + first-hand source verification (not a translation); the example code is original
+- **Sources**:
+
+| Source | License / Nature | Used for |
+|------|----------|---------------|
+| [Dify GitHub repository](https://github.com/langgenius/dify) · [Releases](https://github.com/langgenius/dify/releases) · [1.21.0 release notes](https://github.com/langgenius/dify/releases/tag/1.21.0) | Official repository + release records (GitHub API measured 2026-12-18) | Measured 163,251 stars / 25,873 forks, not archived, `pushed_at=2026-12-18T02:37:01Z`, GitHub detects license as `Other`/`NOASSERTION`; latest release **1.21.0** (2026-12-11), preceded by 1.20.0 (11-18), 1.19.0 (11-04), 1.18.0 (10-23); 1.21.0's Dify MCP server, External Agents (BYOA, release notes literally say "A2A 1.0 agents", requires the `worker_external_agents` service), Chatflow Agent nodes and per-tool call caps, CSV log export, Dify App Builder (Alpha, off by default via `DIFY_BUILDER_ENABLED=false`); breaking changes: protected `dify-agent` routes return HTTP 503 when `DIFY_AGENT_API_TOKEN` is unset/blank, `flask export-app-messages` removed in favor of `flask export-app-logs`, MySQL pinned to `READ COMMITTED` with `binlog_format` required to be `ROW`/`MIXED`, `NEXT_PUBLIC_ENABLE_AGENT_V2_IN_CHATFLOW` removed, `dev/start-worker --env-file` now parsed as dotenv |
+| [Dify LICENSE](https://github.com/langgenius/dify/blob/main/LICENSE) | Official license text | Modified Apache 2.0: commercial use allowed; without written authorization you may not use Dify source to operate a multi-tenant environment (one workspace = one tenant); using the frontend (source `web/` directory or Docker `web` image) you may not remove/modify the logo or copyright; contributor terms; otherwise Apache 2.0 |
+| [Dify docs: Key Concepts](https://docs.dify.ai/en/learn/key-concepts) · [Workflow & Chatflow](https://docs.dify.ai/en/cloud/use-dify/build/workflow-chatflow) | Official docs | App types (Workflow and Chatflow are the main ones; plus Chatbot, Agent, Text Generator on the same workflow engine); Workflow runs once, Chatflow triggers every turn; start/end node differences; Dify DSL is YAML (excluding logs and knowledge bases), exports are `.ifpkg` app packages since 1.18.0 |
+| [Dify docs: Deploy with Docker Compose](https://docs.dify.ai/en/self-host/quick-start/docker-compose) | Official docs | Minimum 2 CPU cores / 4 GiB RAM, Docker Compose ≥ 2.35.0; clone release tag, `cp .env.example .env`, `openssl rand -hex 32` to set `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN`, `docker compose up -d`, visit `http://localhost/install`, `EXPOSE_NGINX_PORT` |
+| [Dify docs: API Quick Start](https://docs.dify.ai/en/api-reference/guides/get-started) · [Run Workflow](https://docs.dify.ai/en/api-reference/workflow-runs/run-workflow) · [Handling streaming responses](https://docs.dify.ai/en/api-reference/guides/streaming) | Official docs + OpenAPI | Every published app is a REST API; App API Key and Bearer auth; Cloud base URL `https://api.dify.ai/v1`, replace for self-hosting; `POST /workflows/run` with `inputs` / `response_mode` (`blocking`/`streaming`) / `user`; blocking response fields `workflow_run_id`, `data.status`/`outputs`/`elapsed_time`/`total_tokens`; SSE first frame `ping`, only parse `data: ` lines, Workflow output in `workflow_finished.data.outputs`, in-stream `error` events keep HTTP 200, `task_id` vs `workflow_run_id` and the resume-events endpoint |
+| [Dify docs: MCP Server](https://docs.dify.ai/en/cloud/use-dify/publish/publish-mcp) · [Connect an External Agent](https://docs.dify.ai/en/cloud/use-dify/build/new-agent/external-agents) | Official docs | The MCP Service card on the app's Access tab is disabled by default and generates a unique MCP server URL when enabled; external agents connect over A2A, managed by owners/admins, require an Agent Card URL and optional Bearer token (other auth methods unsupported), tests wait up to 10 minutes |
+| [Dify docs: Knowledge overview](https://docs.dify.ai/en/cloud/use-dify/knowledge/overview) · [Integrate with OpenTelemetry](https://docs.dify.ai/en/cloud/use-dify/monitor/integrations/integrate-opentelemetry) | Official docs | Agent knowledge bases vs classic knowledge bases and which apps can use them; traces sent via OpenTelemetry (OTLP over HTTP, not gRPC), configured per app, one vendor at a time |
+
+- **Original parts**: all explanations and organization (the "three questions", the code-first vs low-code comparison table and hybrid architecture advice); the two example scripts (`01_run_workflow.py`, `02_stream_workflow.py`); the illustrative outputs in section 15.5; the 14 pitfall notes; the three exercises; the summary table.
+- **Verification log (2026-12-18)**:
+  - Repository data measured via GitHub API (163,251 stars / 25,873 forks / `archived=false` / `pushed_at=2026-12-18T02:37:01Z` / latest release 1.21.0); the 1.21.0 release notes and LICENSE were read from GitHub source text;
+  - Every new external link in this chapter was checked with an HTTP request (all returned 200; final URLs are recorded in the links);
+  - Both scripts pass the ast syntax check and use only the Python standard library; the author ran a local mock HTTP server simulating the blocking response and SSE event stream of `POST /workflows/run` to confirm that the request path, headers, body, and response parsing match the official OpenAPI docs;
+  - **What was not actually run (stated honestly)**: the author did not self-host Dify in this environment, and did not run the two examples against a real Dify instance or a real model; the commands in section 15.4 are taken line by line from the official self-hosting docs but were not executed; the 1.21.0 features and breaking changes are summarized from the vendor's release notes and were not individually reproduced on a live instance; the illustrative outputs are examples built from the official response structure, not real run results.
+- **Changes**: this is the first full draft of Chapter 15, previously marked ⏳ on the roadmap; `15-dify` was removed from `PLANNED_DIRS` in `tools/check_repo.py`; the Chapter 15 status in the Chinese and English root READMEs was changed to ✅ and the counts updated to 15 chapters / 46 scripts / 164 code blocks (Chinese + English combined) along with the changelog; 2 code blocks were registered in `tools/code_manifest.json` and `code/ch15_dify/` was regenerated; `code/README*.md` gained Chapter 15 dependencies and directory notes (no new third-party dependency, so `requirements.txt` is unchanged); the Dify row in both root README resource tables was updated from the 2026-12-18 measurement to 163.3k / 2026-12-18 with a note about the re-measurement date; the Dify term in Chapter 1, section 1.6 changed from "Chapter 15 (planned)" to a link to Chapter 15; the "next chapter (planned)" note at the end of Chapter 14 now links to Chapter 15; the stale "Chapter 14 (still planned)" wording in Chapter 11, section 11.3 was changed to a link to the finished Chapter 14.
+
+---
+
 ### Chapter 1, Section 1.5: The History of Agents (partial update)
 
 - **Path**: `docs/01-what-is-agent/README.md`
@@ -227,7 +253,7 @@ The following chapters are **entirely original**; this update did not change the
 - Chapter 7: Teaching Agents to Plan
 - Chapter 8: Agent Behavior Engineering
 
-Chapter 14 (added 2026-12-17) is an original chapter, not a translation; its sources and verification log are above.
+Chapter 14 (added 2026-12-17) and Chapter 15 (added 2026-12-18) are original chapters, not translations; their sources and verification logs are above.
 
 ---
 
@@ -243,6 +269,7 @@ Chapter 14 (added 2026-12-17) is an original chapter, not a translation; its sou
 
 - Verification date for this update: **2026-11-23**.
 - Verification and runtime date for Chapter 14 (LangGraph in Practice): **2026-12-17**.
+- Verification date for Chapter 15 (Dify and Low-Code Platforms): **2026-12-18**; repository data was measured via the GitHub API that day, and API and license statements were checked against official docs and repository source text; the two example scripts were verified only with a local mock server and were **not run against a real Dify instance**.
 - Verification date for repository-wide model names and default models (Chapter 2, Chapter 5, and code defaults): **2026-12-17**, based on official vendor documentation only; the new models were not called with a real API key.
 - Protocol versions, repository status, and product retirement plans may all change. For version numbers and status in the text, refer to the corresponding official pages.
 - We recommend that readers use [the script in Chapter 11, section 11.5](docs/11-frameworks-2026/README.en-US.md) to check repository activity themselves, rather than relying on snapshot numbers in any tutorial (including this project).
