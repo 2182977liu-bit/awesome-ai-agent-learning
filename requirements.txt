@@ -11,7 +11,7 @@
 
 # ---------- 第2、4-7章：LLM 调用与手写 Agent ----------
 openai>=1.40.0
-python-dotenv>=1.0.0
+python-dotenv>=1.2.4
 
 # ---------- 第9章、第18章：MCP ----------
 # 第18章按 python-sdk 2.x API（MCPServer）编写并在 2.3.0 实测；[cli] 提供 mcp 命令行工具
