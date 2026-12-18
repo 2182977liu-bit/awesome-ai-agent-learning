@@ -5,7 +5,7 @@
 
 > **📌 Source statement for this chapter (integration + translation)**
 > This chapter is **a multi-source integration**: the viewpoints in the English reviews and official docs below were cross-checked and then rewritten in Chinese, with contradictory or unverifiable claims removed.
-> The star counts, archive status, and last-push dates in the table were measured by the authors through the GitHub API on **2026-12-16** — they are not second-hand numbers.
+> The star counts, archive status, and last-push dates in the table were re-measured by the authors through the GitHub API on **2026-12-18** — they are not second-hand numbers.
 >
 > | Source | Used for |
 > |------|------|
@@ -46,7 +46,7 @@ If the last Agent tutorial you read was from 2024–2025, the following will ove
 
 ### ① AutoGen Is Archived
 
-**This is the most important fact in the chapter.** Microsoft's AutoGen repository is marked **archived (read-only)** on GitHub. The authors verified through the GitHub API on 2026-11-23 that the `archived` field of `microsoft/autogen` is `true`; re-checked on 2026-12-15 and 2026-12-16, it is still `true`.
+**This is the most important fact in the chapter.** Microsoft's AutoGen repository is marked **archived (read-only)** on GitHub. The authors verified through the GitHub API on 2026-11-23 that the `archived` field of `microsoft/autogen` is `true`; re-checked on 2026-12-15, 2026-12-16, and 2026-12-18, it is still `true`.
 
 Microsoft merged AutoGen and Semantic Kernel into the **Microsoft Agent Framework** — it inherits AutoGen's event-driven actor core plus Semantic Kernel's enterprise-grade pipeline; workflows are composed of executors with typed edges and executed in supersteps. ([source](https://www.splunk.com/en_us/blog/learn/agent-frameworks.html))
 
@@ -78,22 +78,22 @@ This confirms the path this tutorial has taken since Chapter 1: **understand the
 
 ## 11.3 A Side-by-Side Comparison of Mainstream Frameworks
 
-Stars / archive status / last push below are **GitHub API measurements on 2026-12-16**; architecture and positioning come from the sources listed above.
+Stars / archive status / last push below are **GitHub API re-measurements on 2026-12-18**; architecture and positioning come from the sources listed above.
 
 | Framework | Language | Orchestration model | Stars | Last push | License | Best for |
 |------|------|---------|------|---------|------|--------|
-| **LangGraph** | Python / TS | Directed graph + state machine, cycles allowed | 46.4k | 2026-12-15 | MIT | Complex stateful flows needing precise control flow, persistence, and resume-from-checkpoint |
-| **LangChain** | Python / TS | Components + integration layer | 150.8k | 2026-12-15 | MIT | The widest integration catalog, fast prototyping |
-| **Deep Agents** | Python / TS | Agent harness | 32.0k | 2026-12-16 | See repo | Long-running research/coding tasks where you want context management out of the box |
-| **OpenAI Agents SDK** | Python / TS | Lightweight agent loop + handoffs | 31.3k (Py) | 2026-12-16 | MIT | Mostly OpenAI; want minimal abstraction and clean agent handoffs |
-| **Claude Agent SDK** | Python / TS | Autonomous loop + Skills + subagents | 8.8k (Py) | 2026-12-16 | MIT | Long-running coding, OS-level automation, deep MCP usage |
-| **CrewAI** | Python | Role-based crews + Flows | 61.9k | 2026-12-16 | MIT | Modeling "a team of experts"; the fastest multi-agent prototype |
-| **Microsoft Agent Framework** | .NET / Python / Go | Graph + conversational, superstep execution | Go version 0.7k | 2026-12-15 | MIT | Azure / .NET stacks; the official successor to AutoGen and Semantic Kernel |
-| **Google ADK** | Python / Go / Java / Kotlin / TS | Graph execution engine since 2.0 | 22.7k (Py) | 2026-12-16 | Apache-2.0 | GCP-native, multimodal, multi-language teams; deepest A2A support |
-| **Pydantic AI** | Python | Type-safe agents + durable execution | 21.7k | 2026-12-16 | MIT | Already using Pydantic; want type safety and easy model swapping |
-| **Mastra** | TypeScript | Visual IDE + agent primitives | 30.2k | 2026-12-16 | See repo | Full-stack TypeScript teams |
-| **smolagents** | Python | Minimal code-agent | 30.8k | 2026-12-15 | Apache-2.0 | Want to read every line of the source; teaching and lightweight scenarios |
-| **Strands (AWS)** | Python | Harness SDK | 9.5k | 2026-12-16 | Apache-2.0 | AWS stacks |
+| **LangGraph** | Python / TS | Directed graph + state machine, cycles allowed | 46.5k | 2026-12-18 | MIT | Complex stateful flows needing precise control flow, persistence, and resume-from-checkpoint |
+| **LangChain** | Python / TS | Components + integration layer | 150.9k | 2026-12-18 | MIT | The widest integration catalog, fast prototyping |
+| **Deep Agents** | Python / TS | Agent harness | 32.1k | 2026-12-18 | See repo | Long-running research/coding tasks where you want context management out of the box |
+| **OpenAI Agents SDK** | Python / TS | Lightweight agent loop + handoffs | 31.3k (Py) | 2026-12-18 | MIT | Mostly OpenAI; want minimal abstraction and clean agent handoffs |
+| **Claude Agent SDK** | Python / TS | Autonomous loop + Skills + subagents | 8.8k (Py) | 2026-12-17 | MIT | Long-running coding, OS-level automation, deep MCP usage |
+| **CrewAI** | Python | Role-based crews + Flows | 62.0k | 2026-12-18 | MIT | Modeling "a team of experts"; the fastest multi-agent prototype |
+| **Microsoft Agent Framework** | .NET / Python / Go | Graph + conversational, superstep execution | Go version 0.7k | 2026-12-18 | MIT | Azure / .NET stacks; the official successor to AutoGen and Semantic Kernel |
+| **Google ADK** | Python / Go / Java / Kotlin / TS | Graph execution engine since 2.0 | 22.7k (Py) | 2026-12-18 | Apache-2.0 | GCP-native, multimodal, multi-language teams; deepest A2A support |
+| **Pydantic AI** | Python | Type-safe agents + durable execution | 21.8k | 2026-12-18 | MIT | Already using Pydantic; want type safety and easy model swapping |
+| **Mastra** | TypeScript | Visual IDE + agent primitives | 30.3k | 2026-12-18 | See repo | Full-stack TypeScript teams |
+| **smolagents** | Python | Minimal code-agent | 30.9k | 2026-12-17 | Apache-2.0 | Want to read every line of the source; teaching and lightweight scenarios |
+| **Strands (AWS)** | Python | Harness SDK | 9.5k | 2026-12-18 | Apache-2.0 | AWS stacks |
 | ~~AutoGen~~ | Python / .NET | Conversational multi-agent | 62.0k | **Archived** | CC-BY-4.0 | ❌ Do not pick for new projects; migrate to MS Agent Framework |
 
 > ⚠️ **About scores**: many "2026 framework rankings" online give precise scores like 9.4 and 8.5. This chapter **does not adopt** those numbers — they come from each outlet's own methodology, with opaque samples, task sets, and weights, and are not comparable across articles. This table keeps only **verifiable objective fields** and **qualitative judgments with a clear source**.

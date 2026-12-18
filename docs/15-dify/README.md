@@ -7,7 +7,7 @@
 
 > **📌 本章内容来源声明（原创 + 一手核对）**
 > 本章的讲解、代码、踩坑记录与练习均为作者原创；涉及功能、版本号、接口字段与许可证的表述，均已对照 Dify 官方文档、GitHub Releases、仓库 LICENSE 原文与 GitHub API 实测结果核对（核对日期：**2026-12-18**）。
-> 仓库数据为当次实测：`langgenius/dify` 共 **163,251 Star / 25,873 Fork**，未归档，最近推送 `2026-12-18T02:37:01Z`，最新 Release 为 **1.21.0**（发布于 `2026-12-11`）。
+> 仓库数据为当次实测：`langgenius/dify` 共 **163,262 Star / 25,878 Fork**，未归档，最近推送 `2026-12-18T06:31:03Z`，最新 Release 为 **1.21.0**（发布于 `2026-12-11`）。
 > 本章两个 Python 示例**只用标准库**，但需要可访问的 Dify 实例与已发布的 Workflow 应用才能真实跑通；作者**没有在真实 Dify 实例上实际运行验证**，只用本地 mock HTTP 服务验证了请求构造与响应解析逻辑（见 15.5 节）。
 >
 > | 来源 | 用途 |
@@ -61,9 +61,9 @@ Dify 官方仓库的自我介绍是："Build Agentic workflows, RAG pipelines, w
 | 项目 | 实测值 |
 |------|--------|
 | 仓库 | `langgenius/dify` |
-| Star / Fork | 163,251 / 25,873 |
+| Star / Fork | 163,262 / 25,878 |
 | 是否归档 | 否（`archived=false`） |
-| 最近推送 | 2026-12-18（`pushed_at=2026-12-18T02:37:01Z`） |
+| 最近推送 | 2026-12-18（`pushed_at=2026-12-18T06:31:03Z`） |
 | 最新 Release | **1.21.0**（`2026-12-11T07:49:12Z`） |
 | 近期版本节奏 | 1.19.0（11-04）→ 1.20.0（11-18）→ 1.21.0（12-11），基本每月一到两个 minor 版本 |
 | 许可证 | GitHub 识别为 `Other`（`NOASSERTION`），实际是修改版 Apache 2.0，见 15.8 节 |
@@ -172,7 +172,7 @@ docker compose ps --all
 
 Dify 官方《API 快速开始》讲得很直接：**每个发布的应用同时就是一个 REST API**。要点：
 
-- 在应用里创建 **App API Key**（每个应用一把，可服务该应用的所有终端用户）；调用时用 `user` 字段区分不同终端用户；
+- 在应用里创建 **App API Key**（只作用于该应用，可服务该应用的所有终端用户）；调用时用 `user` 字段区分不同终端用户；
 - 认证方式：请求头 `Authorization: Bearer <API_KEY>`；
 - **API Key 只放后端**，不要写进前端代码或客户端请求；
 - 基础地址：Dify Cloud 是 `https://api.dify.ai/v1`；自部署换成你自己的 API 基础地址（本地自部署通常填 `http://localhost/v1`，以你的实际访问地址为准）；
@@ -236,7 +236,7 @@ def run_workflow(query: str, user: str = "chapter15-demo") -> dict:
         with urllib.request.urlopen(request, timeout=60) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        # HTTP 错误（如 401 密钥错误、404 应用未发布）把响应体一并打出来，方便排查
+        # HTTP 错误（如 401 密钥错误、400 请求参数错误，例如工作流未发布）把响应体一并打出来，方便排查
         body = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
 
@@ -435,10 +435,10 @@ GitHub API 把 Dify 的许可证识别为 `Other` / `NOASSERTION`，不是没写
 3. **MySQL 升级后写事务失败**：1.21.0 在 `DB_TYPE=mysql` 下强制 `READ COMMITTED`，并要求 `binlog_format` 为 `ROW` 或 `MIXED`；如果还是 `STATEMENT` 会报错。
 4. **自部署起不来**：先查 Docker Compose 是否 ≥ 2.35.0、内存是否 ≥ 4 GiB；`.env` 里 `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` 是否用 `openssl rand -hex 32` 生成并填好；`init_permissions` 显示 `Exited (0)` 是正常的。
 5. **调用 `/workflows/run` 报输入错误**：`inputs` 的键必须和应用「用户输入」节点的变量名完全对应，不是随便传 `query`；而且应用必须先**发布**，草稿不能调。
-6. **阻塞调用被网关掐断**：官方文档提醒长耗时请求会被代理中断；长任务改用 `response_mode: "streaming"`，或者用 1.21 起的运行控制能力轮询/取消。
+6. **阻塞调用被网关掐断**：官方文档提醒长耗时请求会被代理中断；长任务改用 `response_mode: "streaming"`，或者把应用发布为 MCP 服务器，由 MCP 客户端轮询/取消（1.21.0 的 MCP 能力，见 15.6 节）。
 7. **SSE 第一帧不是业务事件**：第一帧固定是 `event: ping`（没有 `data:` 行），不要把它当受理信号；解析时只处理 `data: ` 开头的行。Workflow 的最终输出看 `workflow_finished` 的 `data.outputs`。
 8. **流内报错但 HTTP 还是 200**：流打开后失败不会改状态码，要检查 `error` 事件或 `node_finished` / `workflow_finished` 里的 `failed` 状态，别只看 `resp.status`。
-9. **Service API 的会话在 WebApp 里看不到**：官方文档说明 Service API 创建的会话与 WebApp 会话相互隔离；对话型应用只有带同一个 `conversation_id` 才续接上下文，而且带旧 `conversation_id` 时新的 `inputs` 会被忽略。
+9. **Service API 的会话在 WebApp 里看不到**：官方文档说明 Service API 创建的会话与 WebApp 会话相互隔离；对话型应用只有带同一个 `conversation_id` 才续接上下文。
 10. **导出文件变了**：1.18.0 起导出的是 `.ifpkg` 应用包（DSL + 图标、Agent Skill 等文件），不再是单独的 `.yml`；且 DSL 里不包含日志和知识库。
 11. **`NEXT_PUBLIC_ENABLE_AGENT_V2_IN_CHATFLOW` 不生效了**：1.21.0 已移除它，统一用 `NEXT_PUBLIC_ENABLE_AGENT_V2`（默认 `true`）。
 12. **MCP 服务卡片找不到**：在应用的「访问入口」标签页，默认是禁用状态；要手动开启才会生成服务器地址。

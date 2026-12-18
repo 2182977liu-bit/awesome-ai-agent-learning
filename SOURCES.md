@@ -70,7 +70,7 @@
 | [BetterClaw：Best AI Agent Frameworks 2026（2026-11-12）](https://www.betterclaw.io/blog/ai-agent-frameworks) | 技术媒体 | 按场景选型速查；**OpenAI Agent Builder 于 2026-11-30 退役**及官方迁移建议 |
 | [CannyForge：The State of Agent Frameworks — A 2026 Survey](https://cannyforge.dev/the-state-of-agent-frameworks-2026/) | 技术媒体 | MCP 支持度、模型锁定、上手成本对比 |
 | [Gamut：Best AI Agent Frameworks in 2026](https://www.gamut.so/blog/best-ai-agent-frameworks-2026) | 技术媒体 | 语言与许可对照；MCP 使工具集成可移植 |
-| **GitHub API 实测（2026-12-16）** | 一手数据 | 表中全部 Star 数、`archived` 状态、`pushed_at`、许可标识 |
+| **GitHub API 复测（2026-12-18）** | 一手数据 | 表中全部 Star 数、`archived` 状态、`pushed_at`、许可标识 |
 | [LangGraph Releases（GitHub）](https://github.com/langchain-ai/langgraph/releases) | 一手（官方仓库发布记录） | langgraph 1.3.0–1.3.3、langgraph-checkpoint 4.4.0、langgraph-sdk 0.4.17、langgraph-cli 0.5.2 的发布时间与变更条目 |
 | [PyPI：langgraph](https://pypi.org/project/langgraph/) | 一手（包元数据） | `requires_python` 为 `>=3.11`（langgraph / langgraph-checkpoint / langgraph-sdk 一致）；各版本上传时间 |
 | [LangGraph PR #10137](https://github.com/langchain-ai/langgraph/pull/10137) · [#10138](https://github.com/langchain-ai/langgraph/pull/10138) · [#10089](https://github.com/langchain-ai/langgraph/pull/10089) · [#10110](https://github.com/langchain-ai/langgraph/pull/10110) | 一手（官方 PR 原文） | v3 事件流与 `client.threads.stream()` 的弃用及计划移除版本；TranscriptChannel 的存储结构与异常；`langgraph up` 弃用与计费提示 |
@@ -169,7 +169,7 @@
 
 | 来源 | 许可/性质 | 本章用到的内容 |
 |------|----------|---------------|
-| [Dify GitHub 仓库](https://github.com/langgenius/dify) · [Releases](https://github.com/langgenius/dify/releases) · [1.21.0 发布说明](https://github.com/langgenius/dify/releases/tag/1.21.0) | 官方仓库 + 发布记录（GitHub API 实测 2026-12-18） | 实测 163,251 Star / 25,873 Fork、未归档、`pushed_at=2026-12-18T02:37:01Z`、GitHub 识别许可证为 `Other`/`NOASSERTION`；最新 Release **1.21.0**（2026-12-11），此前 1.20.0（11-18）、1.19.0（11-04）、1.18.0（10-23）；1.21.0 的 Dify MCP server、External Agents（BYOA，发布说明原文写 A2A 1.0 agents，需 `worker_external_agents` 服务）、Chatflow Agent 节点与单工具调用上限、CSV 日志导出、Dify App Builder（Alpha，`DIFY_BUILDER_ENABLED=false` 默认关闭）；破坏性变更：`DIFY_AGENT_API_TOKEN` 为空时受保护 `dify-agent` 路由返回 HTTP 503、移除 `flask export-app-messages` 改为 `flask export-app-logs`、MySQL 固定 `READ COMMITTED` 且要求 `binlog_format` 为 `ROW`/`MIXED`、移除 `NEXT_PUBLIC_ENABLE_AGENT_V2_IN_CHATFLOW`、`dev/start-worker --env-file` 改按 dotenv 解析 |
+| [Dify GitHub 仓库](https://github.com/langgenius/dify) · [Releases](https://github.com/langgenius/dify/releases) · [1.21.0 发布说明](https://github.com/langgenius/dify/releases/tag/1.21.0) | 官方仓库 + 发布记录（GitHub API 实测 2026-12-18） | 实测 163,262 Star / 25,878 Fork、未归档、`pushed_at=2026-12-18T06:31:03Z`、GitHub 识别许可证为 `Other`/`NOASSERTION`；最新 Release **1.21.0**（2026-12-11），此前 1.20.0（11-18）、1.19.0（11-04）、1.18.0（10-23）；1.21.0 的 Dify MCP server、External Agents（BYOA，发布说明原文写 A2A 1.0 agents，需 `worker_external_agents` 服务）、Chatflow Agent 节点与单工具调用上限、CSV 日志导出、Dify App Builder（Alpha，`DIFY_BUILDER_ENABLED=false` 默认关闭）；破坏性变更：`DIFY_AGENT_API_TOKEN` 为空时受保护 `dify-agent` 路由返回 HTTP 503、移除 `flask export-app-messages` 改为 `flask export-app-logs`、MySQL 固定 `READ COMMITTED` 且要求 `binlog_format` 为 `ROW`/`MIXED`、移除 `NEXT_PUBLIC_ENABLE_AGENT_V2_IN_CHATFLOW`、`dev/start-worker --env-file` 改按 dotenv 解析 |
 | [Dify LICENSE 原文](https://github.com/langgenius/dify/blob/main/LICENSE) | 官方许可证原文 | 修改版 Apache 2.0：允许商用；未经书面授权不得用 Dify 源码运营多租户环境（一个 workspace 视为一个 tenant）；使用前端（源码 `web/` 目录或 Docker `web` 镜像）不得移除/修改 LOGO 与版权信息；贡献者条款；其余遵循 Apache 2.0 |
 | [Dify 文档：核心概念](https://docs.dify.ai/zh/learn/key-concepts) · [Workflow 与 Chatflow](https://docs.dify.ai/zh/cloud/use-dify/build/workflow-chatflow) | 官方文档 | 应用类型（主推 Workflow / Chatflow，另有聊天机器人、Agent、文本生成器，共用工作流引擎）；Workflow 单轮执行、Chatflow 每轮触发；起始/结束节点差异；Dify DSL 为 YAML（不含日志与知识库），1.18.0 起导出 `.ifpkg` 应用包 |
 | [Dify 文档：Docker Compose 部署](https://docs.dify.ai/zh/self-host/quick-start/docker-compose) | 官方文档 | 最低 2 核 / 4 GiB、Docker Compose ≥ 2.35.0；克隆 release 标签、`cp .env.example .env`、`openssl rand -hex 32` 设置 `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN`、`docker compose up -d`、访问 `http://localhost/install`、`EXPOSE_NGINX_PORT` |
@@ -179,11 +179,18 @@
 
 - **原创部分**：全部讲解与整理（"三个问题"、代码优先 vs 低代码对照表与混合架构建议）；两个示例脚本（`01_run_workflow.py`、`02_stream_workflow.py`）；15.5 节示意输出；14 条踩坑记录；三道练习；小结表。
 - **验证记录（2026-12-18）**：
-  - 仓库数据通过 GitHub API 实测（163,251 Star / 25,873 Fork / `archived=false` / `pushed_at=2026-12-18T02:37:01Z` / 最新 release 1.21.0）；1.21.0 发布说明与 LICENSE 读取自 GitHub 原文；
+  - 仓库数据通过 GitHub API 实测（163,262 Star / 25,878 Fork / `archived=false` / `pushed_at=2026-12-18T06:31:03Z` / 最新 release 1.21.0）；1.21.0 发布说明与 LICENSE 读取自 GitHub 原文；
   - 本章新增外链逐一用 HTTP 请求检查可访问（全部返回 200，最终地址记录在正文链接中）；
   - 两个脚本通过 ast 语法检查，仅用 Python 标准库；作者用本地 mock HTTP 服务模拟 `POST /workflows/run` 的阻塞响应与 SSE 事件流，验证请求路径、请求头、请求体与响应解析逻辑符合官方 OpenAPI 文档；
   - **未实际运行验证的部分（如实标注）**：作者没有在当前环境自部署 Dify，也没有连接真实 Dify 实例或调用真实模型运行两个示例；15.4 节命令逐条来自官方自部署文档但未实际执行；1.21.0 新功能与破坏性变更归纳自厂商发布说明，未在真实实例上逐项复现；示意输出为按官方响应结构编写的示例，不是实跑输出。
 - **改动说明**：本章为路线图中标记 ⏳ 的第15章首次成稿；同步把 `tools/check_repo.py` 的 `PLANNED_DIRS` 移除 `15-dify`；根 README 中英文第15章状态改为 ✅ 并更新统计为 15 章 / 46 个脚本 / 164 个代码块（含中英代码块）与更新日志；`tools/code_manifest.json` 登记 2 个代码块并重新生成 `code/ch15_dify/`；`code/README*.md` 增加第15章依赖与目录说明（无新增第三方依赖，`requirements.txt` 不变）；根 README 资源表 Dify 行按 2026-12-18 实测更新为 163.3k / 2026-12-18 并注明复测日期；第1章 1.6 节 Dify 术语由“第15章（计划中）”改为链接到第15章；第14章末尾“下一章（计划中）”改为第15章链接；第11章 11.3 节此前仍写“第 14 章（仍在计划中）”的过时表述改为链接到已完成的第14章。
+- **2026-12-18 纠错审查修正**（审查近 24 小时提交 `b297b61` / `907a876` / `a831bd8`；依据 Dify 官方文档、`langgenius/dify` `1.21.0` 标签源码与 GitHub API 复测）：
+  - 删除 15.9 踩坑 9 中“带旧 `conversation_id` 时新的 `inputs` 会被忽略”：官方文档只说明 Service API 与 WebApp 会话相互隔离；`1.21.0` 源码 `api/core/app/apps/advanced_chat/app_runner.py` 每轮都把当前请求的 `inputs` 经 `add_node_inputs_to_pool` 写入工作流变量池，该说法没有一手依据，已删除。
+  - 把 15.9 踩坑 6 的“1.21 起的运行控制能力轮询/取消”限定为“发布为 MCP 服务器，由 MCP 客户端轮询/取消”：1.21.0 发布说明只在 Dify MCP server 一节描述该能力。
+  - 示例 1 注释把“404 应用未发布”改为“400 请求参数错误（例如工作流未发布）”：官方 Run Workflow OpenAPI 把未发布归入 400 `invalid_param`，401 才是密钥错误；`code/ch15_dify/01_run_workflow.py` 已由 `tools/extract_code.py` 重新生成。
+  - 把“每个应用一把 App API Key”改为官方表述“只作用于该应用，可服务该应用的所有终端用户”。
+  - 用 GitHub API 于 2026-12-18 复测 Dify（163,262 Star / 25,878 Fork，`pushed_at=2026-12-18T06:31:03Z`），并同步根 README 资源表与第11章框架表的 2026-12-18 实测值；根 README 中返回 404 的 `/stargazers` 徽章链接改为仓库主页。
+  - 复核 `907a876` 的模型表与全部模型来源：OpenAI / Anthropic / DeepSeek / 阿里云百炼 / 智谱 / Google / Meta 官方页面均与正文一致，无需改动；复核第15章全部新增外链均返回 HTTP 200，`tools/check_repo.py` 全部检查通过，两个示例用本地 mock HTTP 服务复跑通过（仍非真实 Dify 实例）。
 
 ---
 

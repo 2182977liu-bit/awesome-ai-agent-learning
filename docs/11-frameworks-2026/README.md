@@ -7,7 +7,7 @@
 
 > **📌 本章内容来源声明（整合 + 转译）**
 > 本章是**多来源整合**：把下列英文评测与官方文档的观点交叉比对后用中文重写，并剔除了互相矛盾或无法验证的说法。
-> 表格中的 Star 数、归档状态、最近推送日期，是作者于 **2026-12-16** 通过 GitHub API 实测所得，不是引用二手数字。
+> 表格中的 Star 数、归档状态、最近推送日期，是作者于 **2026-12-18** 通过 GitHub API 复测所得，不是引用二手数字。
 >
 > | 来源 | 用途 |
 > |------|------|
@@ -46,7 +46,7 @@
 
 ### ① AutoGen 已经归档
 
-**这是本章最重要的一条事实。** 微软的 AutoGen 仓库在 GitHub 上已标记为 **archived（归档，只读）**。作者于 2026-11-23 通过 GitHub API 核实：`microsoft/autogen` 的 `archived` 字段为 `true`；2026-12-15 与 2026-12-16 复查仍为 `true`。
+**这是本章最重要的一条事实。** 微软的 AutoGen 仓库在 GitHub 上已标记为 **archived（归档，只读）**。作者于 2026-11-23 通过 GitHub API 核实：`microsoft/autogen` 的 `archived` 字段为 `true`；2026-12-15、2026-12-16 与 2026-12-18 复查仍为 `true`。
 
 微软把 AutoGen 和 Semantic Kernel 合并成了 **Microsoft Agent Framework** —— 继承 AutoGen 的事件驱动 actor 内核，加上 Semantic Kernel 的企业级管线，工作流由带类型边的 executor 组成、按超步（superstep）执行。（[来源](https://www.splunk.com/en_us/blog/learn/agent-frameworks.html)）
 
@@ -78,22 +78,22 @@ MCP 在 2025 年 12 月被 Anthropic 捐给 Linux Foundation 旗下的 Agentic A
 
 ## 11.3 主流框架横向对照
 
-下表的 Star / 归档 / 最近推送为 **2026-12-16 GitHub API 实测值**；架构与定位来自上表所列来源。
+下表的 Star / 归档 / 最近推送为 **2026-12-18 GitHub API 复测值**；架构与定位来自上表所列来源。
 
 | 框架 | 语言 | 编排模型 | Star | 最近推送 | 许可 | 最适合 |
 |------|------|---------|------|---------|------|--------|
-| **LangGraph** | Python / TS | 有向图 + 状态机，支持环 | 46.4k | 2026-12-15 | MIT | 需要精确控制流、持久化、断点续跑的复杂有状态流程 |
-| **LangChain** | Python / TS | 组件 + 集成层 | 150.8k | 2026-12-15 | MIT | 需要最广集成目录、快速原型 |
-| **Deep Agents** | Python / TS | Agent harness | 32.0k | 2026-12-16 | 见仓库 | 长时运行的研究/编码任务，想直接要上下文管理 |
-| **OpenAI Agents SDK** | Python / TS | 轻量 agent loop + handoffs | 31.3k（Py） | 2026-12-16 | MIT | OpenAI 为主、要极简抽象和干净的代理交接 |
-| **Claude Agent SDK** | Python / TS | 自治循环 + Skills + 子代理 | 8.8k（Py） | 2026-12-16 | MIT | 长时编码、OS 级自动化、深度用 MCP |
-| **CrewAI** | Python | 角色化 crew + Flows | 61.9k | 2026-12-16 | MIT | 用"一支专家团队"建模，最快的多 Agent 原型 |
-| **Microsoft Agent Framework** | .NET / Python / Go | 图 + 会话式，超步执行 | Go 版 0.7k | 2026-12-15 | MIT | Azure / .NET 体系，AutoGen 与 Semantic Kernel 的官方继任者 |
-| **Google ADK** | Python / Go / Java / Kotlin / TS | 2.0 起改为图执行引擎 | 22.7k（Py） | 2026-12-16 | Apache-2.0 | GCP 原生、多模态、多语言团队；A2A 支持最深 |
-| **Pydantic AI** | Python | 类型安全 agent + 持久执行 | 21.7k | 2026-12-16 | MIT | 已经在用 Pydantic、想要类型安全和轻松换模型 |
-| **Mastra** | TypeScript | 可视化 IDE + agent 原语 | 30.2k | 2026-12-16 | 见仓库 | TS 全栈团队 |
-| **smolagents** | Python | 极简 code-agent | 30.8k | 2026-12-15 | Apache-2.0 | 想读懂全部源码、教学与轻量场景 |
-| **Strands（AWS）** | Python | harness SDK | 9.5k | 2026-12-16 | Apache-2.0 | AWS 体系 |
+| **LangGraph** | Python / TS | 有向图 + 状态机，支持环 | 46.5k | 2026-12-18 | MIT | 需要精确控制流、持久化、断点续跑的复杂有状态流程 |
+| **LangChain** | Python / TS | 组件 + 集成层 | 150.9k | 2026-12-18 | MIT | 需要最广集成目录、快速原型 |
+| **Deep Agents** | Python / TS | Agent harness | 32.1k | 2026-12-18 | 见仓库 | 长时运行的研究/编码任务，想直接要上下文管理 |
+| **OpenAI Agents SDK** | Python / TS | 轻量 agent loop + handoffs | 31.3k（Py） | 2026-12-18 | MIT | OpenAI 为主、要极简抽象和干净的代理交接 |
+| **Claude Agent SDK** | Python / TS | 自治循环 + Skills + 子代理 | 8.8k（Py） | 2026-12-17 | MIT | 长时编码、OS 级自动化、深度用 MCP |
+| **CrewAI** | Python | 角色化 crew + Flows | 62.0k | 2026-12-18 | MIT | 用"一支专家团队"建模，最快的多 Agent 原型 |
+| **Microsoft Agent Framework** | .NET / Python / Go | 图 + 会话式，超步执行 | Go 版 0.7k | 2026-12-18 | MIT | Azure / .NET 体系，AutoGen 与 Semantic Kernel 的官方继任者 |
+| **Google ADK** | Python / Go / Java / Kotlin / TS | 2.0 起改为图执行引擎 | 22.7k（Py） | 2026-12-18 | Apache-2.0 | GCP 原生、多模态、多语言团队；A2A 支持最深 |
+| **Pydantic AI** | Python | 类型安全 agent + 持久执行 | 21.8k | 2026-12-18 | MIT | 已经在用 Pydantic、想要类型安全和轻松换模型 |
+| **Mastra** | TypeScript | 可视化 IDE + agent 原语 | 30.3k | 2026-12-18 | 见仓库 | TS 全栈团队 |
+| **smolagents** | Python | 极简 code-agent | 30.9k | 2026-12-17 | Apache-2.0 | 想读懂全部源码、教学与轻量场景 |
+| **Strands（AWS）** | Python | harness SDK | 9.5k | 2026-12-18 | Apache-2.0 | AWS 体系 |
 | ~~AutoGen~~ | Python / .NET | 会话式多 Agent | 62.0k | **已归档** | CC-BY-4.0 | ❌ 新项目不要选，迁移到 MS Agent Framework |
 
 > ⚠️ **关于评分**：网上不少"2026 框架排行榜"给出 9.4 分、8.5 分这类精确评分。本章**不采纳**这些数字 —— 它们出自各家自己的评测口径，样本、任务集、打分权重都不透明，跨文章不可比。本表只保留**可验证的客观字段**和**有明确出处的定性判断**。

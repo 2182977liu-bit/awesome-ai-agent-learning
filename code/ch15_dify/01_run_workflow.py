@@ -37,7 +37,7 @@ def run_workflow(query: str, user: str = "chapter15-demo") -> dict:
         with urllib.request.urlopen(request, timeout=60) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        # HTTP 错误（如 401 密钥错误、404 应用未发布）把响应体一并打出来，方便排查
+        # HTTP 错误（如 401 密钥错误、400 请求参数错误，例如工作流未发布）把响应体一并打出来，方便排查
         body = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
 

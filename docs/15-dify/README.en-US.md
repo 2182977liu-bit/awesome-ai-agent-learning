@@ -7,7 +7,7 @@
 
 > **📌 Source statement for this chapter (original + first-hand verification)**
 > The explanations, code, pitfall notes, and exercises in this chapter are original. Statements about features, version numbers, API fields, and licensing were checked against the official Dify documentation, GitHub Releases, the repository's LICENSE text, and GitHub API measurements (check date: **2026-12-18**).
-> Repository data measured on that date: `langgenius/dify` has **163,251 stars / 25,873 forks**, is not archived, last pushed at `2026-12-18T02:37:01Z`, and its latest release is **1.21.0** (published `2026-12-11`).
+> Repository data measured on that date: `langgenius/dify` has **163,262 stars / 25,878 forks**, is not archived, last pushed at `2026-12-18T06:31:03Z`, and its latest release is **1.21.0** (published `2026-12-11`).
 > The two Python examples in this chapter use **only the standard library**, but they need a reachable Dify instance with a published Workflow app to actually run. The author **did not run them against a real Dify instance**; they were only checked against a local mock HTTP server for request construction and response parsing (see section 15.5).
 >
 > | Source | Used for |
@@ -61,9 +61,9 @@ Dify's official repository describes itself as: "Build Agentic workflows, RAG pi
 | Item | Measured value |
 |------|--------|
 | Repository | `langgenius/dify` |
-| Stars / Forks | 163,251 / 25,873 |
+| Stars / Forks | 163,262 / 25,878 |
 | Archived | No (`archived=false`) |
-| Last push | 2026-12-18 (`pushed_at=2026-12-18T02:37:01Z`) |
+| Last push | 2026-12-18 (`pushed_at=2026-12-18T06:31:03Z`) |
 | Latest release | **1.21.0** (`2026-12-11T07:49:12Z`) |
 | Recent cadence | 1.19.0 (11-04) → 1.20.0 (11-18) → 1.21.0 (12-11); roughly one or two minor releases a month |
 | License | GitHub detects `Other` (`NOASSERTION`); actually a modified Apache 2.0, see section 15.8 |
@@ -173,7 +173,7 @@ After startup, open `http://localhost/install` in a browser to create the admin 
 
 Dify's official *API Quick Start* puts it plainly: **every published app is also a REST API**. Key points:
 
-- Create an **App API Key** inside the app (one key per app, serving all end users of that app); distinguish end users with the `user` field in calls;
+- Create an **App API Key** inside the app (it applies only to that app and can serve all end users of that app); distinguish end users with the `user` field in calls;
 - Authentication: request header `Authorization: Bearer <API_KEY>`;
 - **Keep the API key on the backend only**; never put it in frontend code or client-side requests;
 - Base URL: Dify Cloud is `https://api.dify.ai/v1`; for self-hosting, replace it with your own API base URL (local self-hosting usually uses `http://localhost/v1`; use your actual deployment address);
@@ -237,7 +237,7 @@ def run_workflow(query: str, user: str = "chapter15-demo") -> dict:
         with urllib.request.urlopen(request, timeout=60) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        # Print the response body on HTTP errors (e.g. 401 bad key, 404 unpublished app) to ease debugging
+        # Print the response body on HTTP errors (e.g. 401 bad key, 400 bad request such as an unpublished workflow) to ease debugging
         body = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
 
@@ -436,10 +436,10 @@ GitHub API reports Dify's license as `Other` / `NOASSERTION`. That does not mean
 3. **Write transactions fail after the MySQL upgrade**: 1.21.0 enforces `READ COMMITTED` under `DB_TYPE=mysql` and requires `binlog_format` to be `ROW` or `MIXED`; `STATEMENT` fails.
 4. **Self-hosting will not start**: check Docker Compose ≥ 2.35.0 and at least 4 GiB RAM; make sure `DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN` in `.env` is generated with `openssl rand -hex 32`; `init_permissions` showing `Exited (0)` is normal.
 5. **`/workflows/run` reports an input error**: keys in `inputs` must exactly match the variable names of the app's User Input node — you cannot pass an arbitrary `query`; and the app must be **published**; drafts are not callable.
-6. **Blocking calls cut off by a gateway**: the official docs warn that long requests can be interrupted by proxies; use `response_mode: "streaming"` for long tasks, or the run-control capabilities added in 1.21 to poll or cancel.
+6. **Blocking calls cut off by a gateway**: the official docs warn that long requests can be interrupted by proxies; use `response_mode: "streaming"` for long tasks, or publish the app as an MCP server and let an MCP client poll or cancel (the 1.21.0 MCP capability; see section 15.6).
 7. **The first SSE frame is not a business event**: the first frame is always `event: ping` (without a `data:` line); do not treat it as an acceptance signal. Only parse lines starting with `data: `. The final Workflow output lives in `data.outputs` of `workflow_finished`.
 8. **In-stream errors still return HTTP 200**: after the stream opens, failures do not change the status code. Check `error` events or `failed` status in `node_finished` / `workflow_finished`; do not rely on `resp.status` alone.
-9. **Service API conversations do not show up in the WebApp**: the official docs state that Service API conversations are isolated from WebApp conversations. Conversational apps continue context only when the same `conversation_id` is passed, and when an existing `conversation_id` is passed, new `inputs` are ignored.
+9. **Service API conversations do not show up in the WebApp**: the official docs state that Service API conversations are isolated from WebApp conversations. Conversational apps continue context only when the same `conversation_id` is passed.
 10. **Exports changed**: since 1.18.0 the export is an `.ifpkg` app package (DSL plus icons, Agent skills, and other files), no longer a standalone `.yml`; and the DSL contains neither logs nor knowledge bases.
 11. **`NEXT_PUBLIC_ENABLE_AGENT_V2_IN_CHATFLOW` stopped working**: removed in 1.21.0; use `NEXT_PUBLIC_ENABLE_AGENT_V2` uniformly (default `true`).
 12. **Cannot find the MCP Service card**: it is on the app's Access tab and disabled by default; turn it on manually to generate the server URL.
