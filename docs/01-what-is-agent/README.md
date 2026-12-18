@@ -222,7 +222,7 @@ MCP 发布 `2026-07-28` 规范，把协议内核改成**无状态**，这是它�
 
 - **MCP（Model Context Protocol）**：给"Agent 怎么连工具和数据"定的统一接口，2026-07-28 版规范把协议内核改成了无状态。→ [第9章](../09-mcp/README.md)
 - **A2A（Agent2Agent）**：让不同厂商、互不透明的 Agent 互相委派任务，靠 **Agent Card** 自我介绍能力与地址。→ [第12章](../12-multi-agent-a2a/README.md)
-- **Agent Skills**：一个装着 `SKILL.md` 的文件夹就是一项技能，Agent 需要时才加载。→ [第8章](../08-agent-behavior-engineering/README.md)、[第11章](../11-frameworks-2026/README.md)
+- **Agent Skills**：一个装着 `SKILL.md` 的文件夹就是一项技能，Agent 需要时才加载。→ [第8章](../08-agent-behavior-engineering/README.md)、[第11章](../11-frameworks-2026/README.md)、[第19章](../19-skills-practice/README.md)
 - **AGENTS.md**：放在代码仓库里给编码 Agent 读的说明文件，写清构建命令、代码规范等。
 - **A2UI / AG-UI**：前者让 Agent 输出声明式的界面组件描述（而不是直接执行任意代码），后者负责把 Agent 事件流式送到前端。→ 第12章 12.10 节
 
@@ -242,7 +242,7 @@ MCP 发布 `2026-07-28` 规范，把协议内核改成**无状态**，这是它�
 - **Context Engineering（上下文工程）**：管理"模型每一步能看到什么"，包括清理旧工具结果、压缩、结构化记事、子代理隔离、跨窗口接力。→ [第10章](../10-context-engineering/README.md)
 - **Prompt Caching（提示缓存）**：模型厂商对重复的输入前缀复用计算结果，降低延迟和费用。
 - **短期记忆 / 长期记忆**：对话内的上下文 vs 跨会话保存的经验与偏好。→ [第5章](../05-agent-memory/README.md)
-- **Agentic RAG / GraphRAG**：让 Agent 自己决定搜什么、多轮检索的 RAG，以及用知识图谱组织检索的 RAG。→ 第16章（计划中）
+- **Agentic RAG / GraphRAG**：让 Agent 自己决定搜什么、多轮检索的 RAG，以及用知识图谱组织检索的 RAG。→ [第16章](../16-rag-agent/README.md)
 - **Memory 框架**：专门做长期记忆存取的开源项目，如 Mem0、Letta。→ [第11章](../11-frameworks-2026/README.md)
 
 **工具与执行**

@@ -207,7 +207,7 @@
 - **路径**：`docs/01-what-is-agent/README.md`
 - **性质**：原创整理（术语清单与一句话讲解），不引入新的转译内容或数据
 - **内容**：按“协议与标准 / 架构与范式 / 上下文与记忆 / 工具与执行 / 评测与可观测 / 框架 / 易混词”七组，为 MCP、A2A、Agent Skills、AGENTS.md、A2UI / AG-UI、Workflow vs Agent、ReAct、Plan-and-Execute / Reflection、Multi-Agent、Agent Harness、Deep Research Agent、Context Rot、Vibe Coding / Spec-driven Development、上下文工程、Prompt Caching、Agentic RAG / GraphRAG、Memory 框架、Function Calling、Computer Use / Browser Use、Code Interpreter / Sandbox、HITL、pass@k 与 pass^k、轨迹评估、LLM-as-Judge、Trace / Span 与 OpenTelemetry GenAI 语义约定、Guardrails、评测基准、LangGraph、Dify 及常见框架、AI Agent / Agentic AI / Autonomous Agent / Agentic Commerce 各给一句话解释，并指向本教程展开讲解的章节。
-- **依据**：各术语解释与本仓库对应章节（第4–14章）的既有定稿表述保持一致，展开细节及一手来源见上文各章条目；第15、16章尚未成稿，文中只标“计划中”而不给链接。
+- **依据**：各术语解释与本仓库对应章节（第4–14章）的既有定稿表述保持一致，展开细节及一手来源见上文各章条目；当时第15、16章尚未成稿，故只标“计划中”而不给链接；第16章后于 2026-12-18 成稿，第1章相关链接已同步更新。
 - **改动说明**：原 1.6 应用场景、1.7 动手练习、1.8 小结顺延为 1.7、1.8、1.9；中英文第1章同步新增本节并在小结中补一条；根 README 中英文第1章“核心内容”列补“2026 热门术语速查表”；未新增代码块，`code/` 与脚本数量不变。
 
 ---
@@ -248,6 +248,77 @@
 
 ---
 
+### 第16章：RAG 知识库 Agent（2026-12-18 新增）
+
+- **路径**：`docs/16-rag-agent/README.md`、`docs/16-rag-agent/README.en-US.md`
+- **性质**：原创章节
+- **一手来源**：
+
+| 来源 | 性质 | 本章用到的内容 |
+|------|------|---------------|
+| [Lewis et al., 2020, RAG (arXiv:2005.11401)](https://arxiv.org/abs/2005.11401) | 论文（arXiv 摘要） | RAG 原始定义：参数化记忆 + 非参数化可检索向量索引 |
+| [Liu et al., 2023, Lost in the Middle (arXiv:2307.03172)](https://arxiv.org/abs/2307.03172) | 论文（arXiv 摘要） | 长上下文中相关信息位于开头/结尾表现最好、位于中间下降的 U 型效应 |
+| [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) | 厂商研究博客（明确标注为厂商数据/观点） | Contextual Embeddings、Contextual BM25、rerank 的失败率数据（5.7%→3.7%/2.9%/1.9%，即 35%/49%/67%）；小于约 200,000 token 时可直接放提示词的厂商建议 |
+| [Es et al., 2023, RAGAS (arXiv:2309.15217)](https://arxiv.org/abs/2309.15217) | 论文（arXiv 摘要） | 将检索与生成分开评估的指标框架 |
+
+- **原创部分**：句边界对齐并保留原文偏移的切块器；纯标准库 BM25 与中文“单字 + 相邻二字”简化分词；引用审计问答脚本；Hit@k/MRR、上下文精确率、忠实度、答案相关性、引用正确率的评估表；踩坑记录与三道练习。
+- **改动与验证**：新增 `code/ch16_rag/01_chunker.py`、`02_bm25_retriever.py`、`03_rag_answer.py` 并登记 `tools/code_manifest.json`。示例 1、2 在 Python 3.12.11 本机实测，正文贴出实际输出；示例 3 用本地 mock `/chat/completions` 验证请求构造、上下文注入、回答解析与引用审计，**未用真实模型运行**（正文已标注）。厂商实验数据与论文结论均回到一手页面核对，未把厂商数据写成普遍结论。
+
+---
+
+### 第17章：毕业项目——智能研究助手（2026-12-18 新增）
+
+- **路径**：`docs/17-capstone/README.md`、`docs/17-capstone/README.en-US.md`
+- **性质**：原创项目章节
+- **一手来源**：
+
+| 来源 | 性质 | 本章用到的内容 |
+|------|------|---------------|
+| [MCP 2026-07-28 规范](https://modelcontextprotocol.io/specification/2026-07-28) | 官方规范 | 17.7 节把检索器封装为 MCP 工具的协议依据 |
+| [Agent Skills 规范](https://agentskills.io/specification) | 官方规范 | 17.7 节用 Skill 承载研究流程的格式依据 |
+| [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | 开源仓库（MIT），2026-12-18 GitHub API 实测：**40,710 Star / 5,118 Fork**，未归档，`pushed_at=2026-12-10T21:48:40Z` | 17.7 节“Skill 化研究流程”的真实案例；详细拆解见第19章 |
+
+- **原创部分**：5 条本地证据语料、可验收标准表、离线抽取式基线、引用审计失败反馈重试闭环（最多 2 次尝试）、5 条黄金问题 Hit@3/MRR 评测、MCP + Skill 组合示意与上线检查清单。
+- **改动与验证**：新增 `code/ch17_capstone/01_research_core.py`、`02_research_agent.py`、`03_eval_capstone.py` 并登记 manifest。示例 1、3 免密钥本机实测，正文贴出实际输出；示例 2 用本地 mock 三接口验证“第 1 次引用 `manual-99` 失败 → 带反馈重试 → 第 2 次引用 `mcp-2026#01` 通过”，**未用真实模型 API 运行**；17.7 节的 JSON 配置仅作关系示意，未连接真实宿主验证，正文已标注。
+
+---
+
+### 第18章：MCP 实战（2026-12-18 新增）
+
+- **路径**：`docs/18-mcp-practice/README.md`、`docs/18-mcp-practice/README.en-US.md`
+- **性质**：原创章节
+- **一手来源**：
+
+| 来源 | 性质 | 本章用到的内容 |
+|------|------|---------------|
+| [MCP 2026-07-28 规范](https://modelcontextprotocol.io/specification/2026-07-28) | 官方规范 | 无状态自包含请求、`MCP-Protocol-Version` / `Mcp-Method` / `Mcp-Name` 头、安全与信任原则、Skills over MCP 扩展 |
+| [MCP Python SDK 仓库](https://github.com/modelcontextprotocol/python-sdk) · [What's New in v2](https://py.sdk.modelcontextprotocol.io/whats-new/) | 官方仓库/文档 | `MCPServer`（原 `FastMCP`）命名、`Client` 三种连接、`ToolError` 语义、`mcp.run` 的 `host`/`port` 参数 |
+| [MCP Python SDK 2.3.0（PyPI）](https://pypi.org/project/mcp/2.3.0/) | 官方发布包 | 2026-12-18 实测版本 2.3.0，上传时间 `2026-10-02T22:06:52Z`，元数据 `Requires-Python >=3.10`（README 写 3.11+） |
+
+- **原创部分**：项目笔记 MCP Server（`search_notes` / `get_note` 工具、`note://{note_id}` 资源模板、`research_brief` 提示词、stdio 与 Streamable HTTP 双启动）；stdio 与 HTTP 客户端；把 MCP 工具转成 OpenAI 兼容 function schema 的宿主循环；安全清单与踩坑记录。
+- **改动与验证**：新增 `code/ch18_mcp/01_notes_server.py`、`02_notes_client.py`、`03_http_client.py`、`04_agent_host.py` 并登记 manifest；`requirements.txt` 与 `code/README*.md` 将 `mcp[cli]` 提升为 `>=2.3.0`。环境为 Python 3.12.11 + `mcp` 2.3.0：示例 1–3 用真实 SDK 实测（含 8000 端口 Streamable HTTP 连接，正文贴出实际输出，协议版本实测 `2026-07-28`）；示例 4 用真实 SDK + 本地 mock `/chat/completions` 验证工具调用往返，**未用真实模型 API 运行**；`mcp dev` 与 MCP Inspector 未实际启动，正文已标注。
+
+---
+
+### 第19章：Agent Skills 实战——拿女娲.skill 讲解（2026-12-18 新增）
+
+- **路径**：`docs/19-skills-practice/README.md`、`docs/19-skills-practice/README.en-US.md`
+- **性质**：原创拆解与实战章节
+- **一手来源与实测事实**：
+
+| 来源 | 性质 | 本章用到的内容 |
+|------|------|---------------|
+| [Agent Skills 规范](https://agentskills.io/specification) | 官方规范 | `name`（≤64、小写字母数字连字符、与父目录一致）、`description`（1–1024 字符）、`compatibility`（≤500）、`metadata`、实验性 `allowed-tools`；`SKILL.md` 500 行/5000 token 建议；三级渐进披露与一层相对引用 |
+| [agentskills/agentskills](https://github.com/agentskills/agentskills) · [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) | 官方仓库/校验器 | `skills-ref validate` 用法与实测输出 |
+| [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | 开源仓库（MIT），2026-12-18 GitHub API 实测：**40,710 Star / 5,118 Fork**，未归档，`pushed_at=2026-12-10T21:48:40Z`；克隆 `main` HEAD `f6bd92f`（2026-12-11） | `SKILL.md` 235 行、`description` 344 字符、`name: huashu-nuwa`、`metadata.version: 2.0.2`；`references/` 8 文件、`scripts/` 4 文件、`assets/` 4 文件；`examples/` 实际 15 个子目录（README 写 13+1）；`package.json` 版本 2.0.1；六步工作流与 `quality_check.py` |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills) | 安装器仓库 | 女娲 README 中的 `npx skills add alchaincyf/nuwa-skill` 来源；作者未实际运行安装器 |
+| [MCP 2026-07-28 规范](https://modelcontextprotocol.io/specification/2026-07-28) | 官方规范 | Skills over MCP 可选扩展、Skill 与 MCP 的分工 |
+
+- **原创部分**：女娲 6 个设计拆解、标准库最小检查器 `01_skill_check.py`、`meeting-notes-cleaner` 示例 Skill 与三项测试、踩坑记录与练习。
+- **改动与验证**：新增 `code/ch19_skills/01_skill_check.py` 并登记 manifest。实际运行结果：官方 `skills-ref validate` 检查直接克隆为 `nuwa-skill` 的目录失败（`Directory name 'nuwa-skill' must match skill name 'huashu-nuwa'`），改名为 `huashu-nuwa` 后输出 `Valid skill`，官方 `steve-jobs-perspective` 示例同样通过；女娲 `scripts/quality_check.py` 在 `examples/steve-jobs-perspective` 上输出 15 项机检通过并提示继续三项测试；本章检查器在两种目录名下的输出已写入正文。**未运行 `npx skills add` 安装器，也未在 Claude Code 等 Host 中实际触发女娲生成技能**（正文已标注）。
+
+---
+
 ## 三、未采用转译的部分
 
 以下章节为**完全原创**，本次更新未改动其技术内容（仅修正导航链接）：
@@ -260,7 +331,7 @@
 - 第7章 让 Agent 学会规划
 - 第8章 Agent 行为工程
 
-第14章（2026-12-17 新增）、第15章（2026-12-18 新增）为原创章节，不属于转译；其来源与验证记录见上文。
+第14章（2026-12-17 新增）、第15–19章（2026-12-18 新增）为原创章节，不属于转译；其来源与验证记录见上文。
 
 ---
 
@@ -277,6 +348,8 @@
 - 本次更新的核查日期：**2026-11-23**。
 - 第14章（LangGraph 实战）的核查与实测日期：**2026-12-17**。
 - 第15章（Dify 与低代码平台）的核查日期：**2026-12-18**；仓库数据为当日 GitHub API 实测，接口与许可证对照官方文档与仓库原文核对；两个示例脚本仅用本地 mock 服务验证，**未连接真实 Dify 实例运行**。
+- 第16–19章（RAG、毕业项目、MCP 实战、Agent Skills 实战）的核查与实测日期：**2026-12-18**。第16章示例 1、2，第17章示例 1、3，第18章示例 1–3 已实际运行；第16章示例 3、第17章示例 2、第18章示例 4 仅用本地 mock 验证模型接口部分；第19章实际运行了官方 `skills-ref validate`、女娲 `quality_check.py` 与本仓库检查器，但未运行 `npx skills add` 安装器、未在具体 Host 中触发女娲生成技能；第17章 17.7 节 JSON 配置仅作示意。
 - 全仓库模型名称与默认模型（第2章、第5章及各章代码默认值）的核查日期：**2026-12-17**，仅依据各厂商官方文档，未用真实 API Key 调用新模型验证。
 - 协议版本、仓库状态、产品退役计划均可能变化。正文中的版本号与状态请以对应官方页面为准。
+- 第19章引用的女娲仓库数据为 2026-12-18 GitHub API 实测；Star 数与文档内容可能变化，引用前请重新测量。
 - 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。

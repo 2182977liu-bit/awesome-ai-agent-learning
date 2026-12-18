@@ -207,7 +207,7 @@ This file explains, chapter by chapter: **which chapter is translated/integrated
 - **Path**: `docs/01-what-is-agent/README.en-US.md` (mirrored in `docs/01-what-is-agent/README.md`)
 - **Nature**: original compilation (a term list with one-sentence explanations); introduces no new translated content or data
 - **Content**: seven groups — protocols and standards / architecture and paradigms / context and memory / tools and execution / evaluation and observability / frameworks / easily confused terms — giving one-sentence explanations and chapter pointers for MCP, A2A, Agent Skills, AGENTS.md, A2UI / AG-UI, Workflow vs Agent, ReAct, Plan-and-Execute / Reflection, Multi-Agent, Agent Harness, Deep Research Agent, Context Rot, Vibe Coding / Spec-driven Development, context engineering, Prompt Caching, Agentic RAG / GraphRAG, memory frameworks, Function Calling, Computer Use / Browser Use, Code Interpreter / Sandbox, HITL, pass@k and pass^k, trajectory evaluation, LLM-as-Judge, Trace / Span and OpenTelemetry GenAI semantic conventions, Guardrails, benchmarks, LangGraph, Dify and common frameworks, and AI Agent / Agentic AI / Autonomous Agent / Agentic Commerce.
-- **Basis**: every explanation follows the finalized wording of the corresponding chapter in this repository (Chapters 4–14); details and primary sources are in the chapter entries above. Chapters 15 and 16 are not yet written, so they are marked "planned" without links.
+- **Basis**: every explanation follows the finalized wording of the corresponding chapter in this repository (Chapters 4–14); details and primary sources are in the chapter entries above. At that time Chapters 15 and 16 were not yet written, so they were marked "planned" without links; Chapter 16 was completed later on 2026-12-18 and the links in Chapter 1 were updated accordingly.
 - **Changes**: the former sections 1.6 (use cases), 1.7 (hands-on exercises), and 1.8 (summary) are renumbered 1.7, 1.8, and 1.9; the Chinese and English Chapter 1 both gain this section and one new summary bullet; the "Core content" column for Chapter 1 in both root READMEs mentions the quick reference; no code blocks were added, so `code/` and the script count are unchanged.
 
 ---
@@ -248,6 +248,77 @@ This file explains, chapter by chapter: **which chapter is translated/integrated
 
 ---
 
+### Chapter 16: RAG Knowledge-Base Agents (added 2026-12-18)
+
+- **Paths**: `docs/16-rag-agent/README.md`, `docs/16-rag-agent/README.en-US.md`
+- **Nature**: original chapter
+- **Primary sources**:
+
+| Source | Nature | Used for |
+|--------|--------|----------|
+| [Lewis et al., 2020, RAG (arXiv:2005.11401)](https://arxiv.org/abs/2005.11401) | Paper (arXiv abstract) | Original RAG definition: parametric memory + non-parametric retrievable vector index |
+| [Liu et al., 2023, Lost in the Middle (arXiv:2307.03172)](https://arxiv.org/abs/2307.03172) | Paper (arXiv abstract) | U-shaped performance: relevant information at the start/end works best, the middle degrades |
+| [Anthropic, Introducing Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) | Vendor research blog (explicitly labeled vendor data/view) | Failure-rate figures for Contextual Embeddings, Contextual BM25, and rerank (5.7%→3.7%/2.9%/1.9%, i.e. 35%/49%/67%); vendor suggestion that corpora under ~200,000 tokens can go directly in the prompt |
+| [Es et al., 2023, RAGAS (arXiv:2309.15217)](https://arxiv.org/abs/2309.15217) | Paper (arXiv abstract) | Framework separating retrieval and generation evaluation |
+
+- **Original parts**: sentence-aligned chunker with source offsets; standard-library BM25 with a simplified single-character + bigram Chinese tokenizer; citation-audited Q&A script; evaluation table for Hit@k/MRR, context precision, faithfulness, answer relevance, citation accuracy; pitfalls and three exercises.
+- **Changes and verification**: added `code/ch16_rag/01_chunker.py`, `02_bm25_retriever.py`, and `03_rag_answer.py` and registered them in `tools/code_manifest.json`. Examples 1 and 2 were actually run on Python 3.12.11 and their real output is shown; Example 3 was checked against a local mock `/chat/completions` for request construction, context injection, answer parsing, and citation auditing, and **was not run against a real model** (noted in the text). Vendor numbers and paper claims were checked against primary pages; vendor data is not presented as a universal result.
+
+---
+
+### Chapter 17: Capstone — Intelligent Research Assistant (added 2026-12-18)
+
+- **Paths**: `docs/17-capstone/README.md`, `docs/17-capstone/README.en-US.md`
+- **Nature**: original project chapter
+- **Primary sources**:
+
+| Source | Nature | Used for |
+|--------|--------|----------|
+| [MCP 2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28) | Official specification | Protocol basis for wrapping retrieval as an MCP tool in section 17.7 |
+| [Agent Skills specification](https://agentskills.io/specification) | Official specification | Format basis for carrying the research workflow as a Skill in section 17.7 |
+| [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | Open-source repo (MIT), GitHub API measured 2026-12-18: **40,710 stars / 5,118 forks**, not archived, `pushed_at=2026-12-10T21:48:40Z` | Real-world case in section 17.7; full dissection in Chapter 19 |
+
+- **Original parts**: five-chunk local evidence corpus, acceptance-criteria table, offline extractive baseline, citation-audit feedback retry loop (at most two attempts), five-question Hit@3/MRR evaluation, MCP + Skill architecture sketch, and launch checklist.
+- **Changes and verification**: added `code/ch17_capstone/01_research_core.py`, `02_research_agent.py`, and `03_eval_capstone.py` and registered them in the manifest. Examples 1 and 3 were actually run locally without keys and their real output is shown; Example 2 was verified with a local mock endpoint for "attempt 1 cites `manual-99` → retry with feedback → attempt 2 cites `mcp-2026#01` and passes", and **was not run against a real model API**. The JSON config in 17.7 is illustrative only and was not tested against a real host (noted in the text).
+
+---
+
+### Chapter 18: MCP in Practice (added 2026-12-18)
+
+- **Paths**: `docs/18-mcp-practice/README.md`, `docs/18-mcp-practice/README.en-US.md`
+- **Nature**: original chapter
+- **Primary sources**:
+
+| Source | Nature | Used for |
+|--------|--------|----------|
+| [MCP 2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28) | Official specification | Stateless self-contained requests, `MCP-Protocol-Version` / `Mcp-Method` / `Mcp-Name` headers, security and trust principles, Skills over MCP extension |
+| [MCP Python SDK repository](https://github.com/modelcontextprotocol/python-sdk) · [What's New in v2](https://py.sdk.modelcontextprotocol.io/whats-new/) | Official repo/docs | `MCPServer` (formerly `FastMCP`), three `Client` connection modes, `ToolError` semantics, `host`/`port` arguments on `mcp.run` |
+| [MCP Python SDK 2.3.0 (PyPI)](https://pypi.org/project/mcp/2.3.0/) | Official package | Measured 2026-12-18: version 2.3.0, uploaded `2026-10-02T22:06:52Z`, metadata `Requires-Python >=3.10` (README says 3.11+) |
+
+- **Original parts**: project-notes MCP server (`search_notes` / `get_note` tools, `note://{note_id}` resource template, `research_brief` prompt, stdio and Streamable HTTP startup); stdio and HTTP clients; host loop converting MCP tools to OpenAI-compatible function schemas; security checklist and pitfalls.
+- **Changes and verification**: added `code/ch18_mcp/01_notes_server.py`, `02_notes_client.py`, `03_http_client.py`, and `04_agent_host.py` and registered them in the manifest; `requirements.txt` and `code/README*.md` raised `mcp[cli]` to `>=2.3.0`. Environment: Python 3.12.11 + `mcp` 2.3.0. Examples 1–3 were actually run with the real SDK (including a Streamable HTTP connection on port 8000; real output is shown; negotiated protocol version observed as `2026-07-28`); Example 4 used the real SDK plus a local mock `/chat/completions` to verify the tool round trip and **was not run against a real model API**. `mcp dev` and MCP Inspector were not launched (noted in the text).
+
+---
+
+### Chapter 19: Agent Skills in Practice — Dissecting Nuwa Skill (added 2026-12-18)
+
+- **Paths**: `docs/19-skills-practice/README.md`, `docs/19-skills-practice/README.en-US.md`
+- **Nature**: original dissection and hands-on chapter
+- **Primary sources and measured facts**:
+
+| Source | Nature | Used for |
+|--------|--------|----------|
+| [Agent Skills specification](https://agentskills.io/specification) | Official specification | `name` (≤64, lowercase alphanumeric/hyphen, match parent directory), `description` (1–1024 chars), `compatibility` (≤500), `metadata`, experimental `allowed-tools`; 500-line / 5000-token guidance; three-level progressive disclosure and one-level relative references |
+| [agentskills/agentskills](https://github.com/agentskills/agentskills) · [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) | Official repo/validator | `skills-ref validate` usage and actual output |
+| [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | Open-source repo (MIT), GitHub API measured 2026-12-18: **40,710 stars / 5,118 forks**, not archived, `pushed_at=2026-12-10T21:48:40Z`; cloned `main` HEAD `f6bd92f` (2026-12-11) | `SKILL.md` 235 lines, `description` 344 chars, `name: huashu-nuwa`, `metadata.version: 2.0.2`; 8 files in `references/`, 4 in `scripts/`, 4 in `assets/`; `examples/` actually has 15 subdirectories (README says 13+1); `package.json` version 2.0.1; six-step workflow and `quality_check.py` |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills) | Installer repo | Source of `npx skills add alchaincyf/nuwa-skill` in Nuwa's README; the author did not run the installer |
+| [MCP 2026-07-28 specification](https://modelcontextprotocol.io/specification/2026-07-28) | Official specification | Optional Skills over MCP extension; division of labor between Skills and MCP |
+
+- **Original parts**: six Nuwa design ideas, standard-library minimal checker `01_skill_check.py`, sample `meeting-notes-cleaner` Skill and three tests, pitfalls and exercises.
+- **Changes and verification**: added `code/ch19_skills/01_skill_check.py` and registered it in the manifest. Actual runs: official `skills-ref validate` failed on a directory cloned as `nuwa-skill` (`Directory name 'nuwa-skill' must match skill name 'huashu-nuwa'`), passed with `Valid skill` after renaming to `huashu-nuwa`, and passed for the official `steve-jobs-perspective` example; Nuwa's `scripts/quality_check.py` on `examples/steve-jobs-perspective` printed 15 passing machine checks and reminded the reader to continue with three validation tests; this chapter's checker output for both directory names is included in the text. **The author did not run the `npx skills add` installer nor trigger Nuwa inside a specific host such as Claude Code** (noted in the text).
+
+---
+
 ## 3. Parts Not Translated
 
 The following chapters are **entirely original**; this update did not change their technical content (only navigation links were fixed):
@@ -260,7 +331,7 @@ The following chapters are **entirely original**; this update did not change the
 - Chapter 7: Teaching Agents to Plan
 - Chapter 8: Agent Behavior Engineering
 
-Chapter 14 (added 2026-12-17) and Chapter 15 (added 2026-12-18) are original chapters, not translations; their sources and verification logs are above.
+Chapter 14 (added 2026-12-17) and Chapters 15–19 (added 2026-12-18) are original chapters, not translations; their sources and verification logs are above.
 
 ---
 
@@ -277,6 +348,8 @@ Chapter 14 (added 2026-12-17) and Chapter 15 (added 2026-12-18) are original cha
 - Verification date for this update: **2026-11-23**.
 - Verification and runtime date for Chapter 14 (LangGraph in Practice): **2026-12-17**.
 - Verification date for Chapter 15 (Dify and Low-Code Platforms): **2026-12-18**; repository data was measured via the GitHub API that day, and API and license statements were checked against official docs and repository source text; the two example scripts were verified only with a local mock server and were **not run against a real Dify instance**.
+- Verification and testing date for Chapters 16–19 (RAG, Capstone, MCP in Practice, Agent Skills in Practice): **2026-12-18**. Chapter 16 Examples 1–2, Chapter 17 Examples 1 and 3, and Chapter 18 Examples 1–3 were actually run; Chapter 16 Example 3, Chapter 17 Example 2, and Chapter 18 Example 4 used local mocks only for the model endpoint; Chapter 19 actually ran official `skills-ref validate`, Nuwa's `quality_check.py`, and this repository's checker, but did not run the `npx skills add` installer or trigger Nuwa inside a specific host; the JSON config in section 17.7 is illustrative only.
 - Verification date for repository-wide model names and default models (Chapter 2, Chapter 5, and code defaults): **2026-12-17**, based on official vendor documentation only; the new models were not called with a real API key.
 - Protocol versions, repository status, and product retirement plans may all change. For version numbers and status in the text, refer to the corresponding official pages.
+- The Nuwa repository data cited in Chapter 19 was measured via the GitHub API on 2026-12-18; star counts and documentation may change, so re-measure before citing.
 - We recommend that readers use [the script in Chapter 11, section 11.5](docs/11-frameworks-2026/README.en-US.md) to check repository activity themselves, rather than relying on snapshot numbers in any tutorial (including this project).

@@ -59,6 +59,21 @@
     { "doc": "docs/14-langgraph/README.md", "block": 3, "out": "code/ch14_langgraph/03_react_graph.py" },
 
     { "doc": "docs/15-dify/README.md", "block": 0, "out": "code/ch15_dify/01_run_workflow.py" },
-    { "doc": "docs/15-dify/README.md", "block": 1, "out": "code/ch15_dify/02_stream_workflow.py" }
+    { "doc": "docs/15-dify/README.md", "block": 1, "out": "code/ch15_dify/02_stream_workflow.py" },
+
+    { "doc": "docs/16-rag-agent/README.md", "block": 0, "out": "code/ch16_rag/01_chunker.py" },
+    { "doc": "docs/16-rag-agent/README.md", "block": 1, "out": "code/ch16_rag/02_bm25_retriever.py" },
+    { "doc": "docs/16-rag-agent/README.md", "block": 2, "out": "code/ch16_rag/03_rag_answer.py" },
+
+    { "doc": "docs/17-capstone/README.md", "block": 0, "out": "code/ch17_capstone/01_research_core.py" },
+    { "doc": "docs/17-capstone/README.md", "block": 1, "out": "code/ch17_capstone/02_research_agent.py" },
+    { "doc": "docs/17-capstone/README.md", "block": 2, "out": "code/ch17_capstone/03_eval_capstone.py" },
+
+    { "doc": "docs/18-mcp-practice/README.md", "block": 0, "out": "code/ch18_mcp/01_notes_server.py" },
+    { "doc": "docs/18-mcp-practice/README.md", "block": 1, "out": "code/ch18_mcp/02_notes_client.py" },
+    { "doc": "docs/18-mcp-practice/README.md", "block": 2, "out": "code/ch18_mcp/03_http_client.py" },
+    { "doc": "docs/18-mcp-practice/README.md", "block": 3, "out": "code/ch18_mcp/04_agent_host.py" },
+
+    { "doc": "docs/19-skills-practice/README.md", "block": 0, "out": "code/ch19_skills/01_skill_check.py" }
   ]
 }

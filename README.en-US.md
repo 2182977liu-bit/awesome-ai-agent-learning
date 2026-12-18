@@ -9,7 +9,7 @@
 
 **简体中文**：[README.md](README.md) | **English** (this page)
 
-> This is the English edition of the README. **Every chapter also has a full English edition** (`docs/*/README.en-US.md`), sitting side by side with the original Chinese chapter; each page carries a language switcher at the top. One exception: the 46 scripts under `code/` are generated from the Chinese documents, so their comments and prompt strings stay in Chinese.
+> This is the English edition of the README. **Every chapter also has a full English edition** (`docs/*/README.en-US.md`), sitting side by side with the original Chinese chapter; each page carries a language switcher at the top. One exception: the 57 scripts under `code/` are generated from the Chinese documents, so their comments and prompt strings stay in Chinese.
 
 ## Foreword
 
@@ -23,7 +23,7 @@ One event in 2026 makes the value of this approach especially clear: **OpenAI an
 
 The biggest difference between this tutorial and others: it is **hand-holding step-by-step**, **starts from zero**, and **every step is runnable**. It will not assume you already know something, will not skip any critical step, and will not bury you in jargon. Every line of code has Chinese comments, and every concept has a plain-language explanation.
 
-> **About content sources**: the project is primarily original Chinese content. Chapters 9–13, added in 2026-11, were written by **translating and integrating multiple primary sources** — English first-party materials serve as the factual basis, reorganized and rewritten in Chinese, with original explanations, code, and exercises added. Chapter 14 and Chapter 15, added in 2026-12, are original chapters: statements about versions and API behavior were checked against official documentation and release records. Chapter 14's examples were actually run; Chapter 15's examples were verified only with a local mock server, not against a real Dify instance (see each chapter for details). Each chapter lists its sources at the top; per-chapter details of sources, changes, and original parts are recorded in **[SOURCES.en-US.md](SOURCES.en-US.md)**.
+> **About content sources**: the project is primarily original Chinese content. Chapters 9–13, added in 2026-11, were written by **translating and integrating multiple primary sources** — English first-party materials serve as the factual basis, reorganized and rewritten in Chinese, with original explanations, code, and exercises added. Chapters 14–19, added in 2026-12, are original chapters: statements about versions and API behavior were checked against official documentation and release records. The key-free / real-SDK examples in Chapters 14, 16, 17, 18, and 19 were actually run; examples needing a model or external service were verified with local mocks where noted. Chapter 15's examples were verified only with a local mock server, not against a real Dify instance; Chapter 18's Example 4 was not run against a real model API; Chapter 19 was not triggered inside a specific host (see each chapter for details). Each chapter lists its sources at the top; per-chapter details of sources, changes, and original parts are recorded in **[SOURCES.en-US.md](SOURCES.en-US.md)**.
 
 ## What You Will Gain
 
@@ -47,10 +47,10 @@ The biggest difference between this tutorial and others: it is **hand-holding st
 ## Learning Roadmap
 
 ```
-Part 1          Part 2          Part 3                  Part 4              Part 5
-Cognition  ──→  Building  ──→  Protocols & Context ──→  Frameworks & A2A ──→  Evals & Shipping
-Essence         From zero       MCP + context eng.      Selection + multi    Evals + capstone
-Ch 1-3          Ch 4-8          Ch 9-10                 Ch 11-12             Ch 13+
+Part 1          Part 2          Part 3                  Part 4              Part 5                  Part 6
+Cognition  ──→  Building  ──→  Protocols & Context ──→  Frameworks & A2A ──→  Evals & Shipping ──→  Hands-On Extras
+Essence         From zero       MCP + context eng.      Selection + multi    RAG + capstone          MCP + Skill practice
+Ch 1-3          Ch 4-8          Ch 9-10                 Ch 11-12             Ch 13-17                Ch 18-19
 ```
 
 ### Part 1: Cognition — Understanding the Essence of Agents
@@ -92,12 +92,17 @@ Ch 1-3          Ch 4-8          Ch 9-10                 Ch 11-12             Ch 
 | Ch 13 | [Agent Evaluation & Observability](docs/13-agent-evals/README.en-US.md) | pass@k vs pass^k, hard trajectory constraints, LLM-as-judge, measurement error, OTel GenAI | ✅ integrated |
 | Ch 14 | [LangGraph in Practice](docs/14-langgraph/README.en-US.md) | StateGraph, reducers, checkpointer persistence, interrupt human-in-the-loop, v2 streaming | ✅ original |
 | Ch 15 | [Dify & Low-Code Platforms](docs/15-dify/README.en-US.md) | Workflow/Chatflow, Docker Compose self-hosting, Service API blocking and streaming, DSL, license, trade-offs | ✅ original |
-| Ch 16 | [RAG Knowledge-Base Agent](docs/16-rag-agent/README.md) | Document parsing, vector retrieval, knowledge Q&A | ⏳ planned |
-| Capstone | [Intelligent Research Assistant](docs/17-capstone/README.md) | Combine everything into a complete Agent application | ⏳ planned |
+| Ch 16 | [RAG Knowledge-Base Agents](docs/16-rag-agent/README.en-US.md) | Chunking with offsets, explainable BM25 baseline, hybrid retrieval and rerank, citation audit, separated retrieval/generation evaluation | ✅ original |
+| Ch 17 | [Capstone: Intelligent Research Assistant](docs/17-capstone/README.en-US.md) | Offline baseline, citation audit and bounded retry, Hit@3/MRR regression, MCP + Skill architecture, launch checklist | ✅ original |
 
-> ✅ = completed | 🚧 = in progress | ⏳ = planned (files not created yet; links unavailable)
->
-> **Honest note**: chapters marked ⏳ are plans only, with no content. This update deliberately ships no placeholder files just to "look complete".
+### Part 6: Hands-On Extras — Turning Tools and Procedures into Reusable Components 🆕
+
+| Chapter | Title | Core Content | Status |
+|------|------|----------|------|
+| Ch 18 | [MCP in Practice](docs/18-mcp-practice/README.en-US.md) | Build a notes server with Python SDK 2.3.0: Tools/Resources/Prompts, stdio and Streamable HTTP, error semantics, Function Calling loop, security checklist | ✅ original |
+| Ch 19 | [Agent Skills in Practice](docs/19-skills-practice/README.en-US.md) | Spec fields and progressive disclosure, six Nuwa Skill design ideas, real `skills-ref validate` runs, standard-library checker, write your own Skill | ✅ original |
+
+> ✅ = completed | 🚧 = in progress | ⏳ = planned (all Chapters 1–19 on the roadmap are complete; no placeholder files)
 
 ## What Each Chapter Contains
 
@@ -130,12 +135,14 @@ export MODEL="gpt-6.2-sol"
 #    experienced readers can jump straight to Chapter 9 for what's new in 2026.
 ```
 
-**Beyond the docs, there is a directly runnable code directory.** [`code/`](code/README.en-US.md) contains 46 example scripts extracted from the chapter Markdown by tooling; CI guarantees the two stay in sync:
+**Beyond the docs, there is a directly runnable code directory.** [`code/`](code/README.en-US.md) contains 57 example scripts extracted from the chapter Markdown by tooling; CI guarantees the two stay in sync:
 
 ```bash
-# Two examples that run without any API key
-python code/ch13_evals/pass_metrics.py      # feel the gap between pass@k and pass^k
-python code/ch11_frameworks/check_repos.py  # verify framework activity (needs network)
+# A few examples that run without any API key
+python code/ch13_evals/pass_metrics.py        # feel the gap between pass@k and pass^k
+python code/ch11_frameworks/check_repos.py    # verify framework activity (needs network)
+python code/ch16_rag/02_bm25_retriever.py     # BM25 retrieval, standard library only
+python code/ch17_capstone/01_research_core.py # capstone offline baseline, standard library only
 
 # Self-check after editing docs (no dependencies required)
 python tools/check_repo.py
@@ -231,14 +238,14 @@ No. Chapters 1–8 cover principles and hand-written implementations, which have
 
 Two layers, stated plainly:
 
-- **What is mechanically guaranteed**: CI compiles every documentation code block (164 in total across Chinese and English) and all 46 scripts under `code/`, and verifies doc-code sync, internal links, and configuration conventions. It runs on every push and PR.
+- **What is mechanically guaranteed**: CI compiles every documentation code block (186 in total across Chinese and English) and all 57 scripts under `code/`, and verifies doc-code sync, internal links, and configuration conventions. It runs on every push and PR.
 - **What is not mechanically guaranteed**: CI does **not** actually call LLM APIs or start services to execute these scripts (that would require keys and external services). So "runs on your machine on the first try" still needs your own verification.
 
 If something fails to run, please open an Issue with the chapter, the error, and your environment — we will never claim "verified" for something unverified. Configuration conventions are in [code/README.en-US.md](code/README.en-US.md).
 
-**Why do some chapters marked ⏳ fail to open?**
+**Are there any chapters still unfinished?**
 
-Because they genuinely have not been written yet. We would rather leave blanks than pad the repo with placeholder files.
+All Chapters 1–19 on the current roadmap are complete; there are no planned placeholder chapters. If you find a broken link, empty file, or inaccurate claim, please open an Issue.
 
 **Is "Agent" / "planning" here the same as in reinforcement learning?**
 
@@ -272,6 +279,7 @@ python tools/check_repo.py
 
 | Date | Content |
 |------|------|
+| 2026-12-18 | **Completed all remaining roadmap chapters and added MCP and Agent Skills practice** (Chinese + English): Chapter 16, RAG Knowledge-Base Agents (chunker, standard-library BM25, citation-audited Q&A; Examples 1–2 actually run, Example 3 mock-tested only); Chapter 17, Capstone: Intelligent Research Assistant (offline extractive baseline, citation-audit retry loop, Hit@3/MRR evaluation; Examples 1 and 3 actually run, Example 2 mock-tested only); Chapter 18, MCP in Practice (notes server on mcp 2.3.0, stdio/Streamable HTTP clients, Function Calling loop; Examples 1–3 run with the real SDK, Example 4 with the real SDK plus a mock LLM); Chapter 19, Agent Skills in Practice (six design ideas dissected from Nuwa Skill, real `skills-ref validate` and Nuwa `quality_check.py` runs, standard-library checker); `code/` grew to 57 scripts (new `ch16_rag/`, `ch17_capstone/`, `ch18_mcp/`, `ch19_skills/`); `PLANNED_DIRS` is empty, Chapters 1–19 are all ✅; sources and verification boundaries registered in SOURCES |
 | 2026-12-18 | **Added Chapter 15, Dify and Low-Code Platforms** (Chinese + English): Workflow / Chatflow, Dify DSL and `.ifpkg` app packages, Docker Compose self-hosting, blocking and streaming calls to the Service API (2 standard-library example scripts verified with a local mock server, not against a real Dify instance), 1.21.0 features and breaking changes, the modified Apache 2.0 license boundaries, and low-code vs code-first trade-offs; new scripts under `code/ch15_dify/`; Chapter 15 marked ✅ on the roadmap; sources registered in SOURCES |
 | 2026-12-17 | **Added Chapter 1, section 1.6 "A Quick Reference to the Hot Agent Terms of 2026"** (Chinese + English; former sections 1.6–1.8 renumbered 1.7–1.9); **repository-wide model reference refresh**: Chapter 2's common-models table and platform configuration table, Chapter 5's context-window table, and Chapter 4's pitfall note updated to the December 2026 official vendor docs; the default `MODEL` in code examples changed from `gpt-4o-mini` to `gpt-6.2-sol` (Chapter 8 from `gpt-4o` to `gpt-6.3-astra`), and DeepSeek now uses `deepseek-flash` (the old `deepseek-chat` was retired on 2026-07-24); sources and check date recorded in SOURCES |
 | 2026-12-17 | **Added Chapter 14, LangGraph in Practice** (Chinese + English): State / Reducer / super-steps, checkpointer and `thread_id`, `interrupt()` + `Command(resume=...)` human-in-the-loop, a hand-built ReAct graph, and `version="v2"` streaming; 3 example scripts registered under `code/ch14_langgraph/` (two require no key and were actually run on langgraph 1.3.4; example 3 was verified with a scripted fake model); Chapter 14 marked ✅ on the roadmap; sources and verification notes registered in SOURCES |

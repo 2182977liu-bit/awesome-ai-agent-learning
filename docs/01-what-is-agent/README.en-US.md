@@ -226,7 +226,7 @@ This history gives you two judgments:
 
 - **MCP (Model Context Protocol)**: a common interface for how an Agent connects to tools and data; the 2026-07-28 specification turned the protocol core stateless. → [Chapter 9](../09-mcp/README.en-US.md)
 - **A2A (Agent2Agent)**: lets Agents from different vendors, opaque to each other, delegate tasks; each publishes an **Agent Card** describing its capabilities and endpoint. → [Chapter 12](../12-multi-agent-a2a/README.en-US.md)
-- **Agent Skills**: a folder containing `SKILL.md` is one skill, loaded only when the Agent needs it. → [Chapter 8](../08-agent-behavior-engineering/README.en-US.md), [Chapter 11](../11-frameworks-2026/README.en-US.md)
+- **Agent Skills**: a folder containing `SKILL.md` is one skill, loaded only when the Agent needs it. → [Chapter 8](../08-agent-behavior-engineering/README.en-US.md), [Chapter 11](../11-frameworks-2026/README.en-US.md), [Chapter 19](../19-skills-practice/README.en-US.md)
 - **AGENTS.md**: an instructions file kept in a code repository for coding Agents, covering build commands, coding conventions, and the like.
 - **A2UI / AG-UI**: the former has the Agent emit declarative UI component descriptions (instead of executing arbitrary code); the latter streams Agent events to the frontend. → Chapter 12, section 12.10
 
@@ -246,7 +246,7 @@ This history gives you two judgments:
 - **Context Engineering**: managing "what the model can see at each step", including clearing old tool results, compaction, structured note-taking, subagent isolation, and relaying across context windows. → [Chapter 10](../10-context-engineering/README.en-US.md)
 - **Prompt Caching**: model providers reuse computation for repeated input prefixes, cutting latency and cost.
 - **Short-term / long-term memory**: context within a conversation vs. experience and preferences kept across sessions. → [Chapter 5](../05-agent-memory/README.en-US.md)
-- **Agentic RAG / GraphRAG**: RAG where the Agent decides what to search and retrieves over multiple rounds; and RAG that organizes retrieval with a knowledge graph. → Chapter 16 (planned)
+- **Agentic RAG / GraphRAG**: RAG where the Agent decides what to search and retrieves over multiple rounds; and RAG that organizes retrieval with a knowledge graph. → [Chapter 16](../16-rag-agent/README.en-US.md)
 - **Memory frameworks**: open-source projects focused on storing and retrieving long-term memory, such as Mem0 and Letta. → [Chapter 11](../11-frameworks-2026/README.en-US.md)
 
 **Tools and execution**

@@ -18,7 +18,7 @@ from extract_code import main as extract_main
 
 # 这些章节尚未撰写，README 中的链接属于"计划"，不算断链。
 # 写完对应章节后，请把目录名从这里删掉，让链接检查重新生效。
-PLANNED_DIRS = ("16-rag-agent", "17-capstone")
+PLANNED_DIRS = ()
 
 # 全仓库统一的环境变量约定：API_KEY / BASE_URL / MODEL。
 # 出现下面这些写法就说明又引入了新的一套配置，属于回归。

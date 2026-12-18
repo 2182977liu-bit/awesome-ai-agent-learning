@@ -52,13 +52,17 @@ If you are studying only one chapter, install just its dependencies:
 | Chapter | Packages needed |
 |------|---------|
 | Chapters 2–8 | `openai`, `python-dotenv` |
-| Chapter 9 | `mcp[cli]` (plus `openai` for the bridge example) |
+| Chapter 9 | `mcp[cli]>=2.3.0` (plus `openai` for the bridge example) |
 | Chapter 10 | `openai` |
 | Chapter 11 | None (standard library only; optionally `GITHUB_TOKEN` to raise the API rate limit) |
 | Chapter 12 | `requests` |
 | Chapter 13 | `openai`, `opentelemetry-api`, `opentelemetry-sdk` |
 | Chapter 14 | `langgraph` (examples 1 and 2 need only this; example 3 also needs `langchain-openai`) |
 | Chapter 15 | None (standard library only; but needs a reachable Dify instance with a published Workflow app) |
+| Chapter 16 | None (standard library only; Example 3 needs `API_KEY` / `BASE_URL` / `MODEL` for the model endpoint) |
+| Chapter 17 | None (standard library only; Examples 1 and 3 need no key, Example 2 needs an OpenAI-compatible endpoint) |
+| Chapter 18 | `mcp[cli]>=2.3.0` (Examples 1–3 use only the SDK; Example 4 also needs an OpenAI-compatible endpoint) |
+| Chapter 19 | None (standard library only; optional official `skills-ref` for full spec validation) |
 
 ## Directory to Chapter Mapping
 
@@ -78,6 +82,10 @@ If you are studying only one chapter, install just its dependencies:
 | `ch13_evals/` | [Chapter 13](../docs/13-agent-evals/README.en-US.md) | Stability metrics, trajectory checks, judge, self-check, instrumentation |
 | `ch14_langgraph/` | [Chapter 14](../docs/14-langgraph/README.en-US.md) | A minimal graph, persistence and interrupt, a hand-built ReAct graph |
 | `ch15_dify/` | [Chapter 15](../docs/15-dify/README.en-US.md) | Blocking and streaming SSE calls to a Dify Workflow (needs a Dify instance) |
+| `ch16_rag/` | [Chapter 16](../docs/16-rag-agent/README.en-US.md) | Sentence-aligned chunking, BM25 retrieval, citation-audited RAG Q&A |
+| `ch17_capstone/` | [Chapter 17](../docs/17-capstone/README.en-US.md) | Research assistant offline baseline, citation-audit retry loop, Hit@3/MRR evaluation |
+| `ch18_mcp/` | [Chapter 18](../docs/18-mcp-practice/README.en-US.md) | Notes MCP server, stdio/HTTP clients, Function Calling host loop |
+| `ch19_skills/` | [Chapter 19](../docs/19-skills-practice/README.en-US.md) | Minimal Agent Skill folder checker (teaching helper) |
 
 > Note: the scripts in this directory are generated from the **Chinese** documents, so the comments and prompt strings inside them are in Chinese. The English documents carry the same code with comments and prompts translated to English.
 
@@ -95,9 +103,16 @@ python code/ch13_evals/pass_metrics.py
 
 # Framework activity check (needs network; works without GITHUB_TOKEN, just rate-limited)
 python code/ch11_frameworks/check_repos.py
+
+# Chapter 16: BM25 retrieval and RAG (standard library, no key)
+python code/ch16_rag/02_bm25_retriever.py
+
+# Chapter 17: capstone offline baseline and 5-question evaluation (standard library, no key)
+python code/ch17_capstone/01_research_core.py
+python code/ch17_capstone/03_eval_capstone.py
 ```
 
-The other examples need a valid `API_KEY`, or need a local service started first (Chapter 9 requires `mcp run server.py --transport streamable-http` first; Chapter 12 requires a reachable A2A Agent address).
+The other examples need a valid `API_KEY`, or need dependencies/a local service started first (Chapters 9 and 18 need `mcp[cli]>=2.3.0`; the Chapter 9/18 HTTP examples need a local MCP server started first; Chapter 12 needs a reachable A2A Agent address). Chapter 16 Example 3, Chapter 17 Example 2, and Chapter 18 Example 4 need a model endpoint; the author verified them with local mocks only, not a real model API.
 
 ## An Honest Note About "Runnable"
 

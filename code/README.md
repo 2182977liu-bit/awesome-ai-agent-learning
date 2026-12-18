@@ -52,13 +52,17 @@ pip install -r requirements.txt
 | 章节 | 需要的包 |
 |------|---------|
 | 第2–8章 | `openai`、`python-dotenv` |
-| 第9章 | `mcp[cli]`（另需 `openai` 用于 bridge 示例） |
+| 第9章 | `mcp[cli]>=2.3.0`（另需 `openai` 用于 bridge 示例） |
 | 第10章 | `openai` |
 | 第11章 | 无（只用标准库；可选 `GITHUB_TOKEN` 提高 API 限额） |
 | 第12章 | `requests` |
 | 第13章 | `openai`、`opentelemetry-api`、`opentelemetry-sdk` |
 | 第14章 | `langgraph`（示例 1、2 只需它；示例 3 另需 `langchain-openai`） |
 | 第15章 | 无（只用标准库；但需要可访问的 Dify 实例与已发布的 Workflow 应用） |
+| 第16章 | 无（只用标准库；示例 3 接模型时需设置 `API_KEY` / `BASE_URL` / `MODEL`） |
+| 第17章 | 无（只用标准库；示例 1、3 免密钥，示例 2 需 OpenAI 兼容接口） |
+| 第18章 | `mcp[cli]>=2.3.0`（示例 1–3 只用 SDK；示例 4 还需 OpenAI 兼容接口） |
+| 第19章 | 无（只用标准库；完整规范校验可选装官方 `skills-ref`） |
 
 ## 目录与章节对照
 
@@ -78,6 +82,10 @@ pip install -r requirements.txt
 | `ch13_evals/` | [第13章](../docs/13-agent-evals/README.md) | 稳定性指标、轨迹检查、裁判、自检、埋点 |
 | `ch14_langgraph/` | [第14章](../docs/14-langgraph/README.md) | 最小图、持久化与 interrupt、手搭 ReAct 图 |
 | `ch15_dify/` | [第15章](../docs/15-dify/README.md) | Dify Workflow 的阻塞调用与流式 SSE 调用（需 Dify 实例） |
+| `ch16_rag/` | [第16章](../docs/16-rag-agent/README.md) | 句边界切块、BM25 检索、带引用审计的 RAG 问答 |
+| `ch17_capstone/` | [第17章](../docs/17-capstone/README.md) | 研究助手离线基线、引用审计重试循环、Hit@3/MRR 评测 |
+| `ch18_mcp/` | [第18章](../docs/18-mcp-practice/README.md) | 笔记 MCP Server、stdio/HTTP 客户端、Function Calling 宿主循环 |
+| `ch19_skills/` | [第19章](../docs/19-skills-practice/README.md) | Agent Skill 目录最小检查器（教学用） |
 
 ## 几个可以直接跑、不需要密钥的例子
 
@@ -93,9 +101,16 @@ python code/ch13_evals/pass_metrics.py
 
 # 框架活跃度核查（需要联网；不设 GITHUB_TOKEN 也能跑，只是有速率限制）
 python code/ch11_frameworks/check_repos.py
+
+# 第16章：BM25 检索与 RAG（标准库，无需密钥）
+python code/ch16_rag/02_bm25_retriever.py
+
+# 第17章：研究助手离线基线与 5 条黄金问题评测（标准库，无需密钥）
+python code/ch17_capstone/01_research_core.py
+python code/ch17_capstone/03_eval_capstone.py
 ```
 
-其余示例需要有效的 `API_KEY`，或需要先启动本地服务（第9章需先 `mcp run server.py --transport streamable-http`，第12章需要一个可访问的 A2A Agent 地址）。
+其余示例需要有效的 `API_KEY`，或需要先安装依赖/启动本地服务（第9章与第18章需 `mcp[cli]>=2.3.0`，第9章/第18章 HTTP 示例需先启动本地 MCP 服务器，第12章需要一个可访问的 A2A Agent 地址）。第16章示例 3、第17章示例 2、第18章示例 4 需要模型接口，作者仅用本地 mock 验证，未用真实模型 API 运行。
 
 ## 关于"可运行"的诚实说明
 

@@ -501,7 +501,7 @@ GitHub API 把 Dify 的许可证识别为 `Other` / `NOASSERTION`，不是没写
 - 回看[第12章 A2A](../12-multi-agent-a2a/README.md)：Dify 1.21 的外部 Agent 就是 A2A 的落地用法
 - 回看[第14章 LangGraph](../14-langgraph/README.md)：复杂状态、循环和人机中断，代码优先怎么做得更细
 - 重读[第13章 评估与可观测性](../13-agent-evals/README.md)：把 Dify 的追踪接到 OpenTelemetry 后，用同一套方法评
-- 下一章（计划中）：第16章 RAG 知识库 Agent —— 文档解析、向量检索、知识问答
+- 下一章：[第16章 RAG 知识库 Agent](../16-rag-agent/README.md) —— 切块、BM25 检索、引用审计与分层评估
 
 ---
 

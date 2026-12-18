@@ -13,9 +13,9 @@
 openai>=1.40.0
 python-dotenv>=1.0.0
 
-# ---------- 第9章：MCP ----------
-# [cli] 额外提供 mcp 命令行工具（mcp dev / mcp run），调试时很有用
-mcp[cli]>=1.0.0
+# ---------- 第9章、第18章：MCP ----------
+# 第18章按 python-sdk 2.x API（MCPServer）编写并在 2.3.0 实测；[cli] 提供 mcp 命令行工具
+mcp[cli]>=2.3.0
 
 # ---------- 第12章：A2A 客户端示例 ----------
 requests>=2.31.0

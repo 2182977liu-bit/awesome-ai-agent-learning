@@ -502,7 +502,7 @@ One-sentence summary:
 - Go back to [Chapter 12, A2A](../12-multi-agent-a2a/README.en-US.md): Dify 1.21's external agents are A2A in practice
 - Go back to [Chapter 14, LangGraph](../14-langgraph/README.en-US.md): how code-first handles complex state, loops, and human interrupts in more detail
 - Re-read [Chapter 13, Evaluation and Observability](../13-agent-evals/README.en-US.md): after wiring Dify traces into OpenTelemetry, evaluate with the same methods
-- Next chapter (planned): Chapter 16, RAG Knowledge-Base Agent — document parsing, vector retrieval, knowledge Q&A
+- Next chapter: [Chapter 16, RAG Knowledge-Base Agents](../16-rag-agent/README.en-US.md) — chunking, BM25 retrieval, citation auditing, and layered evaluation
 
 ---
 
