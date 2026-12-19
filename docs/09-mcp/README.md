@@ -359,9 +359,25 @@ def query_dataset(dataset_id: str, sql: str) -> list:
 
 ### 对你的实际影响
 
-- **新项目**：直接用 `2026-07-28`，四个 Tier 1 SDK（TypeScript / Python / Go / C#）当天就支持了，Rust SDK 处于 beta。
+- **新项目**：直接用 `2026-07-28`。截至 2026-12-17，官方 Tier 1 名单为 TypeScript / Python / C# / Go / Rust / Ruby / Swift 七个（Swift 1.0.0 当日晋升），均承诺新规范发布当天即支持；旧文档里"Rust 处于 beta"的说法已过期。
 - **老项目**：如果你依赖了 `Mcp-Session-Id`，这次是**破坏性变更**，需要迁移。官方 SDK 有迁移说明。
 - **别再新写** Roots / Sampling / Logging 和 HTTP+SSE 传输，它们已进入弃用倒计时。
+
+### 官方 SDK 跟进：Swift SDK 1.0 晋升 Tier 1（2026-12-17）
+
+MCP 官方博客 2026-12-17 宣布 Swift SDK 1.0.0 晋升 Tier 1，与 TypeScript / Python / C# / Go / Rust / Ruby 同列；在两个被计分的规范版本（2025-11-25 与 2026-07-28）上 conformance 测试 100% 通过。Tier 1 的官方承诺：新规范发布当天即支持、issue 两个工作日内响应、关键 bug 一周内修复。
+
+1.0.0 对 2026-07-28 的覆盖（据一手公告核对）：
+
+- **无状态生命周期（SEP-2575）**：`server/discover`、每请求 `_meta`、`subscriptions/listen`、`StatelessHTTPServerTransport`。
+- **多往返请求（SEP-2322）**：server 返回 `input_required`，client 用 sampling / elicitation / roots handler 应答；对旧规范 client 自动改发传统请求，同一 handler 新旧通用。
+- **缓存提示（SEP-2549）与标准请求头（SEP-2243）**：`Mcp-Method` / `Mcp-Name` / `Mcp-Param-*`，网关可不解析 JSON 直接路由。
+- **扩展**：Tasks（SEP-2663）、Skills（SEP-2640）、Server Cards（SEP-2127）、MCP Apps（SEP-1865，缺 View-Host bridge）；其中 Tasks / Skills / Server Cards 仍为 Beta，wire format 可能在小版本变化。
+- **弃用（SEP-2577）**：Roots / Sampling / Logging 标记弃用，但在含它们的规范版本上仍可用。
+
+实务提醒：该 SDK **不**按 inputSchema 校验工具参数，需在 handler 内自查；2024-11-05 至 2025-11-25 的旧 client 仍走 stdio / Streamable HTTP，HTTP+SSE 已不再提供（2025-03 被 Streamable HTTP 取代）；需 Swift 6.2.3+（Xcode 26.2），Apple 平台最低 macOS 15 / iOS 18，暂不支持 Windows。官方并预告下一版规范计划 **2027-03-30**。
+
+来源：[MCP 官方博客：Swift SDK 晋升 Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/)（2026-12-17，一手）；交叉核对 [Swift.org 同日公告](https://www.swift.org/blog/swift-sdk-for-mcp-reaches-1.0/)。
 
 ---
 

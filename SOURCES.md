@@ -31,6 +31,7 @@
 |------|----------|---------------|
 | [The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/) | MCP 官方公告 | 无状态内核、`server/discover`、`Mcp-Method`/`Mcp-Name` 头部、`ttlMs`/`cacheScope`、MRTR 与 `input_required`/`inputResponses`、RFC 9207 `iss` 校验、DCR→CIMD、Tasks 扩展、12 个月弃用政策、Tier 1 SDK 名单、下载量数据 |
 | [MCP 官方博客首页](https://blog.modelcontextprotocol.io/) | MCP 官方公告 | MCP 于 2025-12 捐赠给 Linux Foundation 旗下 AAIF |
+| [Swift SDK 晋升 Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/) · [Swift.org 公告](https://www.swift.org/blog/swift-sdk-for-mcp-reaches-1.0/) | MCP 官方公告 / Swift.org | 2026-12-17：Swift SDK 1.0.0 晋升 Tier 1（第七个），2025-11-25 与 2026-07-28 双版本 conformance 100%；SEP-2575/2322/2549/2243 覆盖；Tasks/Skills/Server Cards/MCP Apps 扩展（前三者 Beta）；SEP-2577 弃用 Roots/Sampling/Logging；SDK 不校验 inputSchema；需 Swift 6.2.3+；下一版规范计划 2027-03-30 |
 | [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | MIT | Python 3.11+ 要求、`pip install "mcp[cli]"`、`from mcp.server import MCPServer`、`from mcp import Client`、`mcp dev` / `mcp run --transport streamable-http`、`result.structured_content` |
 | [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol) | 见仓库 | 规范仓库指向 |
 
@@ -378,4 +379,5 @@
 - 全仓库模型名称与默认模型（第2章、第5章及各章代码默认值）的核查日期：**2026-12-17**，仅依据各厂商官方文档，未用真实 API Key 调用新模型验证。
 - 协议版本、仓库状态、产品退役计划均可能变化。正文中的版本号与状态请以对应官方页面为准。
 - 第19章引用的女娲仓库数据为 2026-12-18 GitHub API 实测；Star 数与文档内容可能变化，引用前请重新测量。
+- 第9章 Swift SDK Tier 1 与 Tier 1 名单更新的核查日期：**2026-12-19**，依据 MCP 官方博客 2026-12-17 公告并与 Swift.org 同日公告交叉核对。
 - 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。

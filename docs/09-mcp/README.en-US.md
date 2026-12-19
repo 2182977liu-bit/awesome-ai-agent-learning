@@ -361,9 +361,25 @@ def query_dataset(dataset_id: str, sql: str) -> list:
 
 ### What It Means for You
 
-- **New projects**: use `2026-07-28` directly; the four Tier 1 SDKs (TypeScript / Python / Go / C#) supported it on day one, and the Rust SDK is in beta.
+- **New projects**: use `2026-07-28` directly. As of 2026-12-17 the official Tier 1 list is seven SDKs — TypeScript / Python / C# / Go / Rust / Ruby / Swift (Swift 1.0.0 promoted that day) — all committed to supporting each new spec on release day; the older "Rust is in beta" wording is outdated.
 - **Existing projects**: if you depend on `Mcp-Session-Id`, this is a **breaking change** and you need to migrate. The official SDKs ship migration guides.
 - **Do not start new work** on Roots / Sampling / Logging or the HTTP+SSE transport — they are on the deprecation clock.
+
+### Official SDK Follow-up: Swift SDK 1.0 Reaches Tier 1 (2026-12-17)
+
+The MCP official blog announced on 2026-12-17 that Swift SDK 1.0.0 is now Tier 1, alongside TypeScript / Python / C# / Go / Rust / Ruby, with a 100% conformance pass rate on both scored spec versions (2025-11-25 and 2026-07-28). Tier 1 commitments: support each new spec on its release day, triage issues within two business days, and fix critical bugs within a week.
+
+What 1.0.0 covers for 2026-07-28 (checked against the primary announcement):
+
+- **Stateless lifecycle (SEP-2575)**: `server/discover`, per-request `_meta`, `subscriptions/listen`, and `StatelessHTTPServerTransport`.
+- **Multi round-trip requests (SEP-2322)**: the server returns `input_required` and the client answers via its sampling / elicitation / roots handlers; for older-spec clients the server sends traditional requests instead, so one handler serves both.
+- **Cache hints (SEP-2549) and standard request headers (SEP-2243)**: `Mcp-Method` / `Mcp-Name` / `Mcp-Param-*`, letting a gateway route without parsing JSON.
+- **Extensions**: Tasks (SEP-2663), Skills (SEP-2640), Server Cards (SEP-2127), MCP Apps (SEP-1865, minus the View-Host bridge); Tasks / Skills / Server Cards remain Beta and their wire format may change in a minor release.
+- **Deprecations (SEP-2577)**: Roots / Sampling / Logging are marked deprecated but keep working on every spec version that has them.
+
+Practical notes: the SDK does **not** validate tool arguments against your inputSchema — check them in your handlers; clients on 2024-11-05 through 2025-11-25 still work over stdio / Streamable HTTP, while HTTP+SSE is no longer offered (replaced by Streamable HTTP in 2025-03); it requires Swift 6.2.3+ (Xcode 26.2), minimum macOS 15 / iOS 18 on Apple platforms, and no Windows support yet. The next MCP spec is planned for **2027-03-30**.
+
+Sources: [MCP official blog: Swift SDK reaches Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/) (2026-12-17, primary); cross-checked with the [same-day Swift.org post](https://www.swift.org/blog/swift-sdk-for-mcp-reaches-1.0/).
 
 ---
 
