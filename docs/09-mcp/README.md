@@ -379,6 +379,14 @@ MCP 官方博客 2026-12-17 宣布 Swift SDK 1.0.0 晋升 Tier 1，与 TypeScrip
 
 来源：[MCP 官方博客：Swift SDK 晋升 Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/)（2026-12-17，一手）；交叉核对 [Swift.org 同日公告](https://www.swift.org/blog/swift-sdk-for-mcp-reaches-1.0/)。
 
+### 客户端落地示例：Claude Code 订阅 MCP 事件（厂商动态，beta）
+
+9.5 里的 `subscriptions/listen` 不只是规范条文：Anthropic 官方 changelog（2026-12-15）宣布 Claude Code 开始以**可选 beta** 形式订阅 MCP server 推送的事件（例如一次构建完成），收到事件后据此行动。启用条件：Claude Code **v2.1.345+**、在本地终端设置环境变量 `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`、Pro / Max / Ultra 计划。
+
+> **厂商动态标注**：这是 Anthropic 的产品 beta，官方明确"可能随反馈变化"，**不是协议标准的一部分**；此处仅作为"主流 client 开始落地 2026-07-28 订阅能力"的实例。协议字段与语义仍以 9.5 与官方规范为准。
+
+来源：[Claude 官方 changelog：MCP events beta in Claude Code](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code)（2026-12-15，一手厂商公告）；配套文档 [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp)。
+
 ---
 
 ## 9.6 MCP 与 A2A：别搞混

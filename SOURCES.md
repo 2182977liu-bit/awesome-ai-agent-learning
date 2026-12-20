@@ -32,6 +32,7 @@
 | [The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/) | MCP 官方公告 | 无状态内核、`server/discover`、`Mcp-Method`/`Mcp-Name` 头部、`ttlMs`/`cacheScope`、MRTR 与 `input_required`/`inputResponses`、RFC 9207 `iss` 校验、DCR→CIMD、Tasks 扩展、12 个月弃用政策、Tier 1 SDK 名单、下载量数据 |
 | [MCP 官方博客首页](https://blog.modelcontextprotocol.io/) | MCP 官方公告 | MCP 于 2025-12 捐赠给 Linux Foundation 旗下 AAIF |
 | [Swift SDK 晋升 Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/) · [Swift.org 公告](https://www.swift.org/blog/swift-sdk-for-mcp-reaches-1.0/) | MCP 官方公告 / Swift.org | 2026-12-17：Swift SDK 1.0.0 晋升 Tier 1（第七个），2025-11-25 与 2026-07-28 双版本 conformance 100%；SEP-2575/2322/2549/2243 覆盖；Tasks/Skills/Server Cards/MCP Apps 扩展（前三者 Beta）；SEP-2577 弃用 Roots/Sampling/Logging；SDK 不校验 inputSchema；需 Swift 6.2.3+；下一版规范计划 2027-03-30 |
+| [Claude Code 订阅 MCP 事件 beta](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code) · [配套文档](https://code.claude.com/docs/en/mcp) | 一手厂商公告（Anthropic） | 2026-12-15：Claude Code v2.1.345+ 以可选 beta 订阅 MCP server 事件（`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`，Pro/Max/Ultra）；作为 2026-07-28 `subscriptions/listen` 的客户端落地实例，**标注为厂商动态/beta，非协议标准** |
 | [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | MIT | Python 3.11+ 要求、`pip install "mcp[cli]"`、`from mcp.server import MCPServer`、`from mcp import Client`、`mcp dev` / `mcp run --transport streamable-http`、`result.structured_content` |
 | [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol) | 见仓库 | 规范仓库指向 |
 
@@ -380,4 +381,5 @@
 - 协议版本、仓库状态、产品退役计划均可能变化。正文中的版本号与状态请以对应官方页面为准。
 - 第19章引用的女娲仓库数据为 2026-12-18 GitHub API 实测；Star 数与文档内容可能变化，引用前请重新测量。
 - 第9章 Swift SDK Tier 1 与 Tier 1 名单更新的核查日期：**2026-12-19**，依据 MCP 官方博客 2026-12-17 公告并与 Swift.org 同日公告交叉核对。
+- 第9章 Claude Code MCP 事件 beta 的核查日期：**2026-12-20**，依据 claude.com 官方 changelog（2026-12-15）实测抓取，英文 changelog 与配套文档链接均 200 可达。
 - 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。

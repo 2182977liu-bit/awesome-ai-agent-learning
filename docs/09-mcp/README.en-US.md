@@ -381,6 +381,14 @@ Practical notes: the SDK does **not** validate tool arguments against your input
 
 Sources: [MCP official blog: Swift SDK reaches Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/) (2026-12-17, primary); cross-checked with the [same-day Swift.org post](https://www.swift.org/blog/swift-sdk-for-mcp-reaches-1.0/).
 
+### Client Adoption Example: Claude Code Subscribes to MCP Events (vendor news, beta)
+
+The `subscriptions/listen` in 9.5 is not just spec text: Anthropic's official changelog (2026-12-15) announced that Claude Code can now subscribe, as an **opt-in beta**, to events pushed by MCP servers (for example a build finishing) and act on them. Requirements: Claude Code **v2.1.345+**, the environment variable `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1` set in a local terminal, and a Pro / Max / Ultra plan.
+
+> **Vendor-news label**: this is an Anthropic product beta that the vendor explicitly says "may change as we learn"; it is **not part of the protocol standard**. It is cited only as an example of a major client starting to implement the 2026-07-28 subscription capability. Protocol fields and semantics remain governed by 9.5 and the official spec.
+
+Sources: [Claude official changelog: MCP events beta in Claude Code](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code) (2026-12-15, primary vendor announcement); companion docs [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp).
+
 ---
 
 ## 9.6 MCP vs A2A: Don't Mix Them Up
