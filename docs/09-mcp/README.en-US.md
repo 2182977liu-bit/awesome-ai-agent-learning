@@ -383,9 +383,11 @@ Sources: [MCP official blog: Swift SDK reaches Tier 1](https://blog.modelcontext
 
 ### Client Adoption Example: Claude Code Subscribes to MCP Events (vendor news, beta)
 
-The `subscriptions/listen` in 9.5 is not just spec text: Anthropic's official changelog (2026-12-15) announced that Claude Code can now subscribe, as an **opt-in beta**, to events pushed by MCP servers (for example a build finishing) and act on them. Requirements: Claude Code **v2.1.345+**, the environment variable `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1` set in a local terminal, and a Pro / Max / Ultra plan.
+The `subscriptions/listen` in 9.5 is not just spec text: Anthropic's official changelog (2026-12-15) announced that Claude Code can now subscribe, as an **opt-in beta**, to events pushed by MCP servers (for example a build finishing) and act on them. Core requirements: Claude Code **v2.1.345+**, the environment variable `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1` set in a local terminal, and a Pro / Max / Ultra plan; the official docs additionally require Code Mode off, no LLM gateway, a model that supports auto mode, and a server on the 2026-07-28 revision (full list in the companion docs; only core items listed here).
 
 > **Vendor-news label**: this is an Anthropic product beta that the vendor explicitly says "may change as we learn"; it is **not part of the protocol standard**. It is cited only as an example of a major client starting to implement the 2026-07-28 subscription capability. Protocol fields and semantics remain governed by 9.5 and the official spec.
+>
+> **Security caution (required by the official docs)**: subscribe only to events from servers you **trust** — event text can contain prompt-injection content written by others to steer Claude, and Claude can act on an event with your current permissions while you are away.
 
 Sources: [Claude official changelog: MCP events beta in Claude Code](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code) (2026-12-15, primary vendor announcement); companion docs [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp).
 
