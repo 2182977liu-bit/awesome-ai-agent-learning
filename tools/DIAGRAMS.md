@@ -1,7 +1,8 @@
 # 手绘流程/架构图（图即代码）
 
-`docs/assets/fig-*.png` 是 23 张手绘风格流程/架构图，由 `tools/diagrams/fig-*.json`
+`docs/assets/fig-*.png` 是 26 张手绘风格流程/架构图，由 `tools/diagrams/fig-*.json`
 （Excalidraw 元素源数据）渲染生成。**不要手工改 PNG**：改源 JSON 后重新渲染。
+fig-01–23 覆盖各章正文；fig-24（首页学习路线）、fig-25（仓库结构树）、fig-26（第8章控制器-子代理）于 2026-12-21 补全，至此现行教材的图形代码块全部手绘化。
 
 ## 重新渲染
 

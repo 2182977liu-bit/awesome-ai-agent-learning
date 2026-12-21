@@ -553,6 +553,11 @@ The solution: **use a subagent architecture so different Agents focus on differe
 
 ### The Controller–Subagent Pattern
 
+![Controller–subagent pattern](../assets/fig-26-controller-subagents.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
 ```
 +----------------------------------------------------+
 |             Controller (main Agent)                 |
@@ -565,6 +570,8 @@ The solution: **use a subagent architecture so different Agents focus on differe
 |  +------------+  +-------------+  +------------+    |
 +----------------------------------------------------+
 ```
+
+</details>
 
 ### Key Design Principles
 

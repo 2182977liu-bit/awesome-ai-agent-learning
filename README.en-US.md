@@ -48,12 +48,19 @@ The biggest difference between this tutorial and others: it is **hand-holding st
 
 > Just browsing the chapter files? See the [docs/ chapter index](docs/README.en-US.md).
 
+![Learning roadmap](docs/assets/fig-24-learning-roadmap.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
 ```
 Part 1          Part 2          Part 3                  Part 4              Part 5                  Part 6
 Cognition  ──→  Building  ──→  Protocols & Context ──→  Frameworks & A2A ──→  Evals & Shipping ──→  Hands-On Extras
 Essence         From zero       MCP + context eng.      Selection + multi    RAG + capstone          MCP + Skill practice
 Ch 1-3          Ch 4-8          Ch 9-10                 Ch 11-12             Ch 13-17                Ch 18-19
 ```
+
+</details>
 
 ### Part 1: Cognition — Understanding the Essence of Agents
 
@@ -119,6 +126,11 @@ Every chapter follows a consistent teaching structure:
 
 ## Repository Layout
 
+![Repository layout](docs/assets/fig-25-repo-tree.png)
+
+<details>
+<summary>Original ASCII diagram</summary>
+
 ```text
 awesome-ai-agent-learning/
 ├── README.md / README.en-US.md        # Project home: roadmap, resource tables, FAQ (bilingual)
@@ -135,6 +147,8 @@ awesome-ai-agent-learning/
 ├── requirements.txt                   # Python dependencies
 └── .github/                           # CI workflow and Issue/PR templates
 ```
+
+</details>
 
 Two structural conventions: **edit content only in `docs/`; regenerate `code/` with `python3 tools/extract_code.py`**; chapter directories stay flat and numbered instead of nested by topic, keeping the learning order obvious and external links stable.
 
@@ -303,6 +317,7 @@ python tools/check_repo.py
 
 | Date | Content |
 |------|------|
+| 2026-12-21 | **Hand-drawn figures completed to 26**: the three remaining ASCII diagrams — the home learning roadmap (fig-24), the repository layout tree (fig-25), and the Chapter 8 controller–subagent pattern (fig-26) — replaced with hand-drawn PNGs, embedded in both languages with the original ASCII kept folded; all diagram code blocks in the current teaching material are now hand-drawn, `tools/diagrams/` source JSONs grown to 26 |
 | 2026-12-18 | **Five deep optimizations**: (1) CI now actually runs key-free offline examples (`tools/offline_examples.json` whitelist of 17, isolated temp dirs, no keys, no network, all verified locally); (2) pitfall records added to Chapters 1, 3, 6, 7, 8, 17 (both languages), and the overstated "safely execute" wording of the Chapter 6 code executor corrected (subprocess + timeout is not a sandbox); (3) collapsible in-page TOCs added to Chapters 4–8 (both languages) and in-page anchor checking added to `check_repo` (slug rules calibrated against the official GitHub rendering API on 1,191 headings); (4) collapsible approach hints added to exercises in all 19 chapters (both languages, 56 hints per language, no full solutions); (5) weekly dependabot added, repo topics expanded to 20, description refreshed |
 | 2026-12-18 | **Repository-wide review and structural cleanup**: moved the early draft `.docx` into `archive/` with an archive note; added a bilingual `docs/` chapter index and a "Repository Layout" section in the root README; made the "简体中文" switcher clickable on 17 English pages (Chapters 1–14 plus SOURCES/CONTRIBUTING/code) and unified the root English switcher style; Chapter 13's "What to Learn Next" now points to the finished Chapters 14–17 with next-chapter navigation; re-checked 130 external links (excluding placeholders and dynamic badges) with no dead links found |
 | 2026-12-18 | **Completed all remaining roadmap chapters and added MCP and Agent Skills practice** (Chinese + English): Chapter 16, RAG Knowledge-Base Agents (chunker, standard-library BM25, citation-audited Q&A; Examples 1–2 actually run, Example 3 mock-tested only); Chapter 17, Capstone: Intelligent Research Assistant (offline extractive baseline, citation-audit retry loop, Hit@3/MRR evaluation; Examples 1 and 3 actually run, Example 2 mock-tested only); Chapter 18, MCP in Practice (notes server on mcp 2.3.0, stdio/Streamable HTTP clients, Function Calling loop; Examples 1–3 run with the real SDK, Example 4 with the real SDK plus a mock LLM); Chapter 19, Agent Skills in Practice (six design ideas dissected from Nuwa Skill, real `skills-ref validate` and Nuwa `quality_check.py` runs, standard-library checker); `code/` grew to 57 scripts (new `ch16_rag/`, `ch17_capstone/`, `ch18_mcp/`, `ch19_skills/`); `PLANNED_DIRS` is empty, Chapters 1–19 are all ✅; sources and verification boundaries registered in SOURCES |

@@ -59,12 +59,19 @@
 
 > 只想浏览章节文件？见 [docs/ 章节目录索引](docs/README.md)。
 
+![学习路线图](docs/assets/fig-24-learning-roadmap.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
 ```
 第一部分        第二部分        第三部分            第四部分          第五部分          第六部分
  认知篇   ──→   构建篇   ──→  协议与上下文篇  ──→  框架与协作篇  ──→  评估与落地篇  ──→  实战加餐篇
 理解本质      从零手写      MCP + 上下文工程     选型与多Agent      RAG + 综合项目     MCP + Skill 实战
  1-3章         4-8章           9-10章             11-12章           13-17章            18-19章
 ```
+
+</details>
 
 ### 第一部分：认知篇 —— 理解 Agent 的本质
 
@@ -130,6 +137,11 @@
 
 ## 仓库结构
 
+![仓库结构](docs/assets/fig-25-repo-tree.png)
+
+<details>
+<summary>ASCII 原图（可复制）</summary>
+
 ```text
 awesome-ai-agent-learning/
 ├── README.md / README.en-US.md        # 项目首页：路线图、资源表、FAQ（中英双语）
@@ -146,6 +158,8 @@ awesome-ai-agent-learning/
 ├── requirements.txt                   # Python 依赖
 └── .github/                           # CI 工作流与 Issue/PR 模板
 ```
+
+</details>
 
 两条结构约定：**正文只改 `docs/`，`code/` 由 `python3 tools/extract_code.py` 重新生成**；章节目录保持平铺编号、不按主题再嵌套，让学习顺序一目了然、外部链接长期稳定。
 
@@ -312,6 +326,7 @@ python tools/check_repo.py
 
 | 日期 | 内容 |
 |------|------|
+| 2026-12-21 | **手绘图补全至 26 张**：首页学习路线图（fig-24）、仓库结构树（fig-25）、第8章控制器-子代理模式（fig-26）三处剩余 ASCII 图替换为手绘 PNG，中英同步嵌入、原 ASCII 折叠保留；至此现行教材的图形代码块全部手绘化，`tools/diagrams/` 源 JSON 扩至 26 个 |
 | 2026-12-18 | **五项深度优化**：① CI 新增“真跑免密钥离线示例”步骤（`tools/offline_examples.json` 白名单 17 个，独立临时目录、无密钥、无联网，全部实测通过）；② 第1、3、6、7、8、17章补齐踩坑记录（中英），并修正第6章代码执行器“安全执行”的夸大表述（子进程+超时不是沙箱）；③ 第4–8章中英新增折叠式页内目录，`check_repo` 新增页内锚点校验（slug 规则经 GitHub 官方渲染 API 对 1191 个标题逐一校准）；④ 全部 19 章练习题新增折叠式思路提示（中英，共 56 条/语言，不给完整答案）；⑤ 新增 dependabot 每周依赖巡检，仓库 topics 扩至 20 个、简介更新 |
 | 2026-12-18 | **全站体检与结构优化**：早期草稿 docx 移入 `archive/` 并附归档说明；新增 `docs/` 章节目录索引（中英）与根 README“仓库结构”说明；修复第1–14章及 SOURCES/CONTRIBUTING/code 共 17 个英文页页首“简体中文”不可点击的问题，统一英文根 README 切换样式；第13章“接下来学什么”改为指向已成稿的第14–17章并补下一章导航；全仓库 130 个外链复核（占位符与动态徽章除外），未发现失效链接 |
 | 2026-12-18 | **完成路线图剩余全部章节，并新增 MCP 实战与 Agent Skills 实战**（中英双语）：第16章《RAG 知识库 Agent》（切块器、纯标准库 BM25、引用审计问答；示例 1–2 实测，示例 3 仅本地 mock）；第17章《毕业项目：智能研究助手》（离线抽取式基线、引用审计失败重试循环、Hit@3/MRR 评测；示例 1、3 实测，示例 2 仅本地 mock）；第18章《MCP 实战》（基于 mcp 2.3.0 的笔记服务器、stdio/Streamable HTTP 客户端、接入 Function Calling 循环；示例 1–3 用真实 SDK 实测，示例 4 用真实 SDK + mock 模型）；第19章《Agent Skills 实战》（拿女娲.skill 拆解 6 个设计，实测官方 `skills-ref validate` 与女娲 `quality_check.py`，标准库检查器）；`code/` 扩至 57 个脚本（新增 `ch16_rag/`、`ch17_capstone/`、`ch18_mcp/`、`ch19_skills/`）；`PLANNED_DIRS` 清空，路线图第1–19章全部 ✅；来源与验证边界登记进 SOURCES |
