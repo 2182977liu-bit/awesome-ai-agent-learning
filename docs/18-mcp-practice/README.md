@@ -450,6 +450,7 @@ python 04_agent_host.py "MCP 2026-07-28 为什么改成无状态？用笔记里�
 
 - **官方调试方式**：`mcp dev 01_notes_server.py` 可用 SDK 自带的开发入口调工具；也可以用官方 MCP Inspector（`npx @modelcontextprotocol/inspector`）通过界面检查 schema、资源和 Prompt。这两个工具本章未实际启动，具体命令以 SDK 文档为准；本章示例 2、3 已经用真实 `Client` 做端到端验证。
 - **stdout 污染**：stdio 模式下任何 `print("debug")` 都会破坏 JSON-RPC 消息。把日志改为 `logging`（默认 stderr）或写文件。
+- **stdio 在返回 JSON-RPC 之前退出**：先看子进程退出状态和 stderr。核对 Host 实际使用的命令、工作目录和服务文档要求的环境变量是否已传入，只记录变量名。重新能列出工具后，再用只读操作检查服务权限。工具列表只能证明发现成功，无法验证数据访问。
 - **端口参数位置**：2.x 里 `mcp.run(transport="streamable-http", host="127.0.0.1", port=8000)` 的 `port` 传在 `run()`，不是构造 `MCPServer(..., port=...)`。
 - **客户端连不上 HTTP**：确认地址以 `/mcp` 结尾、服务端确实以 `--http` 启动、本机防火墙允许；用 `curl -v` 看是否返回 406/400（多半是缺少 `Accept: application/json, text/event-stream` 头，SDK Client 会自动带）。
 - **模型不调用工具**：先检查工具描述和参数 schema 是否含混；再检查 `tool_choice` 与模型是否支持 function calling。不要靠把工具描述写成“求求你调用”解决。
