@@ -13,7 +13,7 @@
 > | [LangGraph docs: Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) | Official definitions of State / Node / Edge / Reducer / super-step |
 > | [LangGraph docs: Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | Checkpointer, `thread_id`, `InMemorySaver` is RAM-only, `PostgresSaver` / `SqliteSaver` in production |
 > | [LangGraph docs: Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | `interrupt()` / `Command(resume=...)`, node re-runs from the start on resume, `GraphOutput` and stream-part structure under `version="v2"` |
-> | [LangGraph Releases](https://github.com/langchain-ai/langgraph/releases) · [PyPI: langgraph](https://pypi.org/project/langgraph/) | 1.3.4 release (2026-12-16), `requires_python >= 3.11`, dependency versions; 1.3.4 deprecates `step_timeout` on the sync path ([PR #10205](https://github.com/langchain-ai/langgraph/pull/10205)) |
+> | [LangGraph Releases](https://github.com/langchain-ai/langgraph/releases) · [PyPI: langgraph](https://pypi.org/project/langgraph/) | 1.3.4 release (2026-12-16), `requires_python >= 3.11`, dependency versions; 1.3.4 deprecates `step_timeout` on the sync path ([PR #10205](https://github.com/langchain-ai/langgraph/pull/10205)); 1.3.5 (2026-12-18) ships with prebuilt 1.2.0, ToolNode names the tool call in the config ([PR #10192](https://github.com/langchain-ai/langgraph/pull/10192)) |
 > | [LangGraph migration guide: Migrating from LangGraph v0](https://docs.langchain.com/oss/python/migrate/langgraph-v1) | `prebuilt.create_react_agent` is deprecated; officially points to `langchain.agents.create_agent` |
 > | [PyPI: langgraph-checkpoint-sqlite](https://pypi.org/project/langgraph-checkpoint-sqlite/) · [langgraph-checkpoint-postgres](https://pypi.org/project/langgraph-checkpoint-postgres/) | Names and versions of the standalone persistent checkpointer packages (measured 2026-12-17: 3.2.0 / 3.3.0, both require Python 3.11+) |
 >
@@ -47,7 +47,7 @@ So the rule of thumb is simple:
 ## 14.2 Environment and Versions
 
 - **Python 3.11+ is required.** Measured from PyPI metadata: `langgraph` 1.3.x has `requires_python >=3.11` (Python 3.10 support was removed in 1.3.0; see [Chapter 11, section 11.3](../11-frameworks-2026/README.en-US.md)).
-- **As of 2026-12-17, the latest version on PyPI is `langgraph` 1.3.4** (released 2026-12-16). It depends on `langchain-core>=1.4.7`, `langgraph-checkpoint>=4.4.1`, `langgraph-prebuilt>=1.1.3`, and `langgraph-sdk>=0.4.16` (all measured from PyPI metadata).
+- **As of 2026-12-21, the latest version on PyPI is `langgraph` 1.3.5** (released 2026-12-18, measured from GitHub Releases and PyPI metadata). It depends on `langchain-core>=1.4.7`, `langgraph-checkpoint>=4.4.1`, `langgraph-prebuilt>=1.2.0`, and `langgraph-sdk>=0.4.16`. 1.3.5 shipped together with `langgraph-prebuilt` 1.2.0, which adds "ToolNode names the tool call in the config it runs a tool with" ([PR #10192](https://github.com/langchain-ai/langgraph/pull/10192)). **The examples in this chapter still pin 1.3.4 and were actually run on it** (see below); when upgrading to 1.3.5 note the prebuilt floor moves to 1.2.0.
 
 ```bash
 # Examples 1 and 2 only need langgraph itself

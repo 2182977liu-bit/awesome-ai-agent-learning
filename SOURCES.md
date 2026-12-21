@@ -73,7 +73,7 @@
 | [CannyForge：The State of Agent Frameworks — A 2026 Survey](https://cannyforge.dev/the-state-of-agent-frameworks-2026/) | 技术媒体 | MCP 支持度、模型锁定、上手成本对比 |
 | [Gamut：Best AI Agent Frameworks in 2026](https://www.gamut.so/blog/best-ai-agent-frameworks-2026) | 技术媒体 | 语言与许可对照；MCP 使工具集成可移植 |
 | **GitHub API 复测（2026-12-18）** | 一手数据 | 表中全部 Star 数、`archived` 状态、`pushed_at`、许可标识 |
-| [LangGraph Releases（GitHub）](https://github.com/langchain-ai/langgraph/releases) | 一手（官方仓库发布记录） | langgraph 1.3.0–1.3.3、langgraph-checkpoint 4.4.0、langgraph-sdk 0.4.17、langgraph-cli 0.5.2 的发布时间与变更条目 |
+| [LangGraph Releases（GitHub）](https://github.com/langchain-ai/langgraph/releases) | 一手（官方仓库发布记录） | langgraph 1.3.0–1.3.5、langgraph-prebuilt 1.2.0、langgraph-checkpoint 4.4.0/4.4.1、langgraph-sdk 0.4.17、langgraph-cli 0.5.2 的发布时间与变更条目；1.3.5（2026-12-18）随 prebuilt 1.2.0，ToolNode 把 tool call 名写入 config（PR #10192） |
 | [PyPI：langgraph](https://pypi.org/project/langgraph/) | 一手（包元数据） | `requires_python` 为 `>=3.11`（langgraph / langgraph-checkpoint / langgraph-sdk 一致）；各版本上传时间 |
 | [LangGraph PR #10137](https://github.com/langchain-ai/langgraph/pull/10137) · [#10138](https://github.com/langchain-ai/langgraph/pull/10138) · [#10089](https://github.com/langchain-ai/langgraph/pull/10089) · [#10110](https://github.com/langchain-ai/langgraph/pull/10110) | 一手（官方 PR 原文） | v3 事件流与 `client.threads.stream()` 的弃用及计划移除版本；TranscriptChannel 的存储结构与异常；`langgraph up` 弃用与计费提示 |
 | [LangChain 文档：event-streaming 迁移指南](https://docs.langchain.com/oss/python/migrate/event-streaming) | 一手（官方文档） | v3 事件流的官方替代写法 |
@@ -382,4 +382,5 @@
 - 第19章引用的女娲仓库数据为 2026-12-18 GitHub API 实测；Star 数与文档内容可能变化，引用前请重新测量。
 - 第9章 Swift SDK Tier 1 与 Tier 1 名单更新的核查日期：**2026-12-19**，依据 MCP 官方博客 2026-12-17 公告并与 Swift.org 同日公告交叉核对。
 - 第9章 Claude Code MCP 事件 beta 的核查日期：**2026-12-20**，依据 claude.com 官方 changelog（2026-12-15）实测抓取，英文 changelog 与配套文档链接均 200 可达。
+- 第14章 langgraph 1.3.5 / prebuilt 1.2.0 更新的核查日期：**2026-12-21**，依据 GitHub Releases tag `1.3.5` 与 `prebuilt==1.2.0` 正文、PyPI `langgraph` 元数据（version 1.3.5、requires_python >=3.11、prebuilt>=1.2.0）实测；本章示例仍 pin 1.3.4 实测，未因升级改写"已验证"表述。
 - 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。
