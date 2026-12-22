@@ -389,6 +389,20 @@ MCP 官方博客 2026-12-17 宣布 Swift SDK 1.0.0 晋升 Tier 1，与 TypeScrip
 
 来源：[Claude 官方 changelog：MCP events beta in Claude Code](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code)（2026-12-15，一手厂商公告）；配套文档 [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp)。
 
+### 服务端落地示例：TypeScript SDK v2.6.0 的 Events / Tasks / Skills（实验性）
+
+官方 TypeScript SDK 于 2026-12-17 同日发布 v2.6.0 与旧维护线 1.32.3。v2.6.0 把三个扩展做成 SDK 级**实验性** API（release 正文标题即 "New (experimental)"，changelog 明确"可能在小版本变化"）：
+
+- **Events（SEP-3415）**：server 经 `extensions` 选项挂 `EventsExtension`，通过 `ext/events` 子路径提供 `events/list`、`events/poll`、`events/stream`、`events/subscribe`、`events/unsubscribe`；client 侧 `EventsClientExtension.subscribe()` 的投递偏好为 webhook（配置后）→ push → poll。仅在协议 2026-07-28 上提供。注意与 9.5 无状态生命周期（SEP-2575）里的 `subscriptions/listen` 区分：二者 SEP 与方法名不同，不要混用 wire 字段。
+- **Tasks（`io.modelcontextprotocol/tasks`）**：以 server / client 成对扩展落地；tool handler 用 `tasks.create(ctx)` 返回 task handle，client 的 `waitFor` 按 server 建议间隔轮询到终态；server 提供 `tasks/get` / `tasks/update` / `tasks/cancel`，仅 2026-07-28 提供（2025-11-25 上返回 `-32601`）。
+- **Skills**：改为 server extension 接线 `new McpServer(info, { extensions: [skills] })`；`SkillsExtension.attach(server)` 已弃用，将在后续 minor 版本移除。
+
+升级注意（v2.6.0 / 1.32.3 共有的行为变化，摘官方升级说明）：压缩请求体在 `createMcpExpressApp` 的 JSON 路由与 OAuth handler 上返回 `415`；`EventStore` 的每会话 GET stream ID 改为 UUID（不再是 `_GET_stream`），照抄旧示例 store 会在恢复时重复消息；跨部署保留会话与事件时，客户端应在升级或回滚后新建会话。
+
+> **边界标注**：以上均为 SDK 层实验性 API，不是 2026-07-28 规范核心的稳定承诺；本节仅核对官方 release 与 changelog 原文，**未实际运行验证**。与上一节 Claude 产品 beta 的关系：一个是 client 产品落地、一个是 server 侧 SDK 参考实现，都不等于协议标准本身。
+
+来源：[官方 release v2.6.0](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0)、[1.32.3](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/1.32.3)（2026-12-17，一手）；API 细节交叉核对 [server CHANGELOG v2.6.0](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/packages/server/CHANGELOG.md)。
+
 ---
 
 ## 9.6 MCP 与 A2A：别搞混

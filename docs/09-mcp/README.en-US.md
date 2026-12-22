@@ -391,6 +391,20 @@ The `subscriptions/listen` in 9.5 is not just spec text: Anthropic's official ch
 
 Sources: [Claude official changelog: MCP events beta in Claude Code](https://claude.com/changelog/mcp-event-subscriptions-in-claude-code) (2026-12-15, primary vendor announcement); companion docs [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp).
 
+### Server Adoption Example: TypeScript SDK v2.6.0 Events / Tasks / Skills (experimental)
+
+The official TypeScript SDK shipped v2.6.0 and the legacy maintenance line 1.32.3 on the same day, 2026-12-17. v2.6.0 implements three extensions as SDK-level **experimental** APIs (the release body heading is literally "New (experimental)", and the changelog says they "may change in a minor release"):
+
+- **Events (SEP-3415)**: the server mounts `EventsExtension` through the `extensions` option and serves `events/list`, `events/poll`, `events/stream`, `events/subscribe`, `events/unsubscribe` via the `ext/events` subpaths; the client's `EventsClientExtension.subscribe()` prefers webhook (when configured), then push, then poll. Served on protocol 2026-07-28 only. Do not confuse this with `subscriptions/listen` from the stateless lifecycle in 9.5 (SEP-2575): different SEPs and method names, so do not mix their wire fields.
+- **Tasks (`io.modelcontextprotocol/tasks`)**: landed as a server / client extension pair; a tool handler answers with a task handle via `tasks.create(ctx)`, and the client's `waitFor` polls at the server's suggested interval until a terminal snapshot; the server serves `tasks/get` / `tasks/update` / `tasks/cancel`, on 2026-07-28 only (`-32601` on 2025-11-25).
+- **Skills**: now wired as a server extension, `new McpServer(info, { extensions: [skills] })`; `SkillsExtension.attach(server)` is deprecated and will be removed in a later minor release.
+
+Upgrade notes (behavior changes shared by v2.6.0 / 1.32.3, excerpted from the official upgrade notes): compressed request bodies get `415` on `createMcpExpressApp`'s JSON routes and in the OAuth handlers; an `EventStore`'s per-session GET stream ID is now a UUID (no longer `_GET_stream`), and a store copied from the old example can repeat messages on resume; if sessions and stored events survive deploys, clients should start a new session after upgrading or rolling back.
+
+> **Boundary label**: everything above is experimental SDK-layer API, not a stability commitment of the 2026-07-28 spec core; this section only cross-checks the official release and changelog text and was **not actually run**. Relative to the Claude product beta in the previous section: one is a client product implementation, the other a server-side SDK reference implementation; neither equals the protocol standard itself.
+
+Sources: [official release v2.6.0](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0), [1.32.3](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/1.32.3) (2026-12-17, primary); API details cross-checked against the [server CHANGELOG v2.6.0](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/packages/server/CHANGELOG.md).
+
 ---
 
 ## 9.6 MCP vs A2A: Don't Mix Them Up
