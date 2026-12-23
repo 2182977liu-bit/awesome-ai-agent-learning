@@ -408,13 +408,13 @@ MCP 官方博客 2026-12-17 宣布 Swift SDK 1.0.0 晋升 Tier 1，与 TypeScrip
 Python SDK 于 2026-12-18 发布 v2.4.0、2026-12-21 发布 v2.4.1（同日 1.x 维护线发布 1.30.1；官方 release 明确 2.x 为当前稳定线）。与上一节 TypeScript SDK 对应，Python 侧也把 Skills 与扩展机制做进了 SDK，官方措辞为 **provisional（暂定）**：
 
 - **内置 OAuth 客户端（`mcp.client.oauth`）**：给 `Client` 传 `auth=`，可选 `BrowserAuth`（CLI/桌面）、`OAuthApp`（多用户 Web）、`ClientCredentialsAuth`（服务间）、`BearerAuth`（已有 token）；自带 token 存储（`FileOAuthStore` 或自定义 `OAuthStore`）、浏览器登录、刷新与 scope step-up；`mcp.client.auth` 里的 `OAuthClientProvider` 已弃用。
-- **Agent Skills 扩展（SEP-2640，provisional）**：装 `mcp[skills]` 后用 `Skills` 从磁盘或 `SkillDefinition` 提供技能，`SkillsClientExtension` 消费并校验下载文件的大小与 SHA-256 摘要；与上一节 TS SDK 的 Skills 扩展、第19章 Agent Skills 同为 SEP-2640。
+- **Agent Skills 扩展（SEP-2640，provisional）**：装 `mcp[skills]` 后用 `Skills` 从磁盘或 `SkillDefinition` 提供技能，`SkillsClientExtension` 消费并校验下载文件的大小与 SHA-256 摘要；与上一节 TS SDK 的 Skills 扩展同属 SEP-2640。**注意区分**：按官方 SDK 文档，SEP-2640 定义的是“把 Agent Skills 经 MCP 提供服务”的约定；第19章对照的 Agent Skills 格式规范（agentskills.io）是它服务的对象，不是 SEP-2640 本身。
 - **公共扩展点（SEP-3371，provisional）与 middleware**：用 `Method` 一次定义客户端/服务端共用的自定义 JSON-RPC 方法，`Extension` 挂 middleware 与 lifespan 钩子，低层 `Server` 用 `apply_extensions()` 挂载；`Client(middleware=[...])` 可检查、改写或拒绝出站调用。
 - **v2.4.1 收紧解析与日志**：2026-07-28 Streamable HTTP 请求体改用 `pydantic_core.from_json()` 解码（过深嵌套在 Pydantic 校验前即被拒绝）；elicitation 多选列表在 wire 层上限 1000 项；日志消息截断 4096 字符。1.30.1 在 1.x 线同步了 1000 项上限，并把未处理的服务端异常统一返回 `-32603` “Internal server error”（不再把 `str(err)` 发上 wire）、存储的 OAuth token 绑定签发方。
 
 > **边界标注**：provisional 为官方 release 原文措辞，不等于稳定承诺；本节仅核对 release 正文，**未实际运行验证**。release 称 v2.4.0 起支持 Python 3.15、不再支持 3.10，升级前先核对解释器版本。
 
-来源：[官方 release v2.4.0](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)、[v2.4.1](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1)、[1.30.1](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.1)（2026-12-18 / 2026-12-21，一手）。
+来源：[官方 release v2.4.0](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)、[v2.4.1](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1)、[1.30.1](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v1.30.1)（2026-12-18 / 2026-12-21，一手）；SEP-2640 与格式规范的关系交叉核对[官方 SDK Skills 文档](https://py.sdk.modelcontextprotocol.io/advanced/skills/)。
 
 ---
 

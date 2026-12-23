@@ -387,4 +387,5 @@
 - 第14章 langgraph 1.3.5 / prebuilt 1.2.0 更新的核查日期：**2026-12-21**，依据 GitHub Releases tag `1.3.5` 与 `prebuilt==1.2.0` 正文、PyPI `langgraph` 元数据（version 1.3.5、requires_python >=3.11、prebuilt>=1.2.0）实测；本章示例仍 pin 1.3.4 实测，未因升级改写"已验证"表述。
 - 第9章 TypeScript SDK v2.6.0 / 1.32.3 更新的核查日期：**2026-12-22**，依据官方 GitHub Releases tag `v2.6.0` 与 `1.32.3` 正文（published 2026-12-17）与 server CHANGELOG v2.6.0 原文实测，三个链接均 200 可达；本节仅文本核对，**未实际运行**。
 - 第9章 Python SDK v2.4.0 / v2.4.1 / 1.30.1 更新的核查日期：**2026-12-23**，依据官方 GitHub Releases 三个 tag 正文实测（published 2026-12-18 / 2026-12-21），三个链接均 200 可达；Skills 的 SEP-2640 与 TS SDK CHANGELOG 记录交叉一致；本节仅文本核对，**未实际运行**。
+- 审查复核（2026-12-23，纠错审查轮）：第9章 Python SDK 小节原句把第19章 Agent Skills 格式规范与 SEP-2640 混同；依据[官方 SDK Skills 文档](https://py.sdk.modelcontextprotocol.io/advanced/skills/)（“SEP-2640 defines a convention for serving Agent Skills over MCP”，技能格式指向 agentskills.io）将中英表述改正为“SEP-2640 是服务约定、agentskills.io 是格式规范”，并在该节来源行补登文档链接；其余逐条复测（三个 release 正文、外链 200、check_repo）无误。
 - 建议读者使用[第11章 11.5 节的脚本](docs/11-frameworks-2026/README.md)自行核查仓库活跃度，而不是依赖任何教程（包括本项目）中的快照数字。
