@@ -13,7 +13,7 @@
 > | [LangGraph 官方文档：Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) | State / Node / Edge / Reducer / 超步（super-step）的官方定义 |
 > | [LangGraph 官方文档：Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | checkpointer、`thread_id`、`InMemorySaver` 只存内存、生产用 `PostgresSaver` / `SqliteSaver` |
 > | [LangGraph 官方文档：Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) | `interrupt()` / `Command(resume=...)`、节点恢复时从头重跑、`version="v2"` 下的 `GraphOutput` 与流式块结构 |
-> | [LangGraph Releases](https://github.com/langchain-ai/langgraph/releases) · [PyPI：langgraph](https://pypi.org/project/langgraph/) | 1.3.4 发布（2026-12-16）、`requires_python >= 3.11`、依赖版本；1.3.4 弃用同步路径的 `step_timeout`（[PR #10205](https://github.com/langchain-ai/langgraph/pull/10205)）；1.3.5（2026-12-18）随 prebuilt 1.2.0，ToolNode 把 tool call 名写入 config（[PR #10192](https://github.com/langchain-ai/langgraph/pull/10192)） |
+> | [LangGraph Releases](https://github.com/langchain-ai/langgraph/releases) · [PyPI：langgraph](https://pypi.org/project/langgraph/) | 1.3.4 发布（2026-12-16）、`requires_python >= 3.11`、依赖版本；1.3.4 弃用同步路径的 `step_timeout`（[PR #10205](https://github.com/langchain-ai/langgraph/pull/10205)）；1.3.5（2026-12-18）随 prebuilt 1.2.0，ToolNode 把 tool call 名写入 config（[PR #10192](https://github.com/langchain-ai/langgraph/pull/10192)）；1.3.6（2026-12-22）随 checkpoint 4.4.2：TranscriptChannel 每 entry 自带搜索文本（[PR #10282](https://github.com/langchain-ai/langgraph/pull/10282)）、channel 切换保留线程消息（[PR #10221](https://github.com/langchain-ai/langgraph/pull/10221)），checkpoint 下限升至 >=4.4.2 |
 > | [LangGraph 迁移指南：Migrating from LangGraph v0](https://docs.langchain.com/oss/python/migrate/langgraph-v1) | `prebuilt.create_react_agent` 已弃用、官方指向 `langchain.agents.create_agent` |
 > | [PyPI：langgraph-checkpoint-sqlite](https://pypi.org/project/langgraph-checkpoint-sqlite/) · [langgraph-checkpoint-postgres](https://pypi.org/project/langgraph-checkpoint-postgres/) | 持久化 checkpointer 的独立包名与版本（2026-12-17 实测：3.2.0 / 3.3.0，均要求 Python 3.11+） |
 >
@@ -47,7 +47,7 @@ LangGraph 不是来取代它的，而是来解决手写循环迟早会遇到的�
 ## 14.2 环境准备与版本
 
 - **Python 必须 3.11+**。PyPI 元数据实测：`langgraph` 1.3.x 的 `requires_python` 为 `>=3.11`（1.3.0 起移除了 Python 3.10 支持，详见 [第11章 11.3](../11-frameworks-2026/README.md)）。
-- **截至 2026-12-21，PyPI 上最新版本是 `langgraph` 1.3.5**（2026-12-18 发布，GitHub Releases 与 PyPI 元数据实测）。它依赖 `langchain-core>=1.4.7`、`langgraph-checkpoint>=4.4.1`、`langgraph-prebuilt>=1.2.0`、`langgraph-sdk>=0.4.16`。1.3.5 随 `langgraph-prebuilt` 1.2.0 一同发布，后者新增"ToolNode 运行工具时把该 tool call 的名字写进 config"（[PR #10192](https://github.com/langchain-ai/langgraph/pull/10192)）。**本章示例仍 pin 1.3.4 且已实测**（见下）；升级到 1.3.5 时注意 prebuilt 下限变为 1.2.0。
+- **截至 2026-12-24，PyPI 上最新版本是 `langgraph` 1.3.6**（2026-12-22 发布，GitHub Releases 与 PyPI 元数据实测）。它依赖 `langchain-core>=1.4.7`、`langgraph-checkpoint>=4.4.2`、`langgraph-prebuilt>=1.2.0`、`langgraph-sdk>=0.4.16`——与 1.3.5 相比 **checkpoint 下限从 4.4.1 提高到 4.4.2**。1.3.6 随 `langgraph-checkpoint` 4.4.2 一同发布，相对 1.3.5 的变更除发布提交外有两条，均关于 TranscriptChannel（见第11章 11.3）：每个 entry 可自带搜索文本（[PR #10282](https://github.com/langchain-ai/langgraph/pull/10282)，checkpoint 4.4.2 亦含此项）；线程的 channel 切换为 TranscriptChannel 或从它切走时保留该线程的消息（[PR #10221](https://github.com/langchain-ai/langgraph/pull/10221)）。**本章示例仍 pin 1.3.4 且已实测**（见下）；升级到 1.3.6 时注意 checkpoint 下限变为 4.4.2。
 
 ```bash
 # 示例 1 和示例 2 只需要 langgraph 本体
